@@ -9,7 +9,7 @@ sources:
   - packages/dnd5e-engine/src/commands/move.ts
   - packages/dnd5e-engine/src/commands/attacks.ts
   - packages/dnd5e-engine/src/commands/spells.ts
-verified_against: 2564ac841976ec16c5d7d0afb3ee43321e735899
+verified_against: 1f2453c2a86d59f2405ffa64d4232eff4a0709b9
 ---
 
 Part of the 5e engine ([[dnd5e-engine]]); the command entry point and refusal rules are there.
@@ -45,4 +45,3 @@ with a derived attack and `spell.cast` attack spells fold `disadvantage` through
 `closeCombatSources` when the attack is ranged (a melee-or-ranged entry is ranged only outside the
 engaged band) and a close-combat foe exists. With no sides the rule is off. `ponytail:` "within 5
 feet" is a melee pair until grid mode (R5).
-

@@ -355,7 +355,9 @@ export function attackAssists(
   attackerId: string | null,
 ): Assist[] {
   return (target?.assists ?? []).filter(
-    (a) => a.kind === "attack" && a.helperId !== attackerId,
+    (a) =>
+      (a.kind === "attack" && a.helperId !== attackerId) ||
+      a.kind === "spell-advantage",
   );
 }
 

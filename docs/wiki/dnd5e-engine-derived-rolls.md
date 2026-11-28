@@ -12,7 +12,7 @@ sources:
   - packages/dnd5e-engine/src/sides.ts
   - packages/dnd5e-engine/src/schema/state.ts
   - packages/dnd5e-engine/src/schema/events.ts
-verified_against: 2564ac841976ec16c5d7d0afb3ee43321e735899
+verified_against: 1f2453c2a86d59f2405ffa64d4232eff4a0709b9
 ---
 
 # 5e engine: derived rolls
@@ -46,3 +46,5 @@ Spec 119 (TASK-0222) derives two SRD 5.2.1 condition rules in `src/derive.ts`: `
 **Auto-fail.** `autoFailCondition(combatant, kind, ability)` returns the first of `paralyzed`, `petrified`, `stunned`, `unconscious` the combatant holds, but only for a `saving-throw` on `str` or `dex`; any other kind or ability returns null. `check.roll` and a `spell.cast` save both use it. A derived failure resolves with no die: `check.resolved` carries `autoFail: { reason: "<name> is <condition>" }`, `outcome` and `band` `failure`, `total` and `natural` null, and the spell save deals full damage. A command `autoFail` wins over the derived reason. In `check.roll` the failure branch runs before `autoSuccess`, so a derived failure beats `autoSuccess`. It also applies on the explicit-expression path, not only the derived path. A combatant-less check never derives one. Advantage and disadvantage still pick the kept face on a save that does roll; they do not matter once the save auto-fails.
 
 **Auto-crit.** In a derived `attack.roll` (a reaction attack too), a target holding `paralyzed` or `unconscious` turns a hit into `critical-hit` when the use is melee (not `isRangedUse`; a reach weapon in the engaged band counts). Ranged uses stay a plain `hit`. A `spell.cast` attack stays a plain `hit` too (marked `ponytail:` in `src/commands/spells.ts`). A natural 20 is still a `critical-hit` and a miss stays a miss. An attack with an explicit `expression` and no `attack` entry takes no auto-crit.
+
+Spec 126 (TASK-0229) adds the Guiding Bolt and Shocking Grasp riders to `spell.cast`; see [[dnd5e-engine-concentration]].

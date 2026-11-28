@@ -13,7 +13,7 @@ sources:
   - packages/dnd5e-engine/src/schema/state.ts
   - packages/dnd5e-engine/src/schema/events.ts
   - packages/dnd5e-engine/src/evolve.ts
-verified_against: 2564ac841976ec16c5d7d0afb3ee43321e735899
+verified_against: 1f2453c2a86d59f2405ffa64d4232eff4a0709b9
 ---
 
 # 5e engine: concentration and roll bonuses
@@ -50,3 +50,5 @@ Part of the 5e engine ([[dnd5e-engine]]). Spec 124 phase 1 (TASK-0226); `src/con
 ## Connections
 
 Spell table and `spell.cast` basics: [[dnd5e-engine-derived-rolls]]. Casting-time costs: [[dnd5e-engine-economy]].
+
+**Riders** (spec 126, TASK-0229): two spell-attack riders. `SPELLS` entries carry an optional `rider`. `guiding-bolt` (`advantage-next-attack`): a hit inside an encounter gives the target an `assist` of kind `spell-advantage` (helper = caster) until the end of the caster's next turn; `attackAssists` serves it to every attacker, the caster included, and the next attack roll against the target has advantage and consumes it (`assist.ended` `used`); a repeat bolt replaces it, a miss sets none. `shocking-grasp` (`no-reactions`): a hit spends the target's Reaction (`reactionsSpent`), so it cannot make a reaction attack; the next turn start returns it ([[dnd5e-engine-reactions]]). Ray of Frost (speed reduction) is deferred: no temporary Speed modifier exists.
