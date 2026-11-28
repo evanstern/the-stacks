@@ -43,7 +43,9 @@ export const handleHelpGrant: Handler<"help.grant"> = (state, command) => {
   // ponytail: no positions; "an enemy within 5 feet of you" is not checked. Add with positions.
   const events: EngineEvent[] = [];
   for (const c of Object.values(state.combatants)) {
-    const open = (c.assists ?? []).find((a) => a.helperId === helper.id);
+    const open = (c.assists ?? []).find(
+      (a) => a.kind !== "spell-advantage" && a.helperId === helper.id,
+    );
     if (open) {
       events.push({
         type: "assist.ended",
