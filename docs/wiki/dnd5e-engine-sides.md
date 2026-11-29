@@ -5,10 +5,7 @@ kind: concept
 sources:
   - packages/dnd5e-engine/src/sides.ts
   - packages/dnd5e-engine/src/commands/combatants.ts
-  - packages/dnd5e-engine/src/commands/encounter.ts
   - packages/dnd5e-engine/src/commands/move.ts
-  - packages/dnd5e-engine/src/commands/attacks.ts
-  - packages/dnd5e-engine/src/commands/spells.ts
 verified_against: a824ef851688feaf3cf728b8a5fbced7d12327d7
 ---
 
