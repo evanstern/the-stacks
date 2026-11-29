@@ -22,7 +22,7 @@ sources:
   - packages/dnd5e-engine/test/coverage.test.ts
   - specs/026-dnd5e-engine/spec.md
 size_budget_exempt: the note sat within 200 chars of the 8000 budget before spec 120 (TASK-0224); the spec 120 sentence is a pointer to dnd5e-engine-derived-rolls and the remaining sections do not split without a TASK of its own
-verified_against: 9ff0633f6b15c793fd68329cf9ffe936dcd9e574
+verified_against: b6c49d9a678e4ec71b088c12c37b3a0bd7c72ae1
 ---
 
 # 5e engine
