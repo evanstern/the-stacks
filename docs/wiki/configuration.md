@@ -9,7 +9,7 @@ sources:
   - apps/server/scripts/migrate.ts
   - apps/server/src/cli/create-operator.ts
   - package.json
-size_budget_exempt: TASK-0373 adds the AGENT_RO_PASSWORD paragraph to the one configuration note; the note sat within 300 chars of the 8000 budget and the env contract does not split without a TASK of its own
+size_budget_exempt: the note sat under the 8000 budget before TASK-0373; the AGENT_RO_PASSWORD mention is one clause in the one env-var contract note, which does not split without a TASK of its own
 verified_against: 5658e6e6b68c2a59c4431570b6398988a1fd45a3
 ---
 
@@ -87,15 +87,13 @@ key (a rotated `NINEROUTER_API_KEY`, a changed `AI_PURPOSES`) reaches every work
 is no per-worktree override. `env:up` prints the inherited key names (never values); `.env`
 itself, in any worktree, is still git-ignored and never committed.
 
-`AGENT_RO_PASSWORD` (commented in `.env.example`) is hosted-dev only: the password for the read-only `agent_ro` Postgres role (migration 0011). It is hand-added to `/home/stacks/dev/.env` on vm-104 (see [[hosted-dev]]); `scripts/deploy-dev.mjs` applies it on deploy, and unset just warns.
-
 ## Connections
 
 Read by [[server-entrypoint-and-app]] (`index.ts` calls `loadConfig()` once, unconditionally)
 and by [[compose-stack]]'s env-var contract. `.env.example` is the template `docker-compose.yml`
 and this file both assume, and now also documents the AI gateway's three env vars (see
 [[ai-gateway]]), retrieval's three (see [[retrieval]]), and (TASK-0027) answering's one,
-`ASK_MIN_SIMILARITY` (see [[rules-answerer]]), a commented six-purpose `AI_PURPOSES` example (`maxTokens` 4000, `dm.interpret` 8000; `"structured":"tool"`; TASK-0273) for [[dm-runtime]], and a commented `DM_FAKE_SCRIPT`. See [[overview]]'s "environment contract"
+`ASK_MIN_SIMILARITY` (see [[rules-answerer]]), a commented six-purpose `AI_PURPOSES` example (`maxTokens` 4000, `dm.interpret` 8000; `"structured":"tool"`; TASK-0273) for [[dm-runtime]], a commented `DM_FAKE_SCRIPT`, and (TASK-0373) a commented `AGENT_RO_PASSWORD` ([[hosted-dev]]; not read by `loadConfig`). See [[overview]]'s "environment contract"
 callout for the same trap at a higher level.
 
 ## Operational notes
