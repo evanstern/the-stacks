@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-29T06:29:32Z'
-updated_date: '2026-11-29T06:33:34Z'
+updated_date: '2026-11-29T06:34:52Z'
 labels:
   - doctrine
   - wiki
@@ -38,4 +38,6 @@ Update the AGENTS.md merge-queue section and the runbook template. Main may carr
 INF-81: HELD by PM until Evan ratifies D29 items 2 and 3 (operator session surfacing).
 
 INF-80: HOLD RELEASED. Evan ratified D29 items 2 and 3 on 2026-11-29 ("Agree notice+card"; "Agreed on wave + 24hr ceiling"). decision-0041 is amended; the PM may proceed.
+
+INF-81: HOLD RELEASED (Evan ratified D29 items 2+3; decision-0041 amended at 06991c58). Delegated to Ops as INF-85, sequenced after INF-83/TASK-0365 (same AGENTS.md section).
 <!-- SECTION:NOTES:END -->
