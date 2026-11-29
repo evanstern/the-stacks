@@ -9,7 +9,7 @@ sources:
   - packages/dnd5e-engine/src/commands/move.ts
   - packages/dnd5e-engine/src/commands/attacks.ts
   - packages/dnd5e-engine/src/commands/spells.ts
-verified_against: 1f2453c2a86d59f2405ffa64d4232eff4a0709b9
+verified_against: 4ae8e92673437b595e0de18f0788c9fd8b5b3692
 ---
 
 Part of the 5e engine ([[dnd5e-engine]]); the command entry point and refusal rules are there.
