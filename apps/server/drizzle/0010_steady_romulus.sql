@@ -1,0 +1,1 @@
+ALTER TABLE "dm_model_calls" ADD COLUMN "reply_excerpt" text;
