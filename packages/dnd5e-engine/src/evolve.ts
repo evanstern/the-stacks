@@ -82,7 +82,9 @@ export function evolve(state: EngineState, event: EngineEvent): EngineState {
       return update(state, event.combatantId, (c) => ({
         ...c,
         assists: (c.assists ?? []).filter(
-          (a) => a.helperId !== event.before.helperId,
+          (a) =>
+            a.helperId !== event.before.helperId ||
+            a.kind !== event.before.kind,
         ),
       }));
     case "concentration.changed":

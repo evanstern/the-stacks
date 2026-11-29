@@ -280,6 +280,13 @@ export const AssistSchema = z.discriminatedUnion("kind", [
     helperId: CombatantIdSchema,
     expiresAt: ExpiryPointSchema.nullable(),
   }),
+  // Spec 126: Guiding Bolt's rider. Unlike Help, it serves every attacker, the caster included.
+  z.object({
+    kind: z.literal("spell-advantage"),
+    helperId: CombatantIdSchema,
+    spellId: z.string(),
+    expiresAt: ExpiryPointSchema.nullable(),
+  }),
 ]);
 
 /** Spec 124: a spell the combatant concentrates on, and who it affects. */
@@ -336,7 +343,7 @@ export const CombatantSchema = z
     side: SideSchema.optional(),
   })
   .superRefine((c, ctx) => {
-    const helpers = (c.assists ?? []).map((a) => a.helperId);
+    const helpers = (c.assists ?? []).map((a) => `${a.kind}:${a.helperId}`);
     if (new Set(helpers).size !== helpers.length) {
       ctx.addIssue({
         code: "custom",

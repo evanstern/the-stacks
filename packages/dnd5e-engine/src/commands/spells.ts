@@ -56,6 +56,75 @@ function nextTurnEnd(state: EngineState, casterId: string): ExpiryPoint | null {
 }
 
 /**
+ * Spec 126: the rider of a spell attack that hit. Guiding Bolt leaves an advantage marker on the
+ * target (replacing the caster's earlier one); Shocking Grasp spends the target's Reaction.
+ */
+function riderEvents(
+  state: EngineState,
+  spell: SpellMechanics,
+  caster: Combatant,
+  target: Combatant,
+  reason: string,
+  prior: readonly EngineEvent[],
+): EngineEvent[] {
+  const rider = spell.rider;
+  const enc = state.encounter;
+  if (!rider || !enc) return [];
+  if (rider.kind === "no-reactions") {
+    const inOrder = enc.order.some((e) => e.combatantId === target.id);
+    if (!inOrder || enc.reactionsSpent?.includes(target.id)) return [];
+    return [
+      {
+        type: "encounter.changed",
+        v: 1,
+        reason,
+        combatantId: caster.id,
+        before: enc,
+        after: {
+          ...enc,
+          reactionsSpent: [...(enc.reactionsSpent ?? []), target.id],
+        },
+      },
+    ];
+  }
+  const expiresAt = nextTurnEnd(state, caster.id);
+  if (!expiresAt) return [];
+  const events: EngineEvent[] = [];
+  const open = (target.assists ?? []).find(
+    (a) => a.kind === "spell-advantage" && a.helperId === caster.id,
+  );
+  // The cast's own attack may already have used the old marker (assist.ended "used").
+  const used = prior.some(
+    (e) => e.type === "assist.ended" && e.before === open,
+  );
+  if (open && !used) {
+    events.push({
+      type: "assist.ended",
+      v: 1,
+      reason,
+      combatantId: target.id,
+      cause: "replaced",
+      before: open,
+      after: null,
+    });
+  }
+  events.push({
+    type: "assist.granted",
+    v: 1,
+    reason,
+    combatantId: target.id,
+    before: null,
+    after: {
+      kind: "spell-advantage",
+      helperId: caster.id,
+      spellId: spell.id,
+      expiresAt,
+    },
+  });
+  return events;
+}
+
+/**
  * Spec 124: a concentration spell that grants a roll bonus die (Bless, Guidance). Replaces the
  * caster's prior concentration, then grants one bonus per distinct target.
  */
@@ -671,6 +740,9 @@ export const handleSpellCast: Handler<"spell.cast"> = (state, command, rng) => {
         }),
       );
     }
+  }
+  if (spell.rider && dealt === "full" && d.kind === "attack") {
+    events.push(...riderEvents(state, spell, caster, target, reason, events));
   }
   return { ok: true, events };
 };

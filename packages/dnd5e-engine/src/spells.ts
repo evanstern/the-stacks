@@ -42,6 +42,14 @@ export const SpellMechanicsSchema = z
         ends: z.literal("caster-next-turn-end"),
       })
       .nullable(),
+    // Spec 126: what a hit adds beyond damage. Guiding Bolt: the next attack against the target has
+    // Advantage. Shocking Grasp: the target can't make Opportunity Attacks (a spent Reaction).
+    rider: z
+      .discriminatedUnion("kind", [
+        z.strictObject({ kind: z.literal("advantage-next-attack") }),
+        z.strictObject({ kind: z.literal("no-reactions") }),
+      ])
+      .optional(),
     // Spec 124: a concentration spell that grants a roll bonus die to its targets.
     effect: z
       .discriminatedUnion("kind", [
@@ -135,6 +143,31 @@ const ENTRIES: z.input<typeof SpellMechanicsSchema>[] = [
     damage: [{ dice: "2d8", damageType: "poison" }],
     condition: { key: "poisoned", ends: "caster-next-turn-end" },
     scaling: { kind: "slot", die: "1d8" },
+  },
+  {
+    // SRD 5.2.1 p. 138, spell `guiding-bolt`. Advantage lasts to the end of the caster's next turn.
+    ...none,
+    id: "guiding-bolt",
+    castingTime: "action",
+    level: 1,
+    srdPage: 138,
+    delivery: { kind: "attack", range: "ranged" },
+    damage: [{ dice: "4d6", damageType: "radiant" }],
+    rider: { kind: "advantage-next-attack" },
+    scaling: { kind: "slot", die: "1d6" },
+  },
+  {
+    // SRD 5.2.1 p. 162, spell `shocking-grasp`. "Can't make Opportunity Attacks until the start of
+    // its next turn" is modelled as a spent Reaction, which the start of its turn returns.
+    ...none,
+    id: "shocking-grasp",
+    castingTime: "action",
+    level: 0,
+    srdPage: 162,
+    delivery: { kind: "attack", range: "melee" },
+    damage: [{ dice: "1d8", damageType: "lightning" }],
+    rider: { kind: "no-reactions" },
+    scaling: { kind: "cantrip", die: "1d8" },
   },
   {
     // SRD 5.2.1 p. 121, spell `cure-wounds`.
