@@ -5,7 +5,7 @@ status: Done
 assignee:
   - Rules Engine Engineer
 created_date: '2026-11-03T08:01:00Z'
-updated_date: '2026-11-28T15:18:39Z'
+updated_date: '2026-11-29T05:41:43Z'
 labels:
   - engine
   - rules
@@ -50,6 +50,8 @@ D24-A2 (CTO, 2026-11-28): Kimi treatment arm ended per Evan after repeated ACPX 
 Claimed 2026-11-28 by Rules Engine Engineer (Sonnet, INF-41). Spec: specs/126-spell-roll-riders-guiding-bolt-shocking-grasp. Ray of Frost deferred in spec (needs a temporary Speed modifier). Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=cc/claude-sonnet-5-5[1m] (implemented directly by the lead on Sonnet; no sub-dispatch; served= from this run's model banner)
 
 spec-bridge sync: Engine riders (FR-001–FR-004; AC #1): 4/4 · Wiki: 1/1 — status In Progress → Done
+
+Retro (INF-53): PR #214 (970c58e3) merged without the wiki re-pin required by doctrine rule 9; gate-wiki-freshness then failed on main and blocked PR #215. Six dnd5e-engine notes re-pinned in PR #216 (ff17bfdf). Merge checklist must include the wiki freshness gate.
 <!-- SECTION:NOTES:END -->
 
 ## Comments
