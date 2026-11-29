@@ -769,9 +769,16 @@ describe.skipIf(!reachable)("DM debug routes (database)", () => {
     expect(
       (JSON.parse(bodies.calls as string) as { calls: unknown[] }).calls,
     ).toHaveLength(2);
-    for (const name of ["events", "seed", "calls", "turns"]) {
+    for (const name of ["events", "seed", "turns"]) {
       expect(bodies[name]).not.toContain(MARKER);
     }
+    // Spec 140: the calls route returns the failed attempts' reply excerpt, and only there.
+    const callRows = (
+      JSON.parse(bodies.calls as string) as {
+        calls: { replyExcerpt: string | null }[];
+      }
+    ).calls;
+    for (const c of callRows) expect(c.replyExcerpt).toContain(MARKER);
     // The jobs route holds it only inside failure.detail.attempts[].excerpt.
     const jobsBody = JSON.parse(bodies.jobs as string) as {
       jobs: { result: unknown }[];
