@@ -1,7 +1,8 @@
+import type { Intent } from "@the-stacks/intent";
 import { project } from "@the-stacks/session-model";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Panel } from "~/components/panel";
-import { Composer } from "./components/composer.tsx";
+import { Composer, type ComposerHandle } from "./components/composer.tsx";
 import { DM_SEAT_PANEL_ID, DmSeatPanel } from "./components/dm-seat-panel.tsx";
 import { type Chip, FilterChips } from "./components/filter-chips.tsx";
 import { LedgerList } from "./components/ledger-list.tsx";
@@ -25,6 +26,8 @@ import {
 import { Transcript } from "./components/transcript.tsx";
 import { conditionText } from "./conditions.ts";
 import { dmSeatView } from "./dm-seat.ts";
+import { glossaryOf } from "./glossary.ts";
+import { historyOf } from "./history.ts";
 import { partyRows } from "./party.ts";
 import { presenceRows } from "./presence.ts";
 import { readIndicator } from "./read-ring.ts";
@@ -139,6 +142,22 @@ export function TableView({
       ? source.sceneStart
       : undefined;
   const composerRef = useRef<HTMLInputElement>(null);
+  const handleRef = useRef<ComposerHandle>(null);
+  // The one draft path (FR-019a): every click-to-draft caller goes through here.
+  const draft = (seed: Intent | string) => handleRef.current?.draft(seed);
+  const glossary = useMemo(() => glossaryOf(projected), [projected]);
+  const canDraft = model.composer.speakers.some((s) => !s.ooc);
+  const history = useMemo(
+    () => historyOf(projected, actor),
+    [projected, actor],
+  );
+  const echoedIds = useMemo(
+    () => [
+      ...projected.intents.filter((v) => v.actor === actor).map((v) => v.id),
+      ...projected.actions.map((a) => a.actionId),
+    ],
+    [projected, actor],
+  );
   // The projection keeps only the marker's seq; its `ts` starts Thinking's 30 s cap (FR-025).
   const markerTs = useMemo(
     () =>
@@ -213,6 +232,8 @@ export function TableView({
                   items={shown}
                   commands={source.commands}
                   onNotQuite={() => composerRef.current?.focus()}
+                  draft={canDraft ? draft : undefined}
+                  glossary={glossary}
                 />
               )}
             </div>
@@ -233,6 +254,10 @@ export function TableView({
           composer={model.composer}
           commands={source.commands}
           inputRef={composerRef}
+          handle={handleRef}
+          glossary={glossary}
+          history={history}
+          echoedIds={echoedIds}
           thinking={indicator.kind === "thinking"}
           disabled={
             source.status === "connecting" || source.status === "retrying"
