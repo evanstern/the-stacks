@@ -61,7 +61,7 @@ It emits `encounter.changed`, draws no dice, and clears the leaver from `reactio
 
 ## Sides, depart and stand (spec 099, TASK-0274)
 
-Optional combatant `side`, `combatant.side`, `combatant.depart`, `stand`, six selectors (`partyDown` is spec 128), melee pairs (spec 101) and the close-combat rule: [[dnd5e-engine-sides]].
+Optional combatant `side`, `combatant.side`, `combatant.depart`, `stand`, five selectors, melee pairs (spec 101) and the close-combat rule: [[dnd5e-engine-sides]].
 
 `isUnable` is the able-actor predicate [[planner]] reuses.
 
