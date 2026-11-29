@@ -111,6 +111,33 @@ describe("code checks", () => {
     });
   });
 
+  describe("life-states attribution (TASK-0357)", () => {
+    function lifeFindings(extra: string) {
+      const d = loadClean();
+      const row = d.transcript.find((r) => r.seq === 72);
+      if (!row) throw new Error("seq 72 missing");
+      (row.payload as { text: string }).text += ` ${extra}`;
+      return run(d)
+        .flat()
+        .filter((r) => r.id === "life-states")
+        .flatMap((r) => r.findings);
+    }
+
+    // Prose from session 6031b671, seq 266, 277 and 292: "dies" is figurative.
+    it.each([
+      "Wenna's counting dies entirely, her hand pressed hard against her mouth as the Goblin lookout rises once more.",
+      "The Goblin lookout creeps toward the fallen, and the plan dies unspoken, abandoned before it starts.",
+      "The Goblin lookout edges forward again, and the stroke dies unmade, the blade lowering.",
+    ])("passes a figurative death word: %s", (sentence) => {
+      expect(lifeFindings(sentence)).toEqual([]);
+    });
+
+    it("still flags a direct death claim about an actor the ledger keeps alive", () => {
+      const found = lifeFindings("\nSnag dies.");
+      expect(found.map((f) => f.kind)).toEqual(["ledger-contradiction"]);
+    });
+  });
+
   describe("hidden-info and secret trackers", () => {
     function hiddenFindings(extra: string) {
       const d = loadClean();
@@ -249,9 +276,9 @@ describe("code checks", () => {
 
 const REAL_10 = {
   "provider-playtest":
-    "The amber light finds Greyhollow Ford gone quiet in the wrong way \u2014 no bell, no ferry-keeper's call across the water, only the river shouldering past its banks and not one bird in the reeds. The ferry sits chained at its post. The ferry-house door stands open on nothing.\n\nInside, a rope hangs cut a yard off the floor, and the strongbox lies pried and empty on its side. Small clawed tracks cross the dust \u2014 not toward the water, but downriver, along the causeway, away from the crossing you meant to take.\n\nAbove, the loft boards creak once, then hold still, as if something up there is holding its breath to match yours.",
+    "The amber light finds Greyhollow Ford gone quiet in the wrong way — no bell, no ferry-keeper's call across the water, only the river shouldering past its banks and not one bird in the reeds. The ferry sits chained at its post. The ferry-house door stands open on nothing.\n\nInside, a rope hangs cut a yard off the floor, and the strongbox lies pried and empty on its side. Small clawed tracks cross the dust — not toward the water, but downriver, along the causeway, away from the crossing you meant to take.\n\nAbove, the loft boards creak once, then hold still, as if something up there is holding its breath to match yours.",
   "provider-playtest-failed-2":
-    "The ford announces itself before you see it \u2014 water shouldering over stone, loud enough to swallow footsteps. The ferry sits chained to its post, patient and useless. The ferry-house door hangs open on one hinge, and inside, the bell-rope lies cut on the floorboards, the strongbox pried and empty beside it. No birds. No bell. Amber light slants through the gaps in the wall, catching small clawed tracks pressed into the dust \u2014 not toward the far bank, but south, along the causoway, downriver.\n\nOverhead, something shifts. A single creak, deliberate, like weight settled and then stilled, waiting to see if you noticed.",
+    "The ford announces itself before you see it — water shouldering over stone, loud enough to swallow footsteps. The ferry sits chained to its post, patient and useless. The ferry-house door hangs open on one hinge, and inside, the bell-rope lies cut on the floorboards, the strongbox pried and empty beside it. No birds. No bell. Amber light slants through the gaps in the wall, catching small clawed tracks pressed into the dust — not toward the far bank, but south, along the causoway, downriver.\n\nOverhead, something shifts. A single creak, deliberate, like weight settled and then stilled, waiting to see if you noticed.",
 };
 
 describe("dice-lines false positive (multi-paragraph prose)", () => {
@@ -274,14 +301,14 @@ describe("dice-lines false positive (multi-paragraph prose)", () => {
 
   it("still counts a trailing block of rendered dice lines", () => {
     const text =
-      "One.\n\nTwo.\n\nTamsin Vale \u2014 Strike: 1d20+5 \u2192 12+5 = 17 vs AC 13: Hit\nGoblin takes 6 slashing (7\u21921 HP)";
+      "One.\n\nTwo.\n\nTamsin Vale — Strike: 1d20+5 → 12+5 = 17 vs AC 13: Hit\nGoblin takes 6 slashing (7→1 HP)";
     const { prose, diceLines } = splitNarration(text);
     expect(prose).toBe("One.\n\nTwo.");
     expect(diceLines).toHaveLength(2);
   });
 
   it("treats a trailing prose block without arrows as prose", () => {
-    const { diceLines } = splitNarration("One.\n\nTwo \u2014 a yard off.");
+    const { diceLines } = splitNarration("One.\n\nTwo — a yard off.");
     expect(diceLines).toEqual([]);
   });
 });

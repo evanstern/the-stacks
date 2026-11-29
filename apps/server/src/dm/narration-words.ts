@@ -53,8 +53,7 @@ export const NUMBER_WORDS: Readonly<Record<string, number>> = {
 export const EITHER_OR_END = /[^.!?\n]*\bor\b[^.!?\n]*\?\s*$/;
 
 /** The literal stock ending "What do you do?" at the end of prose (TASK-0204, TASK-0214). */
-export const STOCK_ENDING =
-  /\bwhat do you(?: all| two)? do\?["'\u201d\u2019]*$/i;
+export const STOCK_ENDING = /\bwhat do you(?: all| two)? do\?["'”’]*$/i;
 
 const NUM_ALT = Object.keys(NUMBER_WORDS).join("|");
 /** Count claim shapes (FR-007). Each is global; build a fresh copy per scan. */
@@ -128,4 +127,32 @@ export function hasCountClaim(text: string): boolean {
     COUNT_PATTERNS.noneLeft,
     COUNT_PATTERNS.allDown,
   ].some((src) => new RegExp(src, "iu").test(text));
+}
+
+const escapeWord = (s: string): string =>
+  s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const NEGATION_GAP_RE = new RegExp(
+  `(?<![\\p{L}])(?:${NEGATIONS.map(escapeWord).join("|")})(?![\\p{L}])`,
+  "iu",
+);
+
+/**
+ * True when a death or down word attaches to the name that ends just before `between`
+ * (the text from the end of the name to the start of the word). Shared by the runtime
+ * life-state check and the playtest auditor (TASK-0357): "the goblin is dead" attaches,
+ * "the goblin's plan dies unspoken" does not.
+ */
+export function lifeWordAttaches(between: string, word: string): boolean {
+  if (/[,;:—]/.test(between) || NEGATION_GAP_RE.test(between)) return false;
+  const gap = between.split(/\s+/).filter(Boolean);
+  if (gap.length > 3 || gap.some((w) => !ATTRIBUTION_GAP.has(w.toLowerCase())))
+    return false;
+  // "killed", "slain" and "knocked out" attribute only after a passive auxiliary.
+  if (
+    /^(?:killed|slain|knocked out)$/i.test(word) &&
+    !gap.some((w) => PASSIVE_AUX.has(w.toLowerCase()))
+  )
+    return false;
+  return true;
 }
