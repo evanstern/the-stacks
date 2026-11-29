@@ -1,6 +1,7 @@
 import {
   type ActorRef,
   type Intent,
+  KIND_RULES,
   type ParseContext,
   parse,
 } from "@the-stacks/intent";
@@ -15,6 +16,8 @@ export interface SendContext {
   mode: "free" | "turn";
   /** Turn mode and this player holds the turn (FR-022). */
   active: boolean;
+  /** The sender is the human DM: never refused for turn order. */
+  dm?: boolean;
   resolve?: ParseContext["resolve"];
   /** Injectable for tests; the default is `int-` plus a UUID. */
   id?: string;
@@ -28,6 +31,15 @@ export type SendRoute =
       declare: { text: string; characterId: string | null; scope: "character" };
     }
   | { kind: "refused"; message: string };
+
+/** Intent groups a player may not send off turn (spec 133 FR-003); reactions and talk are exempt. */
+const OFF_TURN_REFUSED: ReadonlySet<string> = new Set([
+  "deed",
+  "check",
+  "combat",
+  "movement",
+  "turn",
+]);
 
 /** Plain prose opens with none of the grammar's lead characters. */
 const isPlainProse = (t: string): boolean => !/^[/"@*(&$#]/.test(t);
@@ -50,6 +62,16 @@ export function routeSend(text: string, ctx: SendContext): SendRoute {
     ...(ctx.resolve ? { resolve: ctx.resolve } : {}),
   });
   if (!parsed.ok) return { kind: "refused", message: parsed.refusal.message };
+  if (
+    ctx.mode === "turn" &&
+    !ctx.active &&
+    !ctx.ooc &&
+    !ctx.dm &&
+    ctx.actor.kind === "pc" &&
+    OFF_TURN_REFUSED.has(KIND_RULES[parsed.intent.kind].group)
+  ) {
+    return { kind: "refused", message: "It is not your turn." };
+  }
   if (
     ctx.mode === "turn" &&
     ctx.active &&

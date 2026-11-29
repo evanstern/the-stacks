@@ -544,3 +544,64 @@ test("a public ai:dm ooc talk row is an aside in a player's model (spec 114)", (
   );
   assert.ok(!m.transcript.some((i) => i.kind === "aside" && i.text === text));
 });
+
+test("banner and action bar follow turn mode and who holds the turn (spec 133)", () => {
+  const modeIds = turnModeCombat.events
+    .filter((e) => e.type === "table-mode.changed")
+    .map((e) => e.seq);
+  const [ana] = turnModeCombat.viewers.players;
+  const through = (seq) => turnModeCombat.events.filter((e) => e.seq <= seq);
+  const free = vm(through(modeIds[0] - 1), ana);
+  assert.equal(free.banner, null);
+  assert.equal(free.actionBar, null);
+  const mine = vm(through(modeIds[0]), ana);
+  assert.equal(mine.banner.activeLabel, "Ana");
+  assert.deepEqual(mine.banner.pips, { action: true, bonus: true });
+  const tokens = mine.actionBar.verbs.map((v) => v.token);
+  assert.ok(tokens.includes("/attack") && tokens.includes("/end"));
+  assert.equal(
+    mine.actionBar.verbs.find((v) => v.token === "/attack").seed,
+    "/attack @",
+  );
+  const theirs = vm(through(modeIds[1]), ana);
+  assert.notEqual(theirs.banner, null);
+  assert.equal(theirs.actionBar, null);
+});
+
+test("pips drain as the engine records spend, and a stale record reads as unspent (spec 133 AC1)", () => {
+  const modeIds = turnModeCombat.events
+    .filter((e) => e.type === "table-mode.changed")
+    .map((e) => e.seq);
+  const [ana] = turnModeCombat.viewers.players;
+  const p = project(
+    turnModeCombat.events.filter((e) => e.seq <= modeIds[0]),
+    ana,
+  );
+  const enc = p.encounter;
+  const view = (economy) => {
+    p.engine.encounter.economy = economy;
+    return toTableViewModel(p, { actor: ana.userId, proposals: [] });
+  };
+  const eco = (over) => ({
+    combatantId: enc.activeCombatantId,
+    round: enc.round,
+    actionUsed: false,
+    bonusActionUsed: false,
+    ...over,
+  });
+  const spent = view(eco({ actionUsed: true }));
+  assert.deepEqual(spent.banner.pips, { action: false, bonus: true });
+  assert.ok(!spent.actionBar.verbs.some((v) => v.token === "/attack"));
+  assert.ok(spent.actionBar.verbs.some((v) => v.token === "/move"));
+  assert.deepEqual(view(eco({ bonusActionUsed: true })).banner.pips, {
+    action: true,
+    bonus: false,
+  });
+  assert.deepEqual(
+    view(eco({ actionUsed: true, round: enc.round + 1 })).banner.pips,
+    {
+      action: true,
+      bonus: true,
+    },
+  );
+});

@@ -59,6 +59,7 @@ export const KIND_LABEL: Record<string, string> = {
   save: "Save",
   say: "Say",
   emote: "Emote",
+  end_turn: "End turn",
 };
 
 export function kindLabel(kind: string): string {

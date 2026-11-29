@@ -331,6 +331,7 @@ export function Composer({
       characterId: real?.id ?? null,
       mode: composer.mode,
       active: composer.active,
+      dm: composer.dm,
       resolve,
     });
     if (route.kind === "refused") {
