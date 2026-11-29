@@ -43,7 +43,7 @@ sources:
   - apps/server/seeds/greyhollow-ford-trio.json
   - biome.json
 size_budget_exempt: both notes sat within 30 chars of the 8000 budget before TASK-0180; the talk path got its own note (dm-talk-triggers) and only a pointer line lands here; the rest is one pipeline each, not splittable without a TASK of its own
-verified_against: 06fd49610a6fa7d116af98f64c22a494de2b97ba
+verified_against: 34c582c273aaa37662fc25a4d7e2ce5b03448bf8
 ---
 
 # DM runtime
