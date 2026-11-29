@@ -9,7 +9,7 @@ sources:
   - healthcheck.js
   - scripts/env-lib.mjs
   - scripts/env.mjs
-verified_against: 936ef80ddabab72f556ad9a3b449cdaad3a300db
+verified_against: 5658e6e6b68c2a59c4431570b6398988a1fd45a3
 ---
 
 # Compose stack
