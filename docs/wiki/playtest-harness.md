@@ -28,7 +28,7 @@ sources:
   - apps/server/seeds/greyhollow-ford-reed-camp.json
   - apps/server/dm-scripts/runbook-a-reed-camp.json
 size_budget_exempt: the note sat within 40 chars of the 8000 budget before TASK-0195; the per-runbook scenario section is a short pointer to docs/design/playtest-scenarios.md, and the in-process harness above is one pipeline that does not split without a TASK of its own
-verified_against: 06fd49610a6fa7d116af98f64c22a494de2b97ba
+verified_against: 591f1fddab9ba8d2e5df8814b41592be8b40837b
 ---
 
 # Playtest harness
@@ -94,7 +94,7 @@ already in flight.
 
 `export.ts`: `writeRunDir` writes atomically (tmp then rename) `run.json` (manifest),
 `transcript.jsonl` (DM view, every row), `transcript.md` (player view), `ledger.json`,
-`jobs.json` (the `/dm` turns item shape, no prompt text; a turn item also carries `factsThrough`, the checkpoint's facts window end or `null`, and `narrationSeqs`, the narration seqs the job shipped, spec 115), `usage.json`, and `report.json` /
+`jobs.json` (the `/dm` turns item shape, no prompt text; a turn item also carries `factsThrough`, the checkpoint's facts window end or `null`, and `narrationSeqs`, the narration seqs the job shipped, spec 115), `failed-calls.json` (spec 140: every call that kept a redacted reply excerpt, the source of a replay fixture), `usage.json`, and `report.json` /
 `report.md` when audited. Default `.playtests/<runId>/` (gitignored); `--out` overrides. `exportSession` reads a session read-only; `readRunDir` re-reads a saved directory.
 
 ## The auditor
@@ -156,7 +156,7 @@ plays (TASK-0195, `docs/design/playtest-scenarios.md`). Parts: a seed, an option
 `DM_FAKE_SCRIPT` setup script, a checklist file under `docs/playtests/scenarios/`. The
 `playtest-run` skill's `checklist.mjs derive --scenario <file>` adds the file's rows;
 `local-table.mjs seed <creds> <port> <seedId> a,b` seats two humans and `act` declares and
-commits one action. `watch.mjs` prints per turn `truncated=` and, after the spend line, `attempt-1 failures f/n = p%` and `out-max <purpose>=<tokens>` (TASK-0273). Runbook A ships seed `greyhollow-ford-reed-camp` and script
+commits one action (character `party` makes it party-scope; `comment` posts a stance, TASK-0349). A strict script needs a fresh stack per rehearsal; `r1-intent-reed-camp` plays typed `/move`, `/attack` and `/end` with no interpret call (spec 139). `watch.mjs` prints per turn `truncated=` and, after the spend line, `attempt-1 failures f/n = p%` and `out-max <purpose>=<tokens>` (TASK-0273). Runbook A ships seed `greyhollow-ford-reed-camp` and script
 `runbook-a-reed-camp`; a script consumes its calls in order, so a companion prompt must be scripted.
 
 Spec 100: the `greyhollow-ford-reed-camp` seed now declares a space (start `causeway`, hidden `reed-camp` and `camp-post`) and zone fields ([[seed-npc-presence]]).

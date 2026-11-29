@@ -533,6 +533,7 @@ export async function runPlaytest(
     ),
     ledger: artifacts.ledger,
     jobs: artifacts.jobs,
+    failedCalls: artifacts.failedCalls,
     usage: { records, totals },
     ...(report ? { report, reportMd: renderReport(report) } : {}),
   });

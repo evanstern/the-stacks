@@ -489,6 +489,7 @@ async function cmdAudit(ctx: Ctx, v: Values["values"]): Promise<number> {
       transcriptMd: renderTranscript(exported.transcript, exported.ledger),
       ledger: exported.ledger,
       jobs: exported.jobs,
+      failedCalls: exported.failedCalls,
     });
     contents = { manifest, ...exported };
     sourceMode = "session";

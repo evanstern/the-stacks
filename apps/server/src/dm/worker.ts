@@ -119,6 +119,13 @@ export interface DmWorker {
   stop(): Promise<void>;
 }
 
+const PUBLIC_NOTICE_TRIGGERS: ReadonlySet<string> = new Set([
+  "talk",
+  "commit",
+  "intent",
+  "ruling",
+]);
+
 const defaultLog = (line: Record<string, unknown>) =>
   console.log(JSON.stringify(line));
 
@@ -148,6 +155,26 @@ export function createDmWorker(deps: DmWorkerDeps): DmWorker {
       log({
         event: "dm.notice.failed",
         sessionId,
+        message: error instanceof Error ? error.message : String(error),
+      });
+    }
+  }
+
+  /**
+   * TASK-0345: the one public "could not answer" notice for a failed player-facing turn
+   * (talk, commit, intent, ruling). Called once per failure, so a turn never writes two.
+   */
+  async function readNotice(job: {
+    sessionId: string;
+    input: { trigger: string };
+  }) {
+    if (!PUBLIC_NOTICE_TRIGGERS.has(job.input.trigger)) return;
+    try {
+      await submitReadFailureNotice(deps, job.sessionId);
+    } catch (error) {
+      log({
+        event: "dm.notice.failed",
+        sessionId: job.sessionId,
         message: error instanceof Error ? error.message : String(error),
       });
     }
@@ -259,6 +286,7 @@ export function createDmWorker(deps: DmWorkerDeps): DmWorker {
         })
       ) {
         await notice(job.sessionId, "presence", presenceFailure.kind);
+        await readNotice(job);
       }
       return;
     }
@@ -296,6 +324,7 @@ export function createDmWorker(deps: DmWorkerDeps): DmWorker {
         })
       ) {
         await notice(job.sessionId, "assemble", "seed");
+        await readNotice(job);
       }
       return;
     }
@@ -414,17 +443,7 @@ export function createDmWorker(deps: DmWorkerDeps): DmWorker {
       });
       if (finished) {
         await notice(job.sessionId, outcome.node, outcome.error.kind);
-        if (job.input.trigger === "talk") {
-          try {
-            await submitReadFailureNotice(deps, job.sessionId);
-          } catch (error) {
-            log({
-              event: "dm.notice.failed",
-              sessionId: job.sessionId,
-              message: error instanceof Error ? error.message : String(error),
-            });
-          }
-        }
+        await readNotice(job);
       }
       return;
     }

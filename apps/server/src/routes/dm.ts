@@ -419,6 +419,7 @@ export function createDmRoutes({
         costUsd: r.costUsd,
         durationMs: r.durationMs,
         httpAttempts: r.httpAttempts,
+        replyExcerpt: r.replyExcerpt,
         at: r.createdAt.toISOString(),
       })),
       nextAfter: page.rows.at(-1)?.id ?? q.after,

@@ -7,6 +7,7 @@ import type {
 } from "../../ai/types.js";
 import type { DmPurpose } from "../purposes.js";
 import type { ModelCallRecord, NodeDeps, NodeError } from "./context.js";
+import { redactSecrets } from "./redact.js";
 
 /**
  * The shared model-call helpers (contracts/node-seam.md "Model calls").
@@ -79,6 +80,7 @@ async function settle(
   errorKind: ErrorKind | null,
   usage: UsageRecord | null,
   calls: ModelCallRecord[],
+  reply?: string,
 ): Promise<void> {
   const base = {
     purpose: req.purpose,
@@ -97,6 +99,11 @@ async function settle(
     ...base,
     outcome,
     httpAttempts: usage?.attempts ?? null,
+    // Spec 140: a non-ok reply keeps a bounded, redacted excerpt in the ledger.
+    replyExcerpt:
+      reply !== undefined && outcome !== "ok"
+        ? excerptOf(redactSecrets(reply))
+        : null,
   });
 }
 
@@ -407,6 +414,7 @@ export async function callJson<T>(
     null,
     first.usage,
     calls,
+    first.text,
   );
 
   const attempts: AttemptExcerpt[] = [attemptOf(1, first, parsedFirst.issues)];
@@ -433,6 +441,7 @@ export async function callJson<T>(
     null,
     second.usage,
     calls,
+    second.text,
   );
   attempts.push(attemptOf(2, second, parsedSecond.issues));
   return {
@@ -470,6 +479,7 @@ export async function callText(
     null,
     result.usage,
     calls,
+    result.text,
   );
   return {
     ok: true,

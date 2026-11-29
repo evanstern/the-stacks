@@ -15,7 +15,7 @@ sources:
   - apps/server/drizzle/0007_aromatic_baron_zemo.sql
   - apps/server/drizzle/0008_bored_blade.sql
   - apps/server/drizzle/0009_certain_rick_jones.sql
-verified_against: da173eaa7e314723c52253f0ebe17488e9480ee1
+verified_against: 34c582c273aaa37662fc25a4d7e2ce5b03448bf8
 ---
 
 # Database Schema
@@ -108,8 +108,9 @@ attempt, inserted as the attempt ends and never updated. Identity `bigint` `id` 
 cursor, read in number mode), `job_id` uuid FK to `jobs.id` `ON DELETE CASCADE`, `session_id`
 (no FK), `job_kind`, `job_attempt`, `purpose`, `prompt_version`, `call_attempt`, `outcome`,
 `error_kind`, then nullable `provider`, `model`, `input_tokens`, `output_tokens`, `cost_usd`
-(double; null when unpriced, never 0), `duration_ms`, `http_attempts`, and `created_at`. It has
-no prompt or completion column. Checks: `dm_model_calls_job_kind_valid` (`turn`, `companion`,
+(double; null when unpriced, never 0), `duration_ms`, `http_attempts`, `reply_excerpt` (text; spec 140, migration `0010`: the redacted, bounded reply of a non-`ok`
+attempt, null otherwise), and `created_at`. It has
+no prompt column. Checks: `dm_model_calls_job_kind_valid` (`turn`, `companion`,
 `chronicle`), `dm_model_calls_call_attempt_valid` (1 or 2), `dm_model_calls_outcome_valid`
 (`ok`, `invalid-json`, `schema-mismatch`, `truncated`, `error`, `aborted`; `truncated` added by migration 0008, TASK-0192; `schema-mismatch` by migration 0009, TASK-0203). Indexes: `dm_model_calls_session_idx`
 `(session_id, id)` and `dm_model_calls_job_idx` `(job_id)`. Who writes and reads it:

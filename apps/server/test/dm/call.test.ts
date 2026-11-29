@@ -829,3 +829,48 @@ describe("output spec and truncated log (TASK-0273)", () => {
     expect(lines.some((l) => l.event === "dm.call.invalid-json")).toBe(false);
   });
 });
+
+describe("reply excerpt on non-ok calls (spec 140)", () => {
+  const record = async (replies: ReturnType<typeof text>[]) => {
+    const recorded: RecordedCall[] = [];
+    await callJson(
+      {
+        gateway: gatewayOf(replies).gateway,
+        recordCall: async (c) => {
+          recorded.push(c);
+        },
+      },
+      req(),
+    );
+    return recorded;
+  };
+
+  it("keeps the reply of a failed attempt and nothing for an ok one", async () => {
+    const recorded = await record([text('{"n":"x"}'), text('{"n": 1}')]);
+    expect(recorded.map((c) => [c.outcome, c.replyExcerpt])).toEqual([
+      ["schema-mismatch", '{"n":"x"}'],
+      ["ok", null],
+    ]);
+  });
+
+  it("bounds a long reply", async () => {
+    const recorded = await record([text("a".repeat(20000)), text('{"n":1}')]);
+    const ex = recorded[0]?.replyExcerpt as string;
+    expect(ex.length).toBeLessThan(9000);
+    expect(ex).toContain("characters elided");
+  });
+
+  it("redacts secrets before storing", async () => {
+    const recorded = await record([
+      text(
+        'oops {"api_key": "abcdef123456", "h": "Bearer abc.def-ghi123456"} sk-abcdef1234567890',
+      ),
+      text('{"n":1}'),
+    ]);
+    const ex = recorded[0]?.replyExcerpt as string;
+    expect(ex).not.toContain("abcdef123456");
+    expect(ex).not.toContain("abc.def-ghi123456");
+    expect(ex).not.toContain("sk-abcdef");
+    expect(ex).toContain("[redacted]");
+  });
+});

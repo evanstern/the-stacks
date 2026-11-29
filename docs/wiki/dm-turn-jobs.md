@@ -20,7 +20,7 @@ sources:
   - apps/server/src/dm/companion.ts
   - apps/server/src/dm/chronicle.ts
 size_budget_exempt: both notes sat within 30 chars of the 8000 budget before TASK-0180; the talk path got its own note (dm-talk-triggers) and only a pointer line lands here; the rest is one pipeline each, not splittable without a TASK of its own
-verified_against: 18b5a8143edac670e86a8f5d68e9ade6114b8218
+verified_against: 17fff2059839f3da14de50443088d5e56e1c3b3d
 ---
 
 # DM turn jobs
@@ -105,7 +105,7 @@ finishes the job `failed` with `failure.node = "presence"` and `jobs.error` `sto
 
 Each `ModelCallRecord` in `jobs.result.calls` (outcome `ok`, `invalid-json`, `schema-mismatch`, `truncated`, `error`) carries provider, model, tokens, `costUsd` and `durationMs` ([[ai-gateway]]). As each attempt ends, the worker's `recordCall` seam inserts
 one `dm_model_calls` row (`dm/model-calls.ts`; table in [[database-schema]]), bound to the job
-id, session id, kind and `jobs.attempts` of the claim. The ledger also holds attempts `calls` omits: an aborted attempt (`outcome: "aborted"`) and calls of a reclaimed attempt. So
+id, session id, kind and `jobs.attempts` of the claim; a non-`ok` attempt also stores a redacted, bounded `replyExcerpt` (spec 140, `reply_excerpt`). The ledger also holds attempts `calls` omits: an aborted attempt (`outcome: "aborted"`) and calls of a reclaimed attempt. So
 the ledger, not `calls`, is the cost authority. Every submission names the seqs the gate
 returned: `Submission.seqs`, `TurnCheckpoint.narration.seqs`, `CompanionSubmission.seqs` and the
 chronicle's `seqs` (`[]` on a refusal or on a submission recovered after reclaim). That is the

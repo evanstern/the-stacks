@@ -4,6 +4,7 @@ title: Narration says monsters are dead when the ledger shows them alive
 status: To Do
 assignee: []
 created_date: '2026-11-15T13:40:00Z'
+updated_date: '2026-11-29T06:11:58Z'
 labels:
   - bug
   - ws:narrate
@@ -21,8 +22,9 @@ TASK-0338 retest (2026-11-15, session 6031b671). life-states fails 31 times. At 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The runtime narration check rejects or repairs prose that marks an alive combatant dead.
-- [ ] #2 A replay of seq 266 from session 6031b671 passes life-states.
+- [ ] #1 The auditor life-states check attributes a death or unconscious word to its grammatical subject via an attribution helper shared with the runtime lifeStateHits; figurative uses ("the plan dies unspoken") no longer flag, and direct claims ("the goblin dies") still do.
+- [ ] #2 A replay test over seq 266, 277 and 292 of session 6031b671 passes life-states.
+- [ ] #3 Every remaining life-states fail in session 6031b671 (incl. the Snag loop lines) is classified as auditor false positive or genuine narration error, with the tally in the card notes; any genuine error that the runtime check passed gets a runtime fix and its own AC.
 <!-- AC:END -->
 
 ## Definition of Done
@@ -30,3 +32,9 @@ TASK-0338 retest (2026-11-15, session 6031b671). life-states fails 31 times. At 
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+CTO ruling (INF-79, 2026-11-29): Option A now; B gated on evidence. (1) Auditor fix: checkLifeStates (apps/server/src/playtest/auditor/checks.ts) must attribute a death/unconscious word to its grammatical subject. Extract the attribution logic from lifeStateHits (apps/server/src/dm/narration-check.ts) into a shared helper and use it in both places; do not fork a second copy. Keep a true-positive regression ('the lookout goblin dies' still flags). QA reviews checks.ts. (2) Before spec 129 is written, classify every remaining life-states fail in session 6031b671, including the 'Snag is dead' loop lines, as auditor false positive or genuine narration error. Record the tally on this card. (3) B (runtime hardening) only if (2) finds genuine errors that lifeStateHits passed. If it does, add an AC citing those seqs. (4) Repair mode: no change. Keep the current correction-line behaviour. Dropping sentences is out of scope; open a separate card with evidence if wanted. ACs reworded to match.
+<!-- SECTION:NOTES:END -->

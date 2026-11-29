@@ -8,6 +8,7 @@ import {
 import type { DbClient } from "../auth/session.js";
 import type { LegacyAuditRecord as AuditRecord } from "../dm/jobs.js";
 import { type DmJobRow, listDmJobs, type TurnTrigger } from "../dm/jobs.js";
+import { listFailedCalls } from "../dm/model-calls.js";
 import type { CheckRecord } from "../dm/nodes/check.js";
 import { readFrom } from "../events/log.js";
 import { toStoredEvent } from "../session/events.js";
@@ -83,7 +84,19 @@ export function toJobItem(job: DmJobRow): JobItem {
   };
 }
 
+/** Spec 140: a non-ok model call with its redacted reply excerpt, the source of a replay fixture. */
+export interface FailedCallItem {
+  id: number;
+  jobId: string;
+  purpose: string;
+  promptVersion: string;
+  callAttempt: number;
+  outcome: string;
+  replyExcerpt: string;
+}
+
 export interface SessionExport {
+  failedCalls: FailedCallItem[];
   transcript: StoredEvent[];
   ledger: LedgerRow[];
   jobs: JobItem[];
@@ -103,7 +116,16 @@ export async function exportSession(
   }
   const projections = await loadProjections(db, sessionId, { role: "dm" });
   const jobs = (await listDmJobs(db, sessionId, null)).map(toJobItem);
-  return { transcript, ledger: projections.ledger, jobs };
+  const failedCalls = (await listFailedCalls(db, sessionId)).map((r) => ({
+    id: r.id,
+    jobId: r.jobId,
+    purpose: r.purpose,
+    promptVersion: r.promptVersion,
+    callAttempt: r.callAttempt,
+    outcome: r.outcome,
+    replyExcerpt: r.replyExcerpt as string,
+  }));
+  return { failedCalls, transcript, ledger: projections.ledger, jobs };
 }
 
 export interface RunArtifacts {
@@ -113,6 +135,8 @@ export interface RunArtifacts {
   transcriptMd: string;
   ledger: LedgerRow[];
   jobs: JobItem[];
+  /** Written as `failed-calls.json` when given. */
+  failedCalls?: FailedCallItem[];
   usage?: unknown;
   report?: unknown;
   reportMd?: string;
@@ -142,6 +166,12 @@ export function writeRunDir(dir: string, a: RunArtifacts): void {
     `${JSON.stringify(a.ledger, null, 2)}\n`,
   );
   writeAtomic(join(dir, "jobs.json"), `${JSON.stringify(a.jobs, null, 2)}\n`);
+  if (a.failedCalls !== undefined) {
+    writeAtomic(
+      join(dir, "failed-calls.json"),
+      `${JSON.stringify(a.failedCalls, null, 2)}\n`,
+    );
+  }
   if (a.usage !== undefined) {
     writeAtomic(
       join(dir, "usage.json"),

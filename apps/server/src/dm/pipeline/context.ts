@@ -148,6 +148,8 @@ export interface ModelCallRecord {
 export type RecordedCall = Omit<ModelCallRecord, "outcome"> & {
   outcome: ModelCallRecord["outcome"] | "aborted";
   httpAttempts: number | null;
+  /** Spec 140: bounded, redacted reply text of a non-ok attempt; null otherwise. */
+  replyExcerpt?: string | null;
 };
 
 export type NodeErrorKind =

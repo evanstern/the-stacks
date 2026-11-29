@@ -13,7 +13,7 @@ sources:
   - apps/server/src/dm/gates/plan-gate.ts
   - apps/server/src/dm/seed/schema.ts
   - specs/033-director-robustness/contracts/rules-terms.md
-verified_against: 18b5a8143edac670e86a8f5d68e9ade6114b8218
+verified_against: 17fff2059839f3da14de50443088d5e56e1c3b3d
 ---
 
 # DM failure record and rules-term gates
@@ -36,8 +36,8 @@ holds `view`, `tokens`, `cap`, `actors`, `compressed` and the `node`; the runner
 `dm.node.state-overflow`; [[actor-snapshot]]) or `seed` (the bad-seed
 path, `detail: null`). The turn's `presenceSeq` sits beside `failure`. An `invalid-output` detail holds `purpose`, `promptVersion`, `issues` and
 one `AttemptExcerpt` per attempt (`outputTokens`, `chars`, `issues`, `excerpt`). `excerptOf`
-(`pipeline/call.ts`; a capped attempt settles as `truncated`, not `invalid-json`, and logs `dm.call.truncated`, TASK-0192, TASK-0273; a parsed reply that fails the schema settles `schema-mismatch`, TASK-0203; a discriminated-union miss reads `field "<key>" is missing or invalid; use one of: <values>`, spec 114 FR-011, via `issueText`; when a `talk` job fails for good the worker also posts the public read-failure notice, see [[dm-talk-triggers]]) bounds each excerpt: text up to 8,000 characters whole, else the first
-6,000, an elision marker, the last 2,000. A think-only reply fails with `not valid JSON: the reply held only a think block`; its excerpt keeps the raw think block (TASK-0181). The parser also accepts one top-level JSON object inside prose, a fence or an unclosed think block, and every unparsable attempt logs a `dm.call.invalid-json` line, and every schema failure a `dm.call.schema-mismatch` line, with a 200-char head and tail (TASK-0203). The `dm.turn.failed` log line carries the detail
+(`pipeline/call.ts`; a capped attempt settles as `truncated`, not `invalid-json`, and logs `dm.call.truncated`, TASK-0192, TASK-0273; a parsed reply that fails the schema settles `schema-mismatch`, TASK-0203; a discriminated-union miss reads `field "<key>" is missing or invalid; use one of: <values>`, spec 114 FR-011, via `issueText`; when a `talk`, `commit`, `intent` or `ruling` job fails for good the worker also posts one public read-failure notice, TASK-0345 spec 130, see [[dm-talk-triggers]]) bounds each excerpt: text up to 8,000 characters whole, else the first
+6,000, an elision marker, the last 2,000. A think-only reply fails with `not valid JSON: the reply held only a think block`; its excerpt keeps the raw think block (TASK-0181). The parser also accepts one top-level JSON object inside prose, a fence or an unclosed think block, and every unparsable attempt logs a `dm.call.invalid-json` line, and every schema failure a `dm.call.schema-mismatch` line, with a 200-char head and tail (TASK-0203). Spec 140 (TASK-0351): the ledger keeps that reply too. `callJson` and `callText` pass `recordCall` a `replyExcerpt` for an attempt that settles `invalid-json`, `schema-mismatch` or `truncated`: `redactSecrets` (`pipeline/redact.ts`) first, then the same `excerptOf` bound, stored in `dm_model_calls.reply_excerpt` (null for `ok`, `error`, `aborted`). The `dm.turn.failed` log line carries the detail
 without `attempts`, because they hold model text. `jobs.error` stays a fixed string
 ([[dm-turn-jobs]]).
 
