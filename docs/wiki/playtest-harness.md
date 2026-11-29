@@ -28,7 +28,7 @@ sources:
   - apps/server/seeds/greyhollow-ford-reed-camp.json
   - apps/server/dm-scripts/runbook-a-reed-camp.json
 size_budget_exempt: the note sat within 40 chars of the 8000 budget before TASK-0195; the per-runbook scenario section is a short pointer to docs/design/playtest-scenarios.md, and the in-process harness above is one pipeline that does not split without a TASK of its own
-verified_against: 06fd49610a6fa7d116af98f64c22a494de2b97ba
+verified_against: 34c582c273aaa37662fc25a4d7e2ce5b03448bf8
 ---
 
 # Playtest harness
@@ -94,7 +94,7 @@ already in flight.
 
 `export.ts`: `writeRunDir` writes atomically (tmp then rename) `run.json` (manifest),
 `transcript.jsonl` (DM view, every row), `transcript.md` (player view), `ledger.json`,
-`jobs.json` (the `/dm` turns item shape, no prompt text; a turn item also carries `factsThrough`, the checkpoint's facts window end or `null`, and `narrationSeqs`, the narration seqs the job shipped, spec 115), `usage.json`, and `report.json` /
+`jobs.json` (the `/dm` turns item shape, no prompt text; a turn item also carries `factsThrough`, the checkpoint's facts window end or `null`, and `narrationSeqs`, the narration seqs the job shipped, spec 115), `failed-calls.json` (spec 140: every call that kept a redacted reply excerpt, the source of a replay fixture), `usage.json`, and `report.json` /
 `report.md` when audited. Default `.playtests/<runId>/` (gitignored); `--out` overrides. `exportSession` reads a session read-only; `readRunDir` re-reads a saved directory.
 
 ## The auditor
