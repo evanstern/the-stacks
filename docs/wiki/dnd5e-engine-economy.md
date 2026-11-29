@@ -12,7 +12,7 @@ sources:
   - packages/dnd5e-engine/src/commands/spells.ts
   - packages/dnd5e-engine/src/spells.ts
   - packages/dnd5e-engine/test/commands/economy.test.ts
-verified_against: 1f2453c2a86d59f2405ffa64d4232eff4a0709b9
+verified_against: 4ae8e92673437b595e0de18f0788c9fd8b5b3692
 ---
 
 # 5e engine: action economy and Dodge
@@ -39,4 +39,4 @@ Part of the 5e engine ([[dnd5e-engine]]); the command entry point and refusal ru
 
 ## castingTime
 
-Each `SPELLS` entry (`src/spells.ts`) has `castingTime`, `action` or `bonus-action`. `healing-word` is `bonus-action`; the other seven (`bless` and `guidance`, spec 124, included) are `action`. The engine does not enforce it; the planner costs a `cast` with it.
+Each `SPELLS` entry (`src/spells.ts`) has `castingTime`, `action` or `bonus-action`. `healing-word` is `bonus-action`; the other nine (`bless` and `guidance`, spec 124, and the spec 126 riders included) are `action`. The engine does not enforce it; the planner costs a `cast` with it.
