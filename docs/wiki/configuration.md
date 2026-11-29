@@ -9,7 +9,8 @@ sources:
   - apps/server/scripts/migrate.ts
   - apps/server/src/cli/create-operator.ts
   - package.json
-verified_against: 7a36c9e9e90450f473fc5e54a082d0ce7c083727
+size_budget_exempt: TASK-0373 adds the AGENT_RO_PASSWORD paragraph to the one configuration note; the note sat within 300 chars of the 8000 budget and the env contract does not split without a TASK of its own
+verified_against: 5658e6e6b68c2a59c4431570b6398988a1fd45a3
 ---
 
 # Configuration
@@ -85,6 +86,8 @@ already had for that key, so editing the root file and re-running `env:up` is ho
 key (a rotated `NINEROUTER_API_KEY`, a changed `AI_PURPOSES`) reaches every worktree — there
 is no per-worktree override. `env:up` prints the inherited key names (never values); `.env`
 itself, in any worktree, is still git-ignored and never committed.
+
+`AGENT_RO_PASSWORD` (commented in `.env.example`) is hosted-dev only: the password for the read-only `agent_ro` Postgres role (migration 0011). It is hand-added to `/home/stacks/dev/.env` on vm-104 (see [[hosted-dev]]); `scripts/deploy-dev.mjs` applies it on deploy, and unset just warns.
 
 ## Connections
 
