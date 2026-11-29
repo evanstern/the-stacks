@@ -116,25 +116,85 @@
         "value": "Tamsin steadies her shield and lets the next turn come."
       }
     },
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}},
-    {"purpose": "dm.chronicle", "respond": {"type": "json", "value": {"entries": []}}}
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    },
+    {
+      "purpose": "dm.chronicle",
+      "respond": { "type": "json", "value": { "entries": [] } }
+    }
   ]
 }
