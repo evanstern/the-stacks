@@ -30,6 +30,7 @@ import { conditionText } from "./conditions.ts";
 import { dmSeatView } from "./dm-seat.ts";
 import { glossaryOf } from "./glossary.ts";
 import { historyOf } from "./history.ts";
+import { lifeRows, zoneChips } from "./life-state.ts";
 import { partyRows } from "./party.ts";
 import { presenceRows } from "./presence.ts";
 import { readIndicator } from "./read-ring.ts";
@@ -249,7 +250,14 @@ export function TableView({
             mode={model.mode}
           />
         </div>
-        <Margin party={party} mode={model.mode} conditions={conditionLines} />
+        <Margin
+          party={party}
+          mode={model.mode}
+          conditions={conditionLines}
+          life={lifeRows(projected)}
+          zones={zoneChips(projected)}
+          draft={canDraft ? draft : undefined}
+        />
       </div>
       <ReadRing indicator={indicator} />
       <div className="mx-auto w-full max-w-5xl">
