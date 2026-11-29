@@ -22,6 +22,11 @@ import {
   ProposalCreatedV1,
   ProposalRejectedV1,
 } from "./events/proposals.js";
+import {
+  ReactionAnsweredV1,
+  ReactionExtendedV1,
+  ReactionOfferedV1,
+} from "./events/reaction.js";
 import { SceneChangedV1 } from "./events/scene.js";
 import { ScenePresenceChangedV1 } from "./events/scene-presence.js";
 import { ZoneRevealedV1 } from "./events/space.js";
@@ -95,6 +100,9 @@ const sessionEntries: CatalogEntry[] = [
   session("zone.revealed", "state-change", ZoneRevealedV1),
   session("intent.recorded", "lifecycle", IntentRecordedV1),
   session("action.suggested", "lifecycle", ActionSuggestedV1),
+  session("reaction.offered", "lifecycle", ReactionOfferedV1),
+  session("reaction.answered", "lifecycle", ReactionAnsweredV1),
+  session("reaction.extended", "lifecycle", ReactionExtendedV1),
 ];
 
 const mechanicsEntries: CatalogEntry[] = MECHANICS_EVENT_TYPES.map((type) =>
@@ -153,6 +161,9 @@ type SessionPayloads = {
   "zone.revealed": z.infer<typeof ZoneRevealedV1>;
   "intent.recorded": z.infer<typeof IntentRecordedV1>;
   "action.suggested": z.infer<typeof ActionSuggestedV1>;
+  "reaction.offered": z.infer<typeof ReactionOfferedV1>;
+  "reaction.answered": z.infer<typeof ReactionAnsweredV1>;
+  "reaction.extended": z.infer<typeof ReactionExtendedV1>;
 };
 
 export type SessionNativeEvent = {
