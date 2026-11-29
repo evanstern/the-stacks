@@ -54,7 +54,7 @@ export const EITHER_OR_END = /[^.!?\n]*\bor\b[^.!?\n]*\?\s*$/;
 
 /** The literal stock ending "What do you do?" at the end of prose (TASK-0204, TASK-0214). */
 export const STOCK_ENDING =
-  /\bwhat do you(?: all| two)? do\?["'\\u201d\\u2019]*$/i;
+  /\bwhat do you(?: all| two)? do\?["'”’]*$/i;
 
 const NUM_ALT = Object.keys(NUMBER_WORDS).join("|");
 /** Count claim shapes (FR-007). Each is global; build a fresh copy per scan. */
