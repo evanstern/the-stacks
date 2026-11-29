@@ -703,6 +703,35 @@ export async function cancelFloorCheck(
   `);
 }
 
+/**
+ * Spec 128 FR-004: the operator stop. Fails every queued or running DM job of the session and
+ * clears the claim token, so a running worker's fenced writes (heartbeat, finish) miss and it
+ * stops. Returns how many jobs it stopped.
+ */
+export async function cancelDmJobs(
+  db: DbClient,
+  sessionId: string,
+): Promise<number> {
+  const stopped = await db
+    .update(jobs)
+    .set({
+      status: "failed",
+      stage: null,
+      claimToken: null,
+      error: "cancelled by operator",
+      finishedAt: new Date(),
+    })
+    .where(
+      and(
+        eq(jobs.sessionId, sessionId),
+        inArray(jobs.status, ["queued", "running"]),
+        inArray(jobs.kind, [...DM_JOB_KINDS]),
+      ),
+    )
+    .returning({ id: jobs.id });
+  return stopped.length;
+}
+
 /** Writes `result.checkpoint` (fenced). Returns false when fenced out. */
 export function saveCheckpoint(
   db: DbClient,
