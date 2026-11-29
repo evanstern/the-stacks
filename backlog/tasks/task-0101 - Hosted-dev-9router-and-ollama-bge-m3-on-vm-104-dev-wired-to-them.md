@@ -1,15 +1,15 @@
 ---
 id: TASK-0101
 title: 'Hosted dev: 9router and ollama bge-m3 on vm-104, dev wired to them'
-status: To Do
+status: In Progress
 assignee: []
-created_date: '2026-10-26 14:12'
-updated_date: '2026-11-08 19:55'
+created_date: '2026-10-26T14:12:00Z'
+updated_date: '2026-11-29T05:45:18Z'
 labels:
   - hosted-dev
   - ai
   - ops
-  - 'ws:platform'
+  - ws:platform
 milestone: m-10
 dependencies: []
 priority: high
@@ -29,6 +29,8 @@ Why: the operator stated the preferred setup on 2026-10-26: local 9router plus o
 The embedding column is fixed at 1024 (decision-0002), and bge-m3 is native 1024. Keep bge-m3 on both hosts so retrieval matches. Another embedding model would mean TASK-0035 plus re-embedding every book.
 
 Every command that changes vm-104 needs the operator's go on its exact text. Subscription logins for 9router are the operator's own. Secrets go only into dev's .env, set by the operator.
+
+Spec: specs/141-hosted-dev-ollama
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -40,7 +42,16 @@ Every command that changes vm-104 needs the operator's go on its exact text. Sub
 - [ ] #5 The hosted-dev wiki note and the ops runbook describe the AI setup.
 - [ ] #6 Every docker compose command in docs/ops/dev-vm-104.md runs from the runner checkout path with --env-file /home/stacks/dev/.env (from TASK-0037).
 - [ ] #7 The hosted-dev wiki note states where the compose files live on vm-104 (from TASK-0037).
+- [ ] #8 Spec phase: Phase 1 — Deploy definition (FR-001..FR-003)
+- [ ] #9 Spec phase: Phase 2 — Docs (FR-004, FR-005)
+- [ ] #10 Spec phase: Phase 3 — Hosted steps (Evan approval per command)
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All tests and checks run green
+- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
+<!-- DOD:END -->
 
 ## Implementation Notes
 
@@ -72,8 +83,14 @@ Still open: AC #2 (move stacks-ollama into the repo's deploy definition, pinned 
 CP-5 ruling 2026-11-08 (docs/design/r1-fast-table-runbook.md): TASK-0037 merged into this card (two doc lines in the same files). Its two AC are added here.
 <!-- SECTION:NOTES:END -->
 
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [ ] #1 All tests and checks run green
-- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
-<!-- DOD:END -->
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-11-29T05:45:18Z
+
+---
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=cc/claude-sonnet-5-5[1m]
+
+---
+<!-- COMMENTS:END -->
