@@ -9,7 +9,7 @@ sources:
   - packages/dnd5e-engine/src/commands/move.ts
   - packages/dnd5e-engine/src/commands/attacks.ts
   - packages/dnd5e-engine/src/commands/spells.ts
-verified_against: 9ff0633f6b15c793fd68329cf9ffe936dcd9e574
+verified_against: b6c49d9a678e4ec71b088c12c37b3a0bd7c72ae1
 ---
 
 Part of the 5e engine ([[dnd5e-engine]]); the command entry point and refusal rules are there. Spec 125 leaves sides untouched: `turn.advance` now rolls repeat saves (it takes the rng) and `spell.cast` gains `hold-person`; neither reads or changes pairs or sides.

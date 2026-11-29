@@ -13,7 +13,7 @@ sources:
   - packages/dnd5e-engine/src/schema/state.ts
   - packages/dnd5e-engine/src/schema/events.ts
   - packages/dnd5e-engine/src/evolve.ts
-verified_against: 86f6137d4e61abc45189c8d2bfa454718476e5af
+verified_against: b6c49d9a678e4ec71b088c12c37b3a0bd7c72ae1
 ---
 
 # 5e engine: concentration and roll bonuses
