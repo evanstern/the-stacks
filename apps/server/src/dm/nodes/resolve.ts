@@ -927,15 +927,16 @@ async function directorOpening(
       const ready = await deps.loadProjections(ctx.job.sessionId);
       const monsters = eligibleMonsters(ready, enc);
       if (monsters.length === 0) return;
-      const ids = [
-        ...p.party
-          .filter(
-            (m) =>
-              m.combatantId && m.combatant && m.combatant.lifeState !== "dead",
-          )
-          .map((m) => m.combatantId as string),
-        ...monsters,
-      ];
+      const partyIds = p.party
+        .filter(
+          (m) =>
+            m.combatantId && m.combatant && m.combatant.lifeState !== "dead",
+        )
+        .map((m) => m.combatantId as string);
+      // Spec 128 FR-006: no living party member means no fight to start; a monster-only order
+      // would run `npc-turn` jobs forever (`partyDown` needs a party entry in the order).
+      if (partyIds.length === 0) return;
+      const ids = [...partyIds, ...monsters];
       const init = await run.mech(
         "director:initiative",
         {
