@@ -99,6 +99,9 @@ row's `payload_version`. Every type below is at version 1.
 | `party.member.changed` | `state-change` | any | `PartyMemberChangedV1` |
 | `tracker.changed` | `state-change` | `dm` only | `TrackerChangedV1` |
 | `journal.entry.added` | `record` | any | `JournalEntryAddedV1` |
+| `reaction.offered` | `lifecycle` | any (written with the owner's user id) | `ReactionOfferedV1` (spec 135, decision-0044) |
+| `reaction.answered` | `lifecycle` | any (owner's user id) | `ReactionAnsweredV1` (spec 135) |
+| `reaction.extended` | `lifecycle` | any (owner's user id) | `ReactionExtendedV1` (spec 135) |
 | each of the 18 engine event types | `marker` or `state-change` | any | `MechanicsEnvelopeV1` |
 
 Kinds (research R4):
@@ -412,8 +415,7 @@ A refusal writes nothing.
 `specs/029-proposal-gate/contracts/proposal-events.md`, "Suggestions and the read marker".
 
 **Amendment (TASK-0271).** Amended 2026-11-09 (operator ruling 2026-11-09, spec 100 OQ-1). The catalog gains `zone.revealed`
-(`state-change`, any, `ZoneRevealedV1`; the gate writes it, always `public`). It carries a map
-delta, so it has no `before` or `after`. Payload versions are unchanged. Detail:
+(`state-change`, any, `ZoneRevealedV1`; the gate writes it, always `public`). It carries a map delta, so it has no `before` or `after`. Payload versions are unchanged. Detail:
 `specs/100-spatial-events/contracts/zone-revealed.md`.
 
 **Amendment (TASK-0199).** Amended 2026-11-11 (spec `specs/066-one-chat-stream`, plan.md "Frozen-contract amendments", row C-4; P-04, decision-0030).
