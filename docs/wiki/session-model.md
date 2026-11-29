@@ -28,7 +28,7 @@ sources:
   - apps/server/src/session/events.ts
   - apps/server/src/session/projections.ts
 size_budget_exempt: spec 102 adds the intent kind paragraph and TASK-0199 (spec 066) adds the suggestion and read-rule paragraph to the one session-model note; it does not split without a TASK of its own
-verified_against: 8a133b911d7bec9d1f2e0ad294a520ae34110dff
+verified_against: 802ccf092477684d613470c0769f0b81af3f0709
 ---
 
 # Session model
