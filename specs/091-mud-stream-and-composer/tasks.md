@@ -253,8 +253,10 @@ Prerequisite: TASK-0247 merged; merge `origin/main` first.
 ## Phase P6: Verify
 
 - [x] T115 `pnpm ci:check`, wiki freshness, `tiers.mjs --check`, bridge gate; report exit codes.
-- [ ] T116 **[orchestrator]** Brave live check of the pill, dropdown, Tab, noun expansion and way button
+- [x] T116 **[orchestrator]** Brave live check of the pill, dropdown, Tab, noun expansion and way button
       at 1280 px and 390 px; shots under `evidence/`. Record dispatch lines on the card.
+      Passed 2026-11-29 (INF-78); evidence: `specs/091-mud-stream-and-composer/evidence/live-check-part2.md`
+      (screenshots stay local; binary push is not possible through the connector).
 
 **Dependencies**: P1 before P2 before P3; P4 after P3; P5 after P4; P6 last. TASK-0275 and TASK-0277
 draft-hold until TASK-0329 merges.
