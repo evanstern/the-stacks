@@ -9,7 +9,8 @@ sources:
   - apps/server/scripts/migrate.ts
   - apps/server/src/cli/create-operator.ts
   - package.json
-verified_against: 7a36c9e9e90450f473fc5e54a082d0ce7c083727
+size_budget_exempt: the note sat under the 8000 budget before TASK-0373; the AGENT_RO_PASSWORD mention is one clause in the one env-var contract note, which does not split without a TASK of its own
+verified_against: 5658e6e6b68c2a59c4431570b6398988a1fd45a3
 ---
 
 # Configuration
@@ -92,7 +93,7 @@ Read by [[server-entrypoint-and-app]] (`index.ts` calls `loadConfig()` once, unc
 and by [[compose-stack]]'s env-var contract. `.env.example` is the template `docker-compose.yml`
 and this file both assume, and now also documents the AI gateway's three env vars (see
 [[ai-gateway]]), retrieval's three (see [[retrieval]]), and (TASK-0027) answering's one,
-`ASK_MIN_SIMILARITY` (see [[rules-answerer]]), a commented six-purpose `AI_PURPOSES` example (`maxTokens` 4000, `dm.interpret` 8000; `"structured":"tool"`; TASK-0273) for [[dm-runtime]], and a commented `DM_FAKE_SCRIPT`. See [[overview]]'s "environment contract"
+`ASK_MIN_SIMILARITY` (see [[rules-answerer]]), a commented six-purpose `AI_PURPOSES` example (`maxTokens` 4000, `dm.interpret` 8000; `"structured":"tool"`; TASK-0273) for [[dm-runtime]], a commented `DM_FAKE_SCRIPT`, and (TASK-0373) a commented `AGENT_RO_PASSWORD` ([[hosted-dev]]; not read by `loadConfig`). See [[overview]]'s "environment contract"
 callout for the same trap at a higher level.
 
 ## Operational notes

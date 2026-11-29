@@ -309,6 +309,7 @@ async function deploy(
   }
   if (runCompose(["run", "--rm", "migrate"], sha).status !== 0)
     reportFailure(prev);
+  setAgentRoPassword(sha);
   const swapFiles = forceUnhealthy ? [FORCE_UNHEALTHY_COMPOSE] : [];
   const swapped =
     runCompose(["up", "-d", "--no-build", "app"], sha, swapFiles).status === 0;
@@ -329,6 +330,60 @@ async function deploy(
     (await verify(prev));
   console.log(rolledBack ? `dev is serving ${prev}` : "dev is not serving");
   process.exit(1);
+}
+
+/**
+ * TASK-0373: set the `agent_ro` login password from AGENT_RO_PASSWORD in the
+ * dev secrets file (the role itself comes from migration 0011). Unset ->
+ * warn and skip; never fails the deploy. The password travels in the exec env
+ * (not argv) and is quoted server-side with format(%L), so it appears in
+ * no argv, log, or echoed command.
+ */
+function setAgentRoPassword(sha) {
+  const creds = parseEnvKeys(readFileSync(DEV_ENV_FILE, "utf8"));
+  const password = creds.AGENT_RO_PASSWORD;
+  if (!password) {
+    console.warn(
+      "warning: AGENT_RO_PASSWORD not set in the dev secrets file; skipping agent_ro password.",
+    );
+    return;
+  }
+  // The value reaches psql via the container env (`-e NAME` inherits it, so
+  // it is never in argv) and is read with a backtick \\set.
+  const sql =
+    "\\set pw `printenv AGENT_RO_PW`\nSELECT format('ALTER ROLE agent_ro PASSWORD %L', :'pw') \\gexec\n";
+  const result = spawnSync(
+    "docker",
+    [
+      "compose",
+      ...composeArgs(),
+      "exec",
+      "-T",
+      "-e",
+      "AGENT_RO_PW",
+      "db",
+      "psql",
+      "-v",
+      "ON_ERROR_STOP=1",
+      "-q",
+      "-U",
+      creds.POSTGRES_USER,
+      "-d",
+      creds.POSTGRES_DB,
+    ],
+    {
+      cwd: ROOT,
+      env: { ...composeEnv(sha), AGENT_RO_PW: password },
+      input: sql,
+      // stderr ignored: a psql error can echo the failed statement.
+      stdio: ["pipe", "ignore", "ignore"],
+    },
+  );
+  console.log(
+    result.status === 0
+      ? "agent_ro password set."
+      : "warning: failed to set agent_ro password (deploy continues).",
+  );
 }
 
 /**
