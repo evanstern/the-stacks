@@ -475,6 +475,11 @@ export function Composer({
                   {c.detail !== "" && (
                     <span className="text-muted-foreground">{c.detail}</span>
                   )}
+                  {c.note !== undefined && (
+                    <span className="ml-1 text-xs text-muted-foreground">
+                      ({c.note})
+                    </span>
+                  )}
                 </div>
               ))}
             </div>
