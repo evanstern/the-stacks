@@ -1,6 +1,6 @@
 ---
 name: dnd5e-engine-sides
-description: Sides in the 5e engine (spec 099, TASK-0274) - the optional combatant side, combatant.side, combatant.depart and stand, the five selectors (areHostile, hostilesStanding, encounterOver, meleeFoes, closeCombatFoes) and the engine close-combat ranged-disadvantage rule. Read before touching sides, departures, standing from prone, or the end-of-fight check.
+description: Sides in the 5e engine (spec 099, TASK-0274) - the optional combatant side, combatant.side, combatant.depart and stand, the six selectors (areHostile, hostilesStanding, encounterOver, partyDown, meleeFoes, closeCombatFoes) and the engine close-combat ranged-disadvantage rule. Read before touching sides, departures, standing from prone, or the end-of-fight check.
 kind: concept
 sources:
   - packages/dnd5e-engine/src/sides.ts
@@ -9,7 +9,7 @@ sources:
   - packages/dnd5e-engine/src/commands/move.ts
   - packages/dnd5e-engine/src/commands/attacks.ts
   - packages/dnd5e-engine/src/commands/spells.ts
-verified_against: f9acf511a89c1aed9daed9113a8db7625df14467
+verified_against: a824ef851688feaf3cf728b8a5fbced7d12327d7
 ---
 
 Part of the 5e engine ([[dnd5e-engine]]); the command entry point and refusal rules are there. Spec 125 leaves sides untouched: `turn.advance` now rolls repeat saves (it takes the rng) and `spell.cast` gains `hold-person`; neither reads or changes pairs or sides.
@@ -26,9 +26,9 @@ costs `floor(effectiveSpeed / 2)` feet of the actor's turn and refuses `MOVE_OFF
 `STAT_UNDEFINED`, and `MOVE_OVER_SPEED` (Speed 0 gives `details.reason: "speed-zero"`);
 `CONDITION_NOT_PRESENT` when not prone. None of the three draws dice.
 
-`src/sides.ts` exports five pure selectors (`meleeFoes` below): `areHostile` (party against hostile, either way round),
+`src/sides.ts` exports six pure selectors (`meleeFoes` below): `areHostile` (party against hostile, either way round),
 `hostilesStanding` (conscious hostiles in the order), `encounterOver` (an encounter with at least one sided
-combatant in its order and no hostile standing) and `closeCombatFoes(state, attackerId)` (the attacker's melee-pair partners that are opposed,
+combatant in its order and no hostile standing), `partyDown` (spec 128, TASK-0354: an active encounter with at least one party-side combatant in the order and none conscious, whatever hostiles stand) and `closeCombatFoes(state, attackerId)` (the attacker's melee-pair partners that are opposed,
 conscious, not unable, not blinded; empty for an invisible, unplaced or sideless attacker). Spec 101
 (TASK-0306) moves "engaged" from zones to melee pairs: `Encounter.melee` holds sorted, distinct hostile
 id pairs and `meleeFoes(state, id)` lists an id's partners (`[]` with no encounter). A resolved melee
