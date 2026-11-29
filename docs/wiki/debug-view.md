@@ -38,7 +38,7 @@ sources:
   - apps/web/app/debug/waiting.ts
   - apps/web/app/routes/play-debug.tsx
 size_budget_exempt: TASK-0272 renames the narrate-audit section to narrate-check in the one debug-page note; the note sat 126 chars over the budget with that line and its routes, columns and slide-outs are one page that does not split without a TASK of its own
-verified_against: 17fff2059839f3da14de50443088d5e56e1c3b3d
+verified_against: a824ef851688feaf3cf728b8a5fbced7d12327d7
 ---
 
 # Debug view API
@@ -68,6 +68,7 @@ environment with no flag. `GET /dm/sessions/:id/turns` is unchanged.
 |---|---|---|
 | `GET .../events?after&limit` | every event after a seq, all visibilities, as `StoredEvent`, plus `headSeq` | `after` (seq), `nextAfter`, `hasMore`; limit 1..1000, default 500 |
 | `GET .../jobs?limit&before` | DM jobs (`turn`, `floor`, ...), newest first, full `input` and `result` as stored, no claim token, with `heartbeatAt` | `before` (job id), `nextBefore`; limit 1..200, default 50; a foreign `before` is `400` |
+| `POST .../stop` | `{ cancelled }`: spec 128 operator stop, fails every queued or running DM job of the session (`cancelDmJobs`, `dm/jobs.ts`; claim token cleared so the running worker's fenced writes miss). Needs no DM seat, no Intent | none |
 | `GET .../seed` | `{ seedId, seed, dmOnlyPaths }` for the session's scene | none; `404` with no scene, `409` when the seed fails to load |
 | `GET .../calls?after&limit` | the usage ledger rows plus `totals` over the whole session | `after` (row id), `nextAfter`, `hasMore`; limit 1..1000, default 500 |
 

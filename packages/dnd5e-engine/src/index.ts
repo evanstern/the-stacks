@@ -106,6 +106,7 @@ export {
   encounterOver,
   hostilesStanding,
   meleeFoes,
+  partyDown,
 } from "./sides.js";
 export { spaceViewOf } from "./space.js";
 export type { SpellMechanics } from "./spells.js";

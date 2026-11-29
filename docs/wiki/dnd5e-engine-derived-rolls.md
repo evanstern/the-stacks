@@ -12,7 +12,7 @@ sources:
   - packages/dnd5e-engine/src/sides.ts
   - packages/dnd5e-engine/src/schema/state.ts
   - packages/dnd5e-engine/src/schema/events.ts
-verified_against: f9acf511a89c1aed9daed9113a8db7625df14467
+verified_against: a824ef851688feaf3cf728b8a5fbced7d12327d7
 ---
 
 # 5e engine: derived rolls

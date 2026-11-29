@@ -82,4 +82,40 @@ describe.skipIf(!reachable)("encounter resume (database)", () => {
     expect(order).not.toContain("goblin-3");
     expect(order).toContain("snag");
   });
+
+  it("a resume with the party down ends again in the same job and queues no turn (spec 128 FR-006)", async () => {
+    const w = await inTurnMode([...initDice(0), ...initDice(0)]);
+    const { cmd } = await import("./encounter-lifecycle.js");
+    for (const id of ["tamsin", "odo", "kestrel"]) {
+      await cmd(w, {
+        type: "damage.apply",
+        targetId: id,
+        components: [
+          { amount: { kind: "fixed", value: 99 }, damageType: "slashing" },
+        ],
+        critical: false,
+        defenses: null,
+      });
+    }
+    const first = await run(w, { job: nextJob() });
+    expect(first.nextJob).toBeNull();
+    expect((await w.projections()).encounter).toBeNull();
+    fresh(w);
+
+    const start = (await readRows(w)).length;
+    const out = await run(w, {
+      director: {
+        tableMode: { to: "turn", encounterId: "reed-camp", reason: "Again." },
+      },
+      job: nextJob(),
+    });
+    const rows = await rowsAfter(w, start);
+    expect(out.nextJob).toBeNull();
+    expect(count(rows, "encounter.ended")).toBe(
+      count(rows, "encounter.started"),
+    );
+    const p = await w.projections();
+    expect(p.encounter).toBeNull();
+    expect(p.tableMode.mode).toBe("free");
+  });
 });

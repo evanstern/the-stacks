@@ -84,7 +84,7 @@ describe.skipIf(!reachable)(
       expect(rows.some((r) => r.type === "turn.advanced")).toBe(true);
     });
 
-    it("no conscious party combatant: zero stages, the turn still advances", async () => {
+    it("no conscious party combatant: zero stages, the encounter ends (spec 128)", async () => {
       const w = await inTurnMode([...initDice(3), 15, 4, 4, 4], [narrate]);
       for (const id of ["tamsin", "odo", "kestrel"]) {
         await cmd(w, {
@@ -106,7 +106,8 @@ describe.skipIf(!reachable)(
       expect(
         used.filter((p) => p === "dm.director" || p === "dm.interpret"),
       ).toEqual([]);
-      expect(rows.some((r) => r.type === "turn.advanced")).toBe(true);
+      expect(rows.filter((r) => r.type === "encounter.ended")).toHaveLength(1);
+      expect((await w.projections()).encounter).toBeNull();
     });
   },
 );
