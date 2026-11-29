@@ -4,6 +4,7 @@ title: Enforce merge-commit-only in merge-queue doctrine (decision D27, INF-75)
 status: To Do
 assignee: []
 created_date: '2026-11-29T06:04:40Z'
+updated_date: '2026-11-29T06:31:15Z'
 labels: []
 dependencies: []
 priority: medium
@@ -27,3 +28,11 @@ Implement decision D27: state merge_method=merge in AGENTS.md merge-queue sectio
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+INF-80 / decision-0041 D29: extended. AC #2 now means disabling squash and rebase merges in the GitHub repo settings (enforced, not just allowed), not only verifying that merge commits are allowed. Ops does this via the connector if it has admin scope; otherwise it goes to Evan as a settings click.
+
+INF-81: routed to Ops Engineer as INF-83 (todo). Dispatch: n/a (routing only; Ops dispatches implementation).
+<!-- SECTION:NOTES:END -->
