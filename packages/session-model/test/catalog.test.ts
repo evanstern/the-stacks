@@ -17,10 +17,10 @@ import {
 const examples = engineExamples();
 
 describe("catalog shape", () => {
-  it("has 22 session entries and 27 mechanics entries", () => {
-    expect(SESSION_EVENT_TYPES).toHaveLength(22);
+  it("has 25 session entries and 27 mechanics entries", () => {
+    expect(SESSION_EVENT_TYPES).toHaveLength(25);
     expect(MECHANICS_EVENT_TYPES).toHaveLength(27);
-    expect(catalog).toHaveLength(49);
+    expect(catalog).toHaveLength(52);
   });
 
   it("catalogues the five gate types at version 1 with their kinds and visibility", () => {
