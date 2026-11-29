@@ -19,7 +19,7 @@ sources:
   - apps/web/app/play/local-log.ts
   - apps/web/app/play/components/floor-controls.tsx
   - apps/web/app/play/components/turn-order.tsx
-verified_against: 5a0f4cf5ac7e0652d7e17b3b8414fd5f41768dca
+verified_against: c2b15d0bc67dd741c08134c1afec30143aa6a354
 ---
 
 # Turn floor
