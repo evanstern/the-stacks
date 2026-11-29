@@ -1,10 +1,11 @@
 ---
 id: TASK-0275
 title: Combat turn UX
-status: To Do
-assignee: []
-created_date: 2026-11-07 05:13
-updated_date: '2026-11-13T14:27:00Z'
+status: Done
+assignee:
+  - '@frontend-engineer'
+created_date: '2026-11-07T05:13:00Z'
+updated_date: '2026-11-29T10:49:41Z'
 labels:
   - ws:table-ux
   - replan-2026-11
@@ -23,6 +24,8 @@ Show the turn banner with round and economy pips. Show the action bar filtered t
 Parent epic: TASK-0258.
 
 Source: docs/design/replan-2026-11/board-rework-map.md (N-10).
+
+Spec: specs/133-combat-turn-ux
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
@@ -30,6 +33,10 @@ Source: docs/design/replan-2026-11/board-rework-map.md (N-10).
 - [ ] #1 Pips drain as Intents resolve.
 - [ ] #2 The action bar shows only legal actions for the active actor.
 - [ ] #3 An off-turn human action is refused with a visible reason.
+- [x] #4 Spec phase: Phase 1 — Model (FR-001, FR-002)
+- [x] #5 Spec phase: Phase 2 — Surfaces (FR-001, FR-002)
+- [x] #6 Spec phase: Phase 3 — Refusal (FR-003)
+- [x] #7 Spec phase: Phase 4 — Gates
 <!-- AC:END -->
 
 ## Definition of Done
@@ -41,9 +48,25 @@ Source: docs/design/replan-2026-11/board-rework-map.md (N-10).
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-Merged from TASK-0248 (A party action can make a human player's character act out of turn) by replan-2026-11: Turn ownership is one rule in combat mode.
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=cc/claude-sonnet-5-5[1m] (subagent self-report; commits ed0a7905, c814bd89)
 
-CP-5 ruling 2026-11-08 (docs/design/r1-fast-table-runbook.md) F2: TASK-0199 owns the combat Enter-commit rule. This task owns the banner, pips, action bar and off-turn refusal, and builds on 0199's rule.
-
-Operator C-AMD ruling 2026-11-13 on spec 091: "Approve all". Spec 091 OQ-A9: call spec 091's draft(seed); add no second draft path. Hold until TASK-0329 merges.
+spec-bridge sync: Phase 1 — Model (FR-001, FR-002): 1/1 · Phase 2 — Surfaces (FR-001, FR-002): 1/1 · Phase 3 — Refusal (FR-003): 1/1 · Phase 4 — Gates: 1/1 — status In Progress → Done
 <!-- SECTION:NOTES:END -->
+
+## Comments
+
+<!-- COMMENTS:BEGIN -->
+created: 2026-11-29T10:49:25Z
+
+---
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=cc/claude-sonnet-5-5[1m]
+
+---
+<!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All spec tasks complete (Phase 1 — Model (FR-001, FR-002): 1/1 · Phase 2 — Surfaces (FR-001, FR-002): 1/1 · Phase 3 — Refusal (FR-003): 1/1 · Phase 4 — Gates: 1/1). Derived Done by spec-bridge sync.
+<!-- SECTION:FINAL_SUMMARY:END -->

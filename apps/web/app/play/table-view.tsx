@@ -2,6 +2,7 @@ import type { Intent } from "@the-stacks/intent";
 import { project } from "@the-stacks/session-model";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Panel } from "~/components/panel";
+import { ActionBar } from "./components/action-bar.tsx";
 import { Composer, type ComposerHandle } from "./components/composer.tsx";
 import { DM_SEAT_PANEL_ID, DmSeatPanel } from "./components/dm-seat-panel.tsx";
 import { type Chip, FilterChips } from "./components/filter-chips.tsx";
@@ -24,6 +25,7 @@ import {
   TableModePanel,
 } from "./components/table-mode-panel.tsx";
 import { Transcript } from "./components/transcript.tsx";
+import { TurnBanner } from "./components/turn-banner.tsx";
 import { conditionText } from "./conditions.ts";
 import { dmSeatView } from "./dm-seat.ts";
 import { glossaryOf } from "./glossary.ts";
@@ -239,6 +241,7 @@ export function TableView({
             </div>
             <div ref={endRef} />
           </div>
+          <TurnBanner banner={model.banner} />
           <MiniStrip party={party} mode={model.mode} />
           <StatusStrip
             own={party.find((r) => r.isOwn) ?? null}
@@ -250,6 +253,7 @@ export function TableView({
       </div>
       <ReadRing indicator={indicator} />
       <div className="mx-auto w-full max-w-5xl">
+        <ActionBar bar={model.actionBar} draft={canDraft ? draft : undefined} />
         <Composer
           composer={model.composer}
           commands={source.commands}
