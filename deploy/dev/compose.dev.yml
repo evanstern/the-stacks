@@ -28,6 +28,18 @@ services:
     env_file: !override
       - ${DEV_ENV_FILE:-/home/stacks/dev/.env}
 
+  # Embeddings (bge-m3, CPU) for dev — spec 141. container_name keeps dev's
+  # AI_PROVIDERS URL (http://stacks-ollama:11434/v1) valid. The volume adopts
+  # the one the hand-run container used, so the pulled model survives.
+  ollama:
+    image: ollama/ollama@sha256:dea72d1e22270fe095b68fdf756d2b489d615643c5a2eaebbc5f569181e322d8 # 0.40.11
+    container_name: stacks-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama
+    labels:
+      org.the-stacks.env: dev
+
   # One-off migration container built from the Dockerfile's `build` stage
   # (research R5) — it already holds drizzle/ and the full dependency tree,
   # so the host needs no pnpm install and no pinned pnpm version.
@@ -54,3 +66,7 @@ services:
       org.the-stacks.env: dev
       org.the-stacks.worktree: ${STACKS_WORKTREE:-}
       org.the-stacks.commit: ${STACKS_COMMIT:-unknown}
+
+volumes:
+  ollama-data:
+    name: stacks-ollama

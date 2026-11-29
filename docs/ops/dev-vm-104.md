@@ -193,6 +193,27 @@ The cap is a ceiling, not a spend. A call pays only for the tokens it uses.
 
 The code default and `.env.example` use the same value.
 
+## AI and embeddings
+
+Chat models come from the realm 9router on the infinitynode misc VM (vm-103), reached over the
+LAN at `http://9router.local.infinity-node.win/v1`. The key is `NINEROUTER_API_KEY` in
+`/home/stacks/dev/.env`, set by the operator. The path is plain HTTP, so the key crosses the LAN
+unencrypted. CLIProxyAPI on port 8317 is not used.
+
+Embeddings come from the `ollama` service in `deploy/dev/compose.dev.yml` (container
+`stacks-ollama`, image pinned by digest, volume `stacks-ollama`, model `bge-m3`, 1024 dimensions).
+`AI_PROVIDERS` points at `http://stacks-ollama:11434/v1`.
+
+Run every compose command from the runner checkout, with
+`--env-file /home/stacks/dev/.env`, as the commands in this runbook do.
+
+Check the model: run `docker exec stacks-ollama ollama list`. Expect `bge-m3`.
+
+Pull it if missing: run `docker exec stacks-ollama ollama pull bge-m3`.
+
+Adopt the hand-run container once (operator approval): run `docker rm -f stacks-ollama`, then
+redeploy. The named volume keeps the model.
+
 ## Exposure
 
 Run this once to expose dev on the tailnet:
