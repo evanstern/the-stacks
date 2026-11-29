@@ -51,7 +51,7 @@ Copy the merged PRs and Done cards into the log header. They feed the checklist.
 
 ## 3. Rehearse
 
-Run the full flow once on a local stack with `DM_FAKE_SCRIPT` before a hosted run. Post a few turns with `local-table.mjs talk`. Watch them, log one sample finding, run the triage search, and run the auditor at wrap. Do not create cards in a rehearsal. Print the would-be command instead. Commit the rehearsal log as evidence.
+Run the full flow once on a local stack with `DM_FAKE_SCRIPT` before a hosted run. Post a few turns with `local-table.mjs talk`. Watch them, log one sample finding, run the triage search, and run the auditor at wrap. A strict script holds a fixed queue of calls, and leftover or retried jobs consume them. Use a fresh stack (`pnpm env:down`, then `pnpm env:up`) for every rehearsal; a second attempt on a used stack desyncs. Match `PW_ACTION_ID` to the action ids the script names. `local-table.mjs act` takes character `party` for a party-scope declare and `comment` posts a stance, so a held-companion step needs no browser. The `r1-intent-reed-camp` script rehearses typed `/move`, `/attack` and `/end` (spec 139). Do not create cards in a rehearsal. Print the would-be command instead. Commit the rehearsal log as evidence.
 
 ## 4. Derive the checklist
 
