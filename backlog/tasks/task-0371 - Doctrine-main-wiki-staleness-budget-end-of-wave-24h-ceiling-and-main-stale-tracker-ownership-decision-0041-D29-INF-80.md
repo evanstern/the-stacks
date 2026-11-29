@@ -1,0 +1,32 @@
+---
+id: TASK-0371
+title: >-
+  Doctrine: main wiki-staleness budget (end of wave, 24h ceiling) and main-stale
+  tracker ownership (decision-0041 D29, INF-80)
+status: To Do
+assignee: []
+created_date: '2026-11-29T06:29:32Z'
+labels:
+  - doctrine
+  - wiki
+dependencies: []
+priority: medium
+ordinal: 353000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Update the AGENTS.md merge-queue section and the runbook template. Main may carry stale notes until the end of the sweep wave, with a 24h ceiling. The PM owns the 'main wiki stale' tracker. Each sweep wave ends with a re-ground step. Hold until Evan ratifies D29 items 2 and 3.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 AGENTS.md and the runbook template state the budget and the owner
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All tests and checks run green
+- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
+<!-- DOD:END -->
