@@ -15,7 +15,7 @@ sources:
   - apps/server/src/dm/nodes/schemas.ts
   - apps/server/dm-scripts/greyhollow-talk.json
   - apps/server/dm-scripts/greyhollow-confirm.json
-verified_against: 6a1c7ee9754496181b3c6a3dd88c1a999b7adc54
+verified_against: ce1a99c89813ac96470889986843de0d2d9a52c7
 ---
 
 # DM talk triggers
