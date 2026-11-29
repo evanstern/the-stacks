@@ -12,7 +12,7 @@ sources:
   - packages/dnd5e-engine/src/commands/spells.ts
   - packages/dnd5e-engine/src/spells.ts
   - packages/dnd5e-engine/test/commands/economy.test.ts
-verified_against: f9acf511a89c1aed9daed9113a8db7625df14467
+verified_against: 86f6137d4e61abc45189c8d2bfa454718476e5af
 ---
 
 # 5e engine: action economy and Dodge
