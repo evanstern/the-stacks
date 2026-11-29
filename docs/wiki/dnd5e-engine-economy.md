@@ -8,9 +8,6 @@ sources:
   - packages/dnd5e-engine/src/schema/commands.ts
   - packages/dnd5e-engine/src/schema/refusals.ts
   - packages/dnd5e-engine/src/commands/encounter.ts
-  - packages/dnd5e-engine/src/commands/attacks.ts
-  - packages/dnd5e-engine/src/commands/spells.ts
-  - packages/dnd5e-engine/src/spells.ts
   - packages/dnd5e-engine/test/commands/economy.test.ts
 verified_against: f9acf511a89c1aed9daed9113a8db7625df14467
 ---
