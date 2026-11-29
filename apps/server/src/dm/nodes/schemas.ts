@@ -18,6 +18,7 @@ import {
   RefIdSchema,
 } from "@the-stacks/session-model";
 import { z } from "zod";
+import { EITHER_OR_END } from "../narration-words.js";
 
 /**
  * Model-output schemas for the planning nodes (specs/031-dm-runtime contracts/
@@ -292,7 +293,15 @@ export type InterpretStage = z.infer<typeof InterpretStageSchema>;
 export const InterpretReadingSchema = z.strictObject({
   actionId: RefIdSchema.nullable(), // null only for the NPC turn
   stages: z.array(InterpretStageSchema).max(6),
-  clarify: z.string().min(1).max(200).nullable(),
+  // Spec 132: one open question, never an either-or (contract 5.1).
+  clarify: z
+    .string()
+    .min(1)
+    .max(200)
+    .refine((q) => !EITHER_OR_END.test(q), {
+      message: "clarify must be one open question, not an either-or",
+    })
+    .nullable(),
   followUps: z.array(z.string().min(1).max(200)).max(6).default([]),
   say: z.string().min(1).max(200).nullable().optional(), // a monster's spoken line (specs/081)
 });

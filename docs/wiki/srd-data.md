@@ -22,7 +22,7 @@ sources:
   - apps/server/src/dm/nodes/schemas.ts
   - apps/web/app/routes/about.tsx
   - biome.json
-verified_against: b3c2ff987287c2b17e50b48e64f522973d81a5a5
+verified_against: 6a1c7ee9754496181b3c6a3dd88c1a999b7adc54
 ---
 
 # SRD data package
