@@ -176,3 +176,87 @@ UI rules above apply.
 
 - MVP is Phases 1 to 3: the parity stream with roll rows from the ledger (US3, US6, both P1).
 - Ways render as text here. TASK-0329 turns them into `draft(seed)` buttons.
+
+---
+
+# Tasks addendum: Intent pills (spec 091 part 2, TASK-0329)
+
+**Input**: plan.md "Part 2 (TASK-0329)" (P-DA1 to P-DA4, Part 2 files, Part 2 phases) and the 2026-11-05
+designs D5 (noun-text), D6, D7. Spec FRs: FR-012, FR-013, FR-014a, FR-015, FR-016, FR-017, FR-018,
+FR-019a, FR-020, FR-031, FR-032; FR-021 to FR-023 for these surfaces.
+
+**Scope**: TASK-0329 only. This is an addendum to the existing spec 091 dir; no new spec number
+(runbook `docs/design/r1-fast-table-runbook-2026-11-29.md`). The C-AMD ruling of 2026-11-13 ("Approve
+all") covers it; no second review. No server, contract, event, frame or migration change (A13).
+
+**Card AC map**: #1 click drafts a pill, sends nothing (Phase 3). #2 slash lines parse to pills with
+Tab and `PARSE_*` wording (Phases 1, 2). #3 draft kept until echo (Phase 2). #4 nouns, ways, Tab draft
+pills (Phases 2, 3). #5 listbox focus return, shared and Speaker (Phase 2).
+
+**Dispatch**: one sonnet implementer dispatch per phase (pinned `cc/claude-sonnet-5-5[1m]`), in order;
+each ends with `pnpm ci:check` green and one commit led by `TASK-0329`. Record a `Dispatch:` line on the
+card per dispatch before merge. Push and PRs only via the GitHub connector, never shell `git push`.
+UI rules as in the header above: no modals, 1280 px and 390 px, Daylight tokens, no web storage.
+Prerequisite: TASK-0247 merged; merge `origin/main` first.
+
+## Phase P1: Glossary, commands, history, resolver (FR-012, FR-013, FR-014a, FR-015, FR-017; P-DA2, D6, D7)
+
+**Independent test**: `glossary.test.mjs`, `history.test.mjs` and a commands case pass.
+
+- [x] T101 [P] Add `apps/web/app/play/glossary.ts`: `glossaryOf`, `matchNouns`, `completions(word,
+      glossary, targets)` switching on `/`, `@`, `#`, `&`, bare word; `resolverOf(glossary)` (plan D7, P-DA2).
+- [x] T102 [P] Add `apps/web/app/play/commands.ts`: `PLAYER_VERBS` from `KIND_RULES` (seat P) with
+      `KIND_LABEL` hints, plus `/?`.
+- [x] T103 [P] Add `apps/web/app/play/history.ts`: `historyOf(p, actor)` over own `p.intents` (`toText`)
+      and legacy `talk` rows, 50 cap; `step(state, dir)` (FR-012, FR-013).
+- [x] T104 Pass the resolver through `play/send.ts` `routeSend`; no route change. Extend
+      `send.test.mjs`. Tests: `glossary.test.mjs` (case rule, longest-first, NPC mention gate, no monster
+      HP), `history.test.mjs`. Commit `TASK-0329 phase 1: glossary, commands, history, resolver`.
+
+## Phase P2: Composer: pill, listbox, Tab, keep-until-echo (AC #2, #3, #5; FR-014a, FR-015, FR-016, FR-031, FR-032; P-DA1, P-DA3, P-DA4)
+
+**Independent test**: `pill.test.mjs` and `composer.test.tsx` pass.
+
+- [x] T105 Add `play/pill.ts` `pillOf(line, ctx)` and `PARSE_WORDS` in `play/labels.ts`; add
+      `components/intent-pill.tsx` (`role="status"`, `aria-live="polite"`, name "Intent preview").
+- [x] T106 In `components/composer.tsx`: one shared listbox (verbs, `@`, Tab); `/?` and `?` on an empty
+      line toggle help; unknown `/word` refused inline, never sent; Tab per FR-015.
+- [x] T107 Focus returns to the input after a keyboard pick or Escape, in the shared listbox and the
+      Speaker listbox; one test each (TASK-0318, OQ-A12).
+- [x] T108 Keep-until-echo: `pending: { id, kind }`, read-only input, clear when the id appears in
+      `p.intents`/`p.actions`, keep text on refusal (FR-032). `composer.test.tsx` covers it.
+      Commit `TASK-0329 phase 2: pill, listbox, Tab, keep-until-echo`.
+
+## Phase P3: `draft(seed)`, nouns, way buttons (AC #1, #4; FR-018, FR-019a, FR-020; P-DA3)
+
+**Independent test**: `noun-text.test.tsx` and `table-view.test.tsx` pass; a click calls no command.
+
+- [x] T109 Composer handle `draft(seed: Intent | string)`; `TableView` owns the one `draft` function.
+- [x] T110 Add `components/noun-text.tsx`: glossary names as buttons with inline expansions
+      (`aria-expanded`, `aria-controls`); NPC/monster "Talk to" and "Attack" stubs.
+- [x] T111 `components/room-block.tsx`: ways on as buttons calling `draft(way.draft)` for a controlling
+      viewer, text otherwise. Test: no command call after a click. Commit
+      `TASK-0329 phase 3: draft(seed), noun expansions, way buttons`.
+
+## Phase P4: Contrast and contract line (FR-021, FR-022)
+
+- [x] T112 Add contrast pairs for the pill, listbox and noun buttons to `test/contrast.test.mjs`.
+- [x] T113 Add the R2 line (Intent pill, verb dropdown, noun expansions) to
+      `specs/030-play-route/contracts/ui-surfaces.md`. Commit `TASK-0329 phase 4: contrast and contract line`.
+
+## Phase P5: Wiki re-ground
+
+- [x] T114 `/grounding-wiki:wiki-update`: re-verify then re-pin `play-route`, `chat-ui`, `turn-floor`;
+      add a sentence to `CAPSULES.md` and `INDEX.md`. Freshness gate `OK`.
+      Commit `TASK-0329 phase 5: wiki re-ground`.
+
+## Phase P6: Verify
+
+- [x] T115 `pnpm ci:check`, wiki freshness, `tiers.mjs --check`, bridge gate; report exit codes.
+- [x] T116 **[orchestrator]** Brave live check of the pill, dropdown, Tab, noun expansion and way button
+      at 1280 px and 390 px; shots under `evidence/`. Record dispatch lines on the card.
+      Passed 2026-11-29 (INF-78); evidence: `specs/091-mud-stream-and-composer/evidence/live-check-part2.md`
+      (screenshots stay local; binary push is not possible through the connector).
+
+**Dependencies**: P1 before P2 before P3; P4 after P3; P5 after P4; P6 last. TASK-0275 and TASK-0277
+draft-hold until TASK-0329 merges.

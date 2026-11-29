@@ -5,8 +5,8 @@ title: >-
   clickable nouns, draft path (spec 091)
 status: Done
 assignee: []
-created_date: 2026-11-05 05:48
-updated_date: '2026-11-13T17:13:00Z'
+created_date: '2026-11-05T05:48:00Z'
+updated_date: '2026-11-29T10:23:22Z'
 labels:
   - web
   - ux
@@ -46,6 +46,12 @@ Spec: specs/091-mud-stream-and-composer
 - [x] #9 Spec phase: Stream items and the narration filter (US3, US6; FR-006, FR-007, FR-026, FR-027, FR-029 data; plan D3, DA1, DA2)
 - [x] #10 Spec phase: Stream rendering (US3, US6; FR-008 to FR-011, FR-026 to FR-030; plan DA3, D5)
 - [x] #11 Spec phase: Contrast and contract blocks (FR-021, FR-022; SC-003, SC-007; plan D9, "Contract amendments")
+- [x] #12 Spec phase: Phase P1: Glossary, commands, history, resolver (FR-012, FR-013, FR-014a, FR-015, FR-017; P-DA2, D6, D7)
+- [x] #13 Spec phase: Phase P2: Composer: pill, listbox, Tab, keep-until-echo (AC #2, #3, #5; FR-014a, FR-015, FR-016, FR-031, FR-032; P-DA1, P-DA3, P-DA4)
+- [x] #14 Spec phase: Phase P3: `draft(seed)`, nouns, way buttons (AC #1, #4; FR-018, FR-019a, FR-020; P-DA3)
+- [x] #15 Spec phase: Phase P4: Contrast and contract line (FR-021, FR-022)
+- [x] #16 Spec phase: Phase P5: Wiki re-ground
+- [x] #17 Spec phase: Phase P6: Verify
 <!-- AC:END -->
 
 ## Definition of Done
@@ -138,6 +144,10 @@ CI root cause (evidence, run 43463700007): companion job played (declare seq 15,
 spec-bridge sync: Scene fields and seed ways (R1; FR-008 data; plan D1, D2, DA4, D8): 7/7 · Stream items and the narration filter (US3, US6; FR-006, FR-007, FR-026, FR-027, FR-029 data; plan D3, DA1, DA2): 7/7 · Stream rendering (US3, US6; FR-008 to FR-011, FR-026 to FR-030; plan DA3, D5): 9/9 · Contrast and contract blocks (FR-021, FR-022; SC-003, SC-007; plan D9, "Contract amendments"): 3/3 · Wiki re-ground: 2/2 · Verify: 2/2 — status In Progress → Done
 
 Deployed: vm-104 /health serves b08059da (contains merge 2a1d5189); main CI and Deploy dev green on b08059da. Worktree, stack and branches removed; env:prune --check: no orphans.
+
+T116 (spec 091 P6) live Brave check passed 2026-11-29, see TASK-0329 note and specs/091-mud-stream-and-composer/evidence/live-check-part2.md (INF-78)
+
+spec-bridge sync: Scene fields and seed ways (R1; FR-008 data; plan D1, D2, DA4, D8): 7/7 · Stream items and the narration filter (US3, US6; FR-006, FR-007, FR-026, FR-027, FR-029 data; plan D3, DA1, DA2): 7/7 · Stream rendering (US3, US6; FR-008 to FR-011, FR-026 to FR-030; plan DA3, D5): 9/9 · Contrast and contract blocks (FR-021, FR-022; SC-003, SC-007; plan D9, "Contract amendments"): 3/3 · Wiki re-ground: 2/2 · Verify: 2/2 · Phase P1: Glossary, commands, history, resolver (FR-012, FR-013, FR-014a, FR-015, FR-017; P-DA2, D6, D7): 4/4 · Phase P2: Composer: pill, listbox, Tab, keep-until-echo (AC #2, #3, #5; FR-014a, FR-015, FR-016, FR-031, FR-032; P-DA1, P-DA3, P-DA4): 4/4 · Phase P3: `draft(seed)`, nouns, way buttons (AC #1, #4; FR-018, FR-019a, FR-020; P-DA3): 3/3 · Phase P4: Contrast and contract line (FR-021, FR-022): 2/2 · Phase P5: Wiki re-ground: 1/1 · Phase P6: Verify: 2/2
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

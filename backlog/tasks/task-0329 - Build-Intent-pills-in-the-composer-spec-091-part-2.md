@@ -1,9 +1,11 @@
 ---
 id: TASK-0329
 title: 'Build: Intent pills in the composer (spec 091 part 2)'
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@frontend-engineer'
 created_date: '2026-11-13T14:27:00Z'
+updated_date: '2026-11-29T10:22:35Z'
 labels:
   - web
   - ux
@@ -34,3 +36,13 @@ Split from TASK-0247 by the operator's C-AMD ruling 2026-11-13 ("Approve all", s
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Spec: specs/091-mud-stream-and-composer (addendum, no new number). Tasks: tasks.md T101-T116.
+
+Phases P1-P5 and T115 done on branch INF-72. Implemented directly by the Frontend Engineer (no sub-agent dispatch): Dispatch: tier=none pinned=cc/claude-sonnet-5-5[1m] served=cc/claude-sonnet-5-5[1m] (lead ran the build in-session; served from the run's model envelope). Gates: pnpm ci:check exit 0; wiki freshness OK (67 notes); tiers.mjs --check exit 0; spec-bridge check fails only on TASK-0247 Done vs P6 unchecked (T116 live Brave check is orchestrator-owned and open). Open: T116 live check at 1280/390 px.
+
+T116 live Brave check run 2026-11-29 (INF-78) at 1280 px and 390 px on commit 3107524a: pill, dropdown, Tab, /? help, way button, noun expansion (Kestrel) all pass; layout no overflow; no modals. Not exercised: Talk to / Attack stubs (no NPC/monster noun in scripted seeds). 4 minor findings (pill wording runs together, raw kind ids as labels, bare / shows red pill, /help hint). Evidence: specs/091-mud-stream-and-composer/evidence/live-check-part2.md
+<!-- SECTION:NOTES:END -->

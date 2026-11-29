@@ -64,3 +64,16 @@ export const KIND_LABEL: Record<string, string> = {
 export function kindLabel(kind: string): string {
   return KIND_LABEL[kind] ?? kind;
 }
+
+/** Plain words for each parse refusal code on the Intent pill and the inline refusal (contract §9, FR-031). */
+export const PARSE_WORDS: Record<string, string> = {
+  PARSE_UNKNOWN_VERB: "Unknown command: /<verb>",
+  PARSE_MISSING_ARGUMENT: "That command needs more.",
+  PARSE_UNEXPECTED_TOKEN: "Part of that line is not understood.",
+  PARSE_BAD_TARGET: "That target is not recognised.",
+  PARSE_BAD_VALUE: "A value in that line is not valid.",
+  PARSE_UNCLOSED: "A quote or bracket is not closed.",
+  INTENT_SCHEMA: "That line does not make a valid action.",
+  INTENT_CHANNEL_MISMATCH: "That line is on the wrong channel.",
+  MODEL_NUMBER: "A number in that line is out of range.",
+};

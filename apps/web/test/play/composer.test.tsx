@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, test } from "vitest";
-import { Composer } from "~/play/components/composer";
+import { Composer, optionKey, settled } from "~/play/components/composer";
 import type { ComposerView } from "~/play/view-model";
 
 const yes = () => true;
@@ -93,4 +93,55 @@ test("a refused request shows inline", () => {
   expect(render(player, { notice: "Not your turn" })).toContain(
     "Not your turn",
   );
+});
+
+test("the intent preview region is always mounted, polite, and empty for no line", () => {
+  const html = render(player);
+  expect(html).toContain('role="status"');
+  expect(html).toContain('aria-live="polite"');
+  expect(html).toContain('aria-label="Intent preview"');
+});
+
+test("the input is editable before a send", () => {
+  expect(render(player)).not.toContain('readOnly=""');
+  expect(render(player)).not.toContain('readonly=""');
+});
+
+const keyed = (key: string, space?: boolean) => {
+  const calls: string[] = [];
+  const hit = optionKey(
+    key,
+    {
+      pick: () => calls.push("pick"),
+      dismiss: () => calls.push("dismiss"),
+      focusInput: () => calls.push("focus"),
+    },
+    space,
+  );
+  return { hit, calls };
+};
+
+test("shared listbox: a keyboard pick or Escape returns focus to the input", () => {
+  expect(keyed("Enter", false)).toEqual({
+    hit: true,
+    calls: ["pick", "focus"],
+  });
+  expect(keyed("Escape", false)).toEqual({
+    hit: true,
+    calls: ["dismiss", "focus"],
+  });
+  expect(keyed("x", false)).toEqual({ hit: false, calls: [] });
+});
+
+test("Speaker listbox: a keyboard pick or Escape returns focus to the input", () => {
+  expect(keyed(" ")).toEqual({ hit: true, calls: ["pick", "focus"] });
+  expect(keyed("Escape")).toEqual({ hit: true, calls: ["dismiss", "focus"] });
+});
+
+test("keep-until-echo: the wait ends only when the pending id echoes", () => {
+  const pending = { id: "int-1", kind: "intent" as const };
+  expect(settled(null, ["int-1"])).toBe(false);
+  expect(settled(pending, [])).toBe(false);
+  expect(settled(pending, ["int-2"])).toBe(false);
+  expect(settled(pending, ["int-2", "int-1"])).toBe(true);
 });
