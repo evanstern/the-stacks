@@ -136,7 +136,7 @@
       "portrayal": {
         "voice": "Clipped river talk; drops the ends of words; swears by 'the old water'.",
         "want": "Her ferry running and her grandson Pell home before dark.",
-        "detail": "Counts everything in threes under her breath \u2014 steps, coins, goblins.",
+        "detail": "Counts everything in threes under her breath — steps, coins, goblins.",
         "appearance": "Small, weathered, a boathook she holds like a spear."
       },
       "hooks": {
@@ -571,7 +571,7 @@
         },
         {
           "combatantId": "goblin-4",
-          "srdMonsterId": "goblin-minion",
+          "srdMonsterId": "wolf",
           "name": "Goblin by the fire"
         }
       ],
