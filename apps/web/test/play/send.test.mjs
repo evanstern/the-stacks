@@ -78,3 +78,28 @@ test("a bad slash line is refused with the parser's message", () => {
   assert.ok(r.message.length > 0);
   assert.equal(routeSend("/do", ctx()).kind, "refused");
 });
+
+test("resolver: a bare name in a slash line resolves to its id", () => {
+  const resolve = (n) =>
+    n.toLowerCase() === "goblin" ? { kind: "actor", id: "gob" } : null;
+  const r = routeSend("/attack dagger Goblin", ctx({ resolve }));
+  assert.equal(r.kind, "intent");
+  assert.deepEqual(r.intent.targets, [{ kind: "actor", id: "gob" }]);
+  const bad = routeSend("/attack dagger Nobody", ctx({ resolve }));
+  assert.equal(bad.kind, "refused");
+});
+
+test("commands: PLAYER_VERBS are player-seat verbs plus /?", async () => {
+  const { PLAYER_VERBS, verbsMatching } = await import(
+    "../../app/play/commands.ts"
+  );
+  const tokens = PLAYER_VERBS.map((v) => v.token);
+  assert.ok(tokens.includes("/attack") && tokens.includes("/do"));
+  assert.equal(tokens.at(-1), "/?");
+  assert.ok(!tokens.includes("/damage") && !tokens.includes("/npc"));
+  assert.equal(PLAYER_VERBS.find((v) => v.token === "/attack").hint, "Attack");
+  assert.deepEqual(
+    verbsMatching("/di").map((v) => v.token),
+    ["/disengage"],
+  );
+});
