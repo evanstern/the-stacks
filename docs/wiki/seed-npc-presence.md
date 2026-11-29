@@ -16,7 +16,7 @@ sources:
   - packages/session-model/src/gate/proposals.ts
   - packages/session-model/src/gate/plan.ts
 size_budget_exempt: TASK-0237 adds the dependent-arrivals paragraph to the one arrivals note; the note sat 246 chars under the budget before it, and the arrival rules do not split without a TASK of its own
-verified_against: a824ef851688feaf3cf728b8a5fbced7d12327d7
+verified_against: 5a0f4cf5ac7e0652d7e17b3b8414fd5f41768dca
 ---
 
 # Seed NPC presence
