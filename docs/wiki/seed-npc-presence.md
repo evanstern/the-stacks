@@ -16,7 +16,7 @@ sources:
   - packages/session-model/src/gate/proposals.ts
   - packages/session-model/src/gate/plan.ts
 size_budget_exempt: TASK-0237 adds the dependent-arrivals paragraph to the one arrivals note; the note sat 246 chars under the budget before it, and the arrival rules do not split without a TASK of its own
-verified_against: 9e43d8e19c8b0911b654115a7b0342a832912ff5
+verified_against: a824ef851688feaf3cf728b8a5fbced7d12327d7
 ---
 
 # Seed NPC presence
@@ -37,7 +37,7 @@ and aliases "the keeper" (`wenna`), "the boy" (`pell`) and "the goblin leader" (
 Since spec 080, beat clue text is also the learned fact: a check stage's `reveals` (`<beatId>#<n>`) names one clue, and resolve copies its text (`clueFor`) onto the submission. The ferry-house footprint clue names goblin feet.
 `greyhollow-ford-duo.json` (TASK-0163, `specs/054-two-player-alpha-kit/`) is the same scene with
 the same three NPCs and presence maps and three party characters: `tamsin` and `kestrel` seat
-`human`, `odo` seat `companion`.
+`human`, `odo` seats `companion`.
 `greyhollow-ford-trio.json` (TASK-0176, `specs/061-trio-seed/`) is the same scene again with the same NPCs and presence maps; all three characters seat `human` and no character seats `companion`, so a table that starts it has no AI companion ([[dm-runtime]]).
 
 `crossCheckSeed` (`seed/load.ts`) reports an issue for each of these:
