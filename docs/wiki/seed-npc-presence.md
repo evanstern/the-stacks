@@ -37,7 +37,7 @@ and aliases "the keeper" (`wenna`), "the boy" (`pell`) and "the goblin leader" (
 Since spec 080, beat clue text is also the learned fact: a check stage's `reveals` (`<beatId>#<n>`) names one clue, and resolve copies its text (`clueFor`) onto the submission. The ferry-house footprint clue names goblin feet.
 `greyhollow-ford-duo.json` (TASK-0163, `specs/054-two-player-alpha-kit/`) is the same scene with
 the same three NPCs and presence maps and three party characters: `tamsin` and `kestrel` seat
-`human`, `odo` seats `companion`.
+`human`, `odo` seat `companion`.
 `greyhollow-ford-trio.json` (TASK-0176, `specs/061-trio-seed/`) is the same scene again with the same NPCs and presence maps; all three characters seat `human` and no character seats `companion`, so a table that starts it has no AI companion ([[dm-runtime]]).
 
 `crossCheckSeed` (`seed/load.ts`) reports an issue for each of these:
