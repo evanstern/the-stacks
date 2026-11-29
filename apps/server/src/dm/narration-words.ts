@@ -53,8 +53,7 @@ export const NUMBER_WORDS: Readonly<Record<string, number>> = {
 export const EITHER_OR_END = /[^.!?\n]*\bor\b[^.!?\n]*\?\s*$/;
 
 /** The literal stock ending "What do you do?" at the end of prose (TASK-0204, TASK-0214). */
-export const STOCK_ENDING =
-  /\bwhat do you(?: all| two)? do\?["'”’]*$/i;
+export const STOCK_ENDING = /\bwhat do you(?: all| two)? do\?["'”’]*$/i;
 
 const NUM_ALT = Object.keys(NUMBER_WORDS).join("|");
 /** Count claim shapes (FR-007). Each is global; build a fresh copy per scan. */
@@ -145,8 +144,7 @@ const NEGATION_GAP_RE = new RegExp(
  * "the goblin's plan dies unspoken" does not.
  */
 export function lifeWordAttaches(between: string, word: string): boolean {
-  if (/[,;:—]/.test(between) || NEGATION_GAP_RE.test(between))
-    return false;
+  if (/[,;:—]/.test(between) || NEGATION_GAP_RE.test(between)) return false;
   const gap = between.split(/\s+/).filter(Boolean);
   if (gap.length > 3 || gap.some((w) => !ATTRIBUTION_GAP.has(w.toLowerCase())))
     return false;
