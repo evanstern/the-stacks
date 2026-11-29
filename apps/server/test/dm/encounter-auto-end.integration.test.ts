@@ -81,13 +81,19 @@ describe.skipIf(!reachable)("code-owned encounter end (database)", () => {
     expect((await w.projections()).tableMode.mode).toBe("free");
   });
 
-  it("a downed party with a hostile standing does not end the fight (OQ-6)", async () => {
+  it("a downed party with a hostile standing ends the fight, and no turn job follows (spec 128)", async () => {
     const w = await inTurnMode(initDice(3));
     for (const id of ["tamsin", "odo", "kestrel"]) await kill(w, id);
     const start = (await readRows(w)).length;
-    await run(w, { job: nextJob() });
+    const out = await run(w, { job: nextJob() });
     const rows = await rowsAfter(w, start);
-    expect(count(rows, "encounter.ended")).toBe(0);
-    expect((await w.projections()).encounter).not.toBeNull();
+    expect(count(rows, "encounter.ended")).toBe(1);
+    expect(
+      rows.filter((r) => r.type === "table-mode.changed").at(-1)?.payload,
+    ).toMatchObject({ after: { mode: "free" } });
+    expect(out.nextJob).toBeNull();
+    const p = await w.projections();
+    expect(p.encounter).toBeNull();
+    expect(p.tableMode.mode).toBe("free");
   });
 });
