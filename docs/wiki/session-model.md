@@ -12,6 +12,9 @@ sources:
   - packages/session-model/src/projections/apply.ts
   - packages/session-model/src/projections/types.ts
   - packages/session-model/src/events/presence.ts
+  - packages/session-model/src/events/reaction.ts
+  - packages/session-model/src/gate/roll-request.ts
+  - packages/session-model/src/fixtures/reactions.ts
   - packages/session-model/src/events/actions.ts
   - packages/session-model/src/read.ts
   - packages/session-model/src/fixtures/one-chat-stream.ts
@@ -25,7 +28,7 @@ sources:
   - apps/server/src/session/events.ts
   - apps/server/src/session/projections.ts
 size_budget_exempt: spec 102 adds the intent kind paragraph and TASK-0199 (spec 066) adds the suggestion and read-rule paragraph to the one session-model note; it does not split without a TASK of its own
-verified_against: cd1651916ec175a131a0dcd99f48590f7e96ab21
+verified_against: be73d3e586c3409e4d831fe7b9fce3259809d7dd
 ---
 
 # Session model
@@ -45,13 +48,13 @@ Six kinds exist:
 | kind | types |
 |---|---|
 | talk | `talk`, `narration` |
-| lifecycle | `action.declared`, `action.commented`, `action.committed`, `action.resolved`, `action.withdrawn`, `action.suggested` |
+| lifecycle | `action.declared`, `action.commented`, `action.committed`, `action.resolved`, `action.withdrawn`, `action.suggested`, `reaction.offered`, `reaction.answered`, `reaction.extended` |
 | state-change | `table-mode.changed`, `scene.changed` (`SceneSchema` has optional `description`, `ways` of `{label, draft}` and `cast` of id, name, role, appearance; `CastEntry` and `Way` are exported, spec 091), `scene-presence.changed`, `party.member.changed`, `tracker.changed` (dm-only), `dm.seat.changed`, `gate.policy.changed`, `zone.revealed` ([[zone-fog]]), plus engine events that change state |
 | marker | engine events `dice.rolled`, `attack.resolved`, `check.resolved`, `rest.completed`, and `presence.recorded` |
 | record | `journal.entry.added` |
 | proposal | `proposal.created`, `proposal.approved`, `proposal.rejected` (all `dm-only`) |
 
-`dm.seat.changed` carries the new `DmSeat`; `gate.policy.changed` carries `proposalKind`, `before` and `after`. `action.withdrawn` (TASK-0114) holds `{ actionId }` and closes the action. `scene-presence.changed` (TASK-0141; `public`, or `dm` for a seed row, [[seed-npc-presence]]) holds `{ actorId, before, after, reason, actionId }`: `reason` is one of `PresenceReasonSchema` (`arrived`, `left`, `fled`, `removed`, `surrendered`, `conceded`) and fixes `after` through `REASON_TO_PRESENCE` (`present`, `absent` or `yielded`). `action.suggested` (TASK-0199, spec 066; `public`) holds the DM's confirm row: `suggestionId`, `readSeq` and 1 to 4 items `{ itemId, text, intent }`, each a `declared` Intent. `presence.recorded` (decision-0024; visibility
+Reactions (decision-0044, spec 135; additive, existing schemas unchanged): `reaction.offered` holds `{ reactionId, combatantId, actorUserId, reaction, trigger, expiresAt }`, `reaction.answered` holds `{ reactionId, answer: take | let_go, by: owner | policy | timeout }` and `reaction.extended` holds `{ reactionId, expiresAt }`. All three are written with `visibility` = the owning player's `userId`, so the existing `canSee` shows them to that player and the DM only; no new visibility rule. `canAnswerRollRequest(p, answerer, request)` is the gate helper for a `needs_ruling` roll request: only the seat that controls the party member whose `combatantId` equals `request.roll.combatantId` may answer (`NOT_ROLL_OWNER` otherwise, the DM included; `NO_ROLL` when the request has no roll). Server park, resume and the 60 s cap are the server's job, not the package's. `dm.seat.changed` carries the new `DmSeat`; `gate.policy.changed` carries `proposalKind`, `before` and `after`. `action.withdrawn` (TASK-0114) holds `{ actionId }` and closes the action. `scene-presence.changed` (TASK-0141; `public`, or `dm` for a seed row, [[seed-npc-presence]]) holds `{ actorId, before, after, reason, actionId }`: `reason` is one of `PresenceReasonSchema` (`arrived`, `left`, `fled`, `removed`, `surrendered`, `conceded`) and fixes `after` through `REASON_TO_PRESENCE` (`present`, `absent` or `yielded`). `action.suggested` (TASK-0199, spec 066; `public`) holds the DM's confirm row: `suggestionId`, `readSeq` and 1 to 4 items `{ itemId, text, intent }`, each a `declared` Intent. `presence.recorded` (decision-0024; visibility
 `any`, written `public` by `actor: "system"`) holds `{ present, purpose, actionId? }`: `present` is
 the sorted, unique user ids of the humans at the table (at most 64), `purpose` is `director`
 (per DM turn), `signoff` (by the gate in a group commit batch), `floor` (an AI DM floor pass) or `read` (a `talk` turn, the AI DM's table read). See [[presence]].
@@ -78,7 +81,7 @@ delivery uses the same function per connection ([[subscriber-registry]]).
 `project(events, viewer)` equals `events.reduce(applyEvent, emptyProjections(viewer))`. It is
 pure, total and never throws. `SessionProjections` holds: `scene`, `tableMode`, `party`,
 `encounter`, `journal`, `transcript`, `actions` (lifecycle status), `ledger`, DM-only
-`trackers`, `scenePresence` (per actor id: `presence`, `reason`, `seq`; no entry means present), `gate` (`seat`, `policyOverrides`; default AI seat), `proposals` (`ProposalView`s with a status, DM view only; `pendingProposals`, `findProposal`), the folded `engine` state (via the engine's `evolve`, never recomputed rules),
+`trackers`, `reactions` (`ReactionView[]`: open and answered offers with `status`, `answer`, `by`, `offeredAt` and the latest `expiresAt`; empty for any viewer who does not own them, the DM sees all), `scenePresence` (per actor id: `presence`, `reason`, `seq`; no entry means present), `gate` (`seat`, `policyOverrides`; default AI seat), `proposals` (`ProposalView`s with a status, DM view only; `pendingProposals`, `findProposal`), the folded `engine` state (via the engine's `evolve`, never recomputed rules),
 `suggestions` (`SuggestionView[]`, one per `action.suggested` row; `IntentView` also gains `ts`), `spatial` (a per-viewer `SpatialView`, [[zone-fog]]), `presence` (a `PresenceView` of `present`, `purpose`, `actionId` and the marker's `seq`; `null`
 until a marker folds, and each marker replaces the last), `throughSeq`, and `diagnostics`. The
 marker adds no transcript entry. Inside `applyEvent`, hidden rows are dropped
