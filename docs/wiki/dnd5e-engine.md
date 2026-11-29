@@ -22,7 +22,7 @@ sources:
   - packages/dnd5e-engine/test/coverage.test.ts
   - specs/026-dnd5e-engine/spec.md
 size_budget_exempt: the note sat within 200 chars of the 8000 budget before spec 120 (TASK-0224); the spec 120 sentence is a pointer to dnd5e-engine-derived-rolls and the remaining sections do not split without a TASK of its own
-verified_against: f9acf511a89c1aed9daed9113a8db7625df14467
+verified_against: a824ef851688feaf3cf728b8a5fbced7d12327d7
 ---
 
 # 5e engine
@@ -61,7 +61,7 @@ It emits `encounter.changed`, draws no dice, and clears the leaver from `reactio
 
 ## Sides, depart and stand (spec 099, TASK-0274)
 
-Optional combatant `side`, `combatant.side`, `combatant.depart`, `stand`, five selectors, melee pairs (spec 101) and the close-combat rule: [[dnd5e-engine-sides]].
+Optional combatant `side`, `combatant.side`, `combatant.depart`, `stand`, six selectors, melee pairs (spec 101) and the close-combat rule: [[dnd5e-engine-sides]].
 
 `isUnable` is the able-actor predicate [[planner]] reuses.
 
