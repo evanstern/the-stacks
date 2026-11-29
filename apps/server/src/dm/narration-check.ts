@@ -6,11 +6,10 @@
  */
 import type { NarrationSlots } from "./fact-sheet.js";
 import {
-  ATTRIBUTION_GAP,
   DEATH_WORDS,
   DICE_LANGUAGE,
+  lifeWordAttaches,
   NEGATIONS,
-  PASSIVE_AUX,
   UNCONSCIOUS_WORDS,
 } from "./narration-words.js";
 import { aliasOccurrences, namedActorIds } from "./snapshot/aliases.js";
@@ -205,20 +204,7 @@ function lifeStateHits(
       const at = m.index ?? 0;
       const subject = occs.filter((o) => o.end <= at).at(-1);
       if (!subject) continue;
-      const between = masked.slice(subject.end, at);
-      if (/[,;:—]/.test(between) || NEGATION_RE.test(between)) continue;
-      const gap = between.split(/\s+/).filter(Boolean);
-      if (
-        gap.length > 3 ||
-        gap.some((w) => !ATTRIBUTION_GAP.has(w.toLowerCase()))
-      )
-        continue;
-      // "killed" and "slain" attribute only after a passive auxiliary: "Kestrel killed the goblin" is no death.
-      if (
-        /^(?:killed|slain|knocked out)$/i.test(m[0]) &&
-        !gap.some((w) => PASSIVE_AUX.has(w.toLowerCase()))
-      )
-        continue;
+      if (!lifeWordAttaches(masked.slice(subject.end, at), m[0])) continue;
       const actor = lifeOf(snapshot, subject.ids[0] as string);
       const state = actor?.lifeState;
       const ok = down
