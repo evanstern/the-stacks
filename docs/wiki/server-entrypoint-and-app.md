@@ -9,7 +9,7 @@ sources:
   - apps/server/src/routes/tables.ts
   - apps/server/src/dm/script/env.ts
 size_budget_exempt: spec 102 adds the gate plannerInputs wiring line to the one server-entrypoint-and-app note; the entrypoint does not split without a TASK of its own
-verified_against: 34c582c273aaa37662fc25a4d7e2ce5b03448bf8
+verified_against: a824ef851688feaf3cf728b8a5fbced7d12327d7
 ---
 
 # Server entrypoint and app
