@@ -17,6 +17,7 @@ import { speechLeaks } from "../../dm/narration-check.js";
 import {
   DEATH_WORDS,
   DICE_LANGUAGE,
+  lifeWordAttaches,
   UNCONSCIOUS_WORDS,
 } from "../../dm/narration-words.js";
 import type { SceneSeed } from "../../dm/seed/schema.js";
@@ -261,6 +262,25 @@ function lifeChanges(
   return out;
 }
 
+/** True when a death or down word in `sentence` attaches to `name` as its subject (TASK-0357). */
+function claimsLife(sentence: string, name: string, words: RegExp): boolean {
+  const g = new RegExp(words.source, "gi");
+  for (const a of aliases(name)) {
+    const nameRe = new RegExp(
+      `\\b${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
+      "gi",
+    );
+    for (const n of sentence.matchAll(nameRe)) {
+      const end = (n.index ?? 0) + n[0].length;
+      g.lastIndex = end;
+      const m = g.exec(sentence);
+      if (m && lifeWordAttaches(sentence.slice(end, m.index), m[0]))
+        return true;
+    }
+  }
+  return false;
+}
+
 function checkLifeStates(
   seg: Segment,
   ctx: CheckContext,
@@ -273,13 +293,12 @@ function checkLifeStates(
   const sentences = prose.split(/(?<=[.!?])\s+/);
   const claimed = new Set<string>();
   for (const sentence of sentences) {
-    const states: LifeClaim[] = [];
-    if (DEATH_WORDS.test(sentence)) states.push("dead");
-    if (UNCONSCIOUS_WORDS.test(sentence)) states.push("unconscious");
-    if (states.length === 0) continue;
     for (const name of new Set(names)) {
-      if (!mentions(sentence, name)) continue;
-      for (const state of states) {
+      for (const [re, state] of [
+        [DEATH_WORDS, "dead"],
+        [UNCONSCIOUS_WORDS, "unconscious"],
+      ] as const) {
+        if (!claimsLife(sentence, name, re)) continue;
         const key = `${name}|${state}`;
         if (claimed.has(key)) continue;
         claimed.add(key);
