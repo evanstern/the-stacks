@@ -17,7 +17,7 @@ sources:
   - apps/server/src/dm/narration-words.ts
   - specs/034-narration-quality/contracts/audit-criteria.md
 size_budget_exempt: the prompt-version history (narrate v5 to v26, react, director, interpret) is one running ledger, and the check node, withheld inputs and fact sheet share one import closure; splitting them needs a TASK of its own
-verified_against: bef67a1c3c142713d36c751b14af9ba0e3f5d382
+verified_against: 3bdcd153cc34533c43a0bf0ed15f503f8fbb6b94
 ---
 
 # DM narration quality
