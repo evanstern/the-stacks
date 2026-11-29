@@ -15,6 +15,9 @@ You were dispatched by the M3 sweep orchestrator. Follow these rules exactly.
 ## Merge (orchestrator / PM)
 - Merge only through the connector's `merge-pull-request` with `merge_method=merge` (merge commit). Squash and rebase are forbidden (D27/D29): squash rewrites the SHAs the wiki pins. Repo settings have both disabled.
 - Merge checklist item: verify `merge_method=merge` before every merge.
+- Staleness budget (D29, decision-0041): the PR wiki gate blocks only on the PR's own drift; drift inherited from `main` is a notice. `main` may stay wiki-stale until the end of the wave, hard ceiling 24h from first stale.
+- PM owns the single `main wiki stale: <notes>` tracker (the `push:main` backstop opens/updates it; one tracker, not one per merge) and clears it.
+- Final wave step, re-ground: after the wave's last merge run `/grounding-wiki:wiki-update` and land the re-pin (merge commit) before the wave is declared closed, and within 24h of first stale.
 
 ## Board
 - Never use the backlog MCP tools: they edit the root checkout's card copy. Use the `backlog` CLI inside your worktree, and only when your brief says to. The CLI auto-commits each edit.
