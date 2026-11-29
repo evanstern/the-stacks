@@ -20,7 +20,7 @@ sources:
   - apps/server/src/dm/companion.ts
   - apps/server/src/dm/chronicle.ts
 size_budget_exempt: both notes sat within 30 chars of the 8000 budget before TASK-0180; the talk path got its own note (dm-talk-triggers) and only a pointer line lands here; the rest is one pipeline each, not splittable without a TASK of its own
-verified_against: 17fff2059839f3da14de50443088d5e56e1c3b3d
+verified_against: a824ef851688feaf3cf728b8a5fbced7d12327d7
 ---
 
 # DM turn jobs
