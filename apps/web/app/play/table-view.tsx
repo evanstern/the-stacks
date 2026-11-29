@@ -1,6 +1,12 @@
 import type { Intent } from "@the-stacks/intent";
 import { project } from "@the-stacks/session-model";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  type ComponentProps,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { Panel } from "~/components/panel";
 import { ActionBar } from "./components/action-bar.tsx";
 import { Composer, type ComposerHandle } from "./components/composer.tsx";
@@ -33,6 +39,7 @@ import { historyOf } from "./history.ts";
 import { lifeRows, zoneChips } from "./life-state.ts";
 import { partyRows } from "./party.ts";
 import { presenceRows } from "./presence.ts";
+import type { ReactionCommands, ReactionPolicy } from "./reactions.ts";
 import { readIndicator } from "./read-ring.ts";
 import type { TableSource } from "./source.ts";
 import { streamItems } from "./stream.ts";
@@ -45,9 +52,22 @@ import { toTableViewModel } from "./view-model.ts";
 export function TableView({
   source,
   debugHref,
+  reactions,
 }: {
   source: TableSource;
   debugHref?: string;
+  /**
+   * Spec 135: reaction wiring supplied by the route. The policy value is session config held
+   * by the caller (server storage is a later task; no browser storage).
+   */
+  reactions?: {
+    commands?: ReactionCommands;
+    onRollRequestAnswer?: ComponentProps<
+      typeof Transcript
+    >["onRollRequestAnswer"];
+    policy?: Partial<Record<string, ReactionPolicy>>;
+    onPolicyChange?: (reaction: string, policy: ReactionPolicy) => void;
+  };
 }) {
   const { events, viewer, actor, proposals } = source;
   const projected = useMemo(() => project(events, viewer), [events, viewer]);
@@ -237,6 +257,10 @@ export function TableView({
                   onNotQuite={() => composerRef.current?.focus()}
                   draft={canDraft ? draft : undefined}
                   glossary={glossary}
+                  reactionCommands={reactions?.commands}
+                  onRollRequestAnswer={reactions?.onRollRequestAnswer}
+                  reactionPolicy={reactions?.policy}
+                  onReactionPolicyChange={reactions?.onPolicyChange}
                 />
               )}
             </div>
