@@ -1,8 +1,9 @@
-import type {
-  LedgerRow,
-  SessionProjections,
-  Viewer,
-  Way,
+import {
+  canAnswerRollRequest,
+  type LedgerRow,
+  type SessionProjections,
+  type Viewer,
+  type Way,
 } from "@the-stacks/session-model";
 import {
   type DiceView,
@@ -39,6 +40,29 @@ export type StreamItem = {
       total: number;
     }
   | { kind: "rules"; text: string }
+  | {
+      /** Spec 135 FR-001..003: only ever built for the owning player's viewer. */
+      kind: "reaction";
+      reactionId: string;
+      reaction: string;
+      trigger: string;
+      /** ISO instants; the cap on extension counts from `offeredAt`. */
+      offeredAt: string;
+      expiresAt: string;
+      open: boolean;
+      answer: "take" | "let_go" | null;
+      by: "owner" | "policy" | "timeout" | null;
+    }
+  | {
+      /** Spec 135 FR-005: a needs_ruling request with a roll; the answer control is for the addressee. */
+      kind: "rollRequest";
+      requestId: string;
+      intentId: string;
+      text: string;
+      combatantId: string;
+      canAnswer: boolean;
+      open: boolean;
+    }
 );
 
 type Roll = Extract<LedgerRow, { kind: "roll" }>;
@@ -304,6 +328,52 @@ export function streamItems(
         text,
       });
     }
+  }
+  // Spec 135: reaction offers reach only the owning player (FR-002); the DM and every other
+  // viewer get no item, so nothing about the trigger leaks.
+  if (viewer.role === "player") {
+    for (const r of p.reactions) {
+      if (r.actorUserId !== viewer.userId) continue;
+      const open = r.status === "open";
+      out.push({
+        seq: r.offeredSeq,
+        kind: "reaction",
+        category: "rules",
+        pinned: open,
+        reactionId: r.reactionId,
+        reaction: r.reaction,
+        trigger: r.trigger,
+        offeredAt: r.offeredAt,
+        expiresAt: r.expiresAt,
+        open,
+        answer: r.answer,
+        by: r.by,
+      });
+    }
+  }
+
+  // Spec 135: a roll request is a needs_ruling intent whose request names a roller.
+  for (const view of p.intents) {
+    const roll = view.request?.roll;
+    if (view.status !== "needs_ruling" || !view.request || !roll) continue;
+    const canAnswer =
+      viewer.role === "player" &&
+      canAnswerRollRequest(p, { actor: viewer.userId }, view.request).ok;
+    const what = roll.skill
+      ? cap(roll.skill)
+      : `${ABILITY[roll.ability] ?? roll.ability}${roll.kind === "saving-throw" ? " save" : ""}`;
+    out.push({
+      seq: view.seq,
+      kind: "rollRequest",
+      category: "rules",
+      pinned: canAnswer,
+      requestId: view.request.requestId,
+      intentId: view.id,
+      text: `${name(roll.combatantId)}: roll ${what}${MODE_WORDS[roll.mode] ?? ""}.`,
+      combatantId: roll.combatantId,
+      canAnswer,
+      open: true,
+    });
   }
   // Stable: a roll row and a transcript row never share a seq, so ties are a same-row pair.
   return out.sort((a, b) => a.seq - b.seq);
