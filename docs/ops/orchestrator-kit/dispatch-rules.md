@@ -12,6 +12,10 @@ You were dispatched by the M3 sweep orchestrator. Follow these rules exactly.
 - Push with `git -C <literal worktree path> push`. Never rebase, force-push or squash. Never `git stash`.
 - Never `git add backlog/` wholesale.
 
+## Merge (orchestrator / PM)
+- Merge only through the connector's `merge-pull-request` with `merge_method=merge` (merge commit). Squash and rebase are forbidden (D27/D29): squash rewrites the SHAs the wiki pins. Repo settings have both disabled.
+- Merge checklist item: verify `merge_method=merge` before every merge.
+
 ## Board
 - Never use the backlog MCP tools: they edit the root checkout's card copy. Use the `backlog` CLI inside your worktree, and only when your brief says to. The CLI auto-commits each edit.
 

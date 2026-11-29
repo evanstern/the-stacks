@@ -213,3 +213,11 @@ Features are specified with GitHub Spec Kit (`specify`) under `specs/NNN-<featur
   `connection_request`) and block — never fall back to the shell.
 - Sub-agent dispatch briefs and runbooks must carry this rule; where they would say
   `git push` / `gh pr create|merge`, name the connector tools instead.
+
+## Merge method: merge commits only (D27/D29)
+
+- **Merge-queue merges use `merge-pull-request` with `merge_method=merge`.** Squash and
+  rebase are forbidden. This is mandatory for wiki-pinned PRs: squash rewrites the SHAs the
+  wiki pins, which breaks freshness.
+- Repo settings have squash and rebase merging disabled, so the connector cannot use them.
+- The PM verifies `merge_method=merge` in the merge checklist before every merge.
