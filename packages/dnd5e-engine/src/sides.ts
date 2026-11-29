@@ -31,6 +31,18 @@ export function encounterOver(state: EngineState): boolean {
   return sided && hostilesStanding(state).length === 0;
 }
 
+/**
+ * Spec 128: active encounter, at least one party-side combatant in the order, and none of them
+ * "conscious" (dead, dying, stable and unconscious all count as down). Hostiles do not matter.
+ */
+export function partyDown(state: EngineState): boolean {
+  if (!state.encounter) return false;
+  const party = state.encounter.order
+    .map((e) => state.combatants[e.combatantId])
+    .filter((c): c is Combatant => c !== undefined && c.side === "party");
+  return party.length > 0 && party.every((c) => c.lifeState !== "conscious");
+}
+
 /** Spec 101: ids paired with `id` in melee in the active encounter. [] with no encounter. */
 export function meleeFoes(state: EngineState, id: string): string[] {
   return (state.encounter?.melee ?? []).flatMap(([a, b]) =>

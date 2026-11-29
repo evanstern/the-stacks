@@ -6,6 +6,7 @@ import {
   encounterOver,
   hostilesStanding,
   meleeFoes,
+  partyDown,
 } from "../src/index.js";
 import { makeCombatant, run, settle, stateWith } from "./helpers.js";
 
@@ -128,6 +129,34 @@ describe("hostilesStanding and encounterOver", () => {
       c("g", "hostile"),
     );
     expect(encounterOver(s)).toBe(false);
+  });
+});
+
+describe("partyDown (spec 128)", () => {
+  const down = (lifeState: "dead" | "unconscious" | "stable") => ({
+    lifeState,
+    hp: { current: 0, max: 12, temp: 0 },
+  });
+  it("is true when every party member is dead, unconscious or stable, hostiles standing", () => {
+    const s = fight(
+      c("p", "party", down("dead")),
+      c("q", "party", down("unconscious")),
+      c("r", "party", down("stable")),
+      c("g", "hostile"),
+    );
+    expect(partyDown(s)).toBe(true);
+  });
+  it("is false while one party member is conscious", () => {
+    const s = fight(
+      c("p", "party", down("dead")),
+      c("q", "party"),
+      c("g", "hostile"),
+    );
+    expect(partyDown(s)).toBe(false);
+  });
+  it("is false with no party combatant and with no encounter", () => {
+    expect(partyDown(fight(c("g", "hostile")))).toBe(false);
+    expect(partyDown(stateWith(c("p", "party", down("dead"))))).toBe(false);
   });
 });
 
