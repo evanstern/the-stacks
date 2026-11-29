@@ -95,3 +95,37 @@ test("mini-strip: other members and the first three in order", () => {
   expect(html).toContain("narrow:block");
   expect(html).not.toContain("<ol");
 });
+
+test("Margin: life state as words, zone chips draft a move", () => {
+  const html = renderToStaticMarkup(
+    <Margin
+      party={party}
+      mode={{ mode: "free" } as ModeView}
+      conditions={[]}
+      life={[
+        {
+          id: "g",
+          name: "Goblin",
+          word: "dead",
+          tone: "dead",
+          conditions: "none",
+          saves: null,
+        },
+        {
+          id: "a",
+          name: "Ana",
+          word: "down",
+          tone: "down",
+          conditions: "none",
+          saves: "saves 0/3, fails 1/3",
+        },
+      ]}
+      zones={[{ id: "z-hall", name: "Hall" }]}
+      draft={() => {}}
+    />,
+  );
+  expect(html).toContain("dead");
+  expect(html).toContain("down");
+  expect(html).toContain("saves 0/3, fails 1/3");
+  expect(html).toContain('data-zone="z-hall"');
+});
