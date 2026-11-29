@@ -1,9 +1,11 @@
 ---
 id: TASK-0351
 title: Keep failing model replies so replay tests use real outputs
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@qa'
 created_date: '2026-11-15T05:37:00Z'
+updated_date: '2026-11-29T06:21:32Z'
 labels:
   - ws:tooling
   - playtest
@@ -30,3 +32,11 @@ Found in TASK-0347 (spec 116). The two hosted dm.react schema failures from sess
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Spec: specs/140-keep-failing-replies
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=cc/claude-sonnet-5-5[1m]
+Migration 0010 touches dm_model_calls only, not jobs: CTO tripwire A3 not triggered, TASK-0311 not folded in.
+<!-- SECTION:NOTES:END -->
