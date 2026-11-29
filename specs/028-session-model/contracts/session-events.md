@@ -415,7 +415,8 @@ A refusal writes nothing.
 `specs/029-proposal-gate/contracts/proposal-events.md`, "Suggestions and the read marker".
 
 **Amendment (TASK-0271).** Amended 2026-11-09 (operator ruling 2026-11-09, spec 100 OQ-1). The catalog gains `zone.revealed`
-(`state-change`, any, `ZoneRevealedV1`; the gate writes it, always `public`). It carries a map delta, so it has no `before` or `after`. Payload versions are unchanged. Detail:
+(`state-change`, any, `ZoneRevealedV1`; the gate writes it, always `public`). It carries a map
+delta, so it has no `before` or `after`. Payload versions are unchanged. Detail:
 `specs/100-spatial-events/contracts/zone-revealed.md`.
 
 **Amendment (TASK-0199).** Amended 2026-11-11 (spec `specs/066-one-chat-stream`, plan.md "Frozen-contract amendments", row C-4; P-04, decision-0030).
