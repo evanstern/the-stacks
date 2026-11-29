@@ -153,3 +153,124 @@ test("a settled narration's rules lines are Rules-category items after the prose
   assert.equal(r.category, "rules");
   assert.ok(r.seq > 5 && r.seq < 6);
 });
+
+// Spec 135: reaction and roll-request items.
+const ANA = fixtureIds.playerUserId;
+const OTHER = fixtureIds.otherPlayerUserId;
+const base = freeModeAction.events;
+const next = base.at(-1).seq + 1;
+const row = (i, type, payload, visibility = "public", actor = "system") => ({
+  sessionId: freeModeAction.sessionId,
+  seq: next + i,
+  actor,
+  type,
+  payload,
+  payloadVersion: 1,
+  visibility,
+  ts: `2026-10-26T19:00:0${i}.000Z`,
+});
+const offer = row(
+  0,
+  "reaction.offered",
+  {
+    reactionId: "r-1",
+    combatantId: "ana",
+    actorUserId: ANA,
+    reaction: "opportunity_attack",
+    trigger: "The goblin leaves your reach.",
+    expiresAt: "2026-10-26T19:00:15.000Z",
+  },
+  ANA,
+);
+const rollIntent = (combatantId) => ({
+  id: "i-9",
+  kind: "attempt",
+  actor: { kind: "pc", id: "ana" },
+  params: { scope: "character" },
+  text: "I climb the rope.",
+  source: "composer",
+  commit: "confirmed",
+  _c: combatantId,
+});
+const rollRequestRow = (i) => {
+  const { _c, ...intent } = rollIntent("ana");
+  return row(
+    i,
+    "intent.recorded",
+    {
+      intent,
+      schemaVersion: 1,
+      outcome: "needs_ruling",
+      batchId: null,
+      facts: [],
+      request: {
+        requestId: "i-9",
+        intent,
+        ask: "difficulty",
+        roll: {
+          kind: "ability-check",
+          combatantId: "ana",
+          ability: "dex",
+          skill: null,
+          mode: "normal",
+        },
+        opposition: null,
+        stakes: "self",
+        rule: null,
+      },
+      answers: null,
+      stopped: null,
+    },
+    "public",
+    ANA,
+  );
+};
+const stream = (events, viewer) =>
+  streamItems({ transcript: [] }, project(events, viewer), viewer);
+
+test("the owner gets a pinned reaction item in rules; others get none (AC1)", () => {
+  const events = [...base, offer];
+  const mine = stream(events, { role: "player", userId: ANA }).filter(
+    (i) => i.kind === "reaction",
+  );
+  assert.equal(mine.length, 1);
+  assert.equal(mine[0].pinned, true);
+  assert.equal(mine[0].category, "rules");
+  assert.equal(mine[0].open, true);
+  for (const viewer of [{ role: "player", userId: OTHER }, dm]) {
+    assert.equal(
+      stream(events, viewer).filter((i) => i.kind === "reaction").length,
+      0,
+    );
+  }
+});
+
+test("an answered reaction is no longer pinned or open", () => {
+  const answer = row(
+    1,
+    "reaction.answered",
+    { reactionId: "r-1", answer: "let_go", by: "timeout" },
+    ANA,
+  );
+  const item = stream([...base, offer, answer], {
+    role: "player",
+    userId: ANA,
+  }).find((i) => i.kind === "reaction");
+  assert.equal(item.open, false);
+  assert.equal(item.pinned, false);
+  assert.equal(item.by, "timeout");
+});
+
+test("a needs_ruling roll request is an item for every viewer; only the addressee can answer (AC3)", () => {
+  const events = [...base, rollRequestRow(0)];
+  const get = (v) => stream(events, v).find((i) => i.kind === "rollRequest");
+  const mine = get({ role: "player", userId: ANA });
+  assert.equal(mine.canAnswer, true);
+  assert.equal(mine.pinned, true);
+  assert.equal(mine.category, "rules");
+  assert.match(mine.text, /Ana: roll Dexterity/);
+  const theirs = get({ role: "player", userId: OTHER });
+  assert.equal(theirs.canAnswer, false);
+  assert.equal(theirs.pinned, false);
+  assert.equal(get(dm).canAnswer, false);
+});
