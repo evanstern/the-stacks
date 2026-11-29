@@ -49,7 +49,7 @@ sources:
   - apps/web/app/play/components/commit-control.tsx
   - apps/web/app/play/components/table-mode-panel.tsx
   - apps/web/app/play/components/dm-seat-panel.tsx
-verified_against: f8d48b1e1c0147813acef4aadd49ce5bb85f9df8
+verified_against: be73d3e586c3409e4d831fe7b9fce3259809d7dd
 size_budget_exempt: spec 105 (TASK-0315) replaces the sign-off paragraph with the composer, send router, read ring and confirm row in the one play-route note; the note sat 806 chars over budget already and the table view does not split without a TASK of its own
 ---
 
@@ -128,6 +128,8 @@ The composer, ledger
 - `ledger-format.ts` formats roll, outcome and change rows (`Reaction: `); `labels.ts` names, with `KIND_LABEL` and `kindLabel` for intent kinds. `detailsOf` in `proposals.ts` renders real rows for each proposal kind.
 
 **The table stream** (spec 091, TASK-0247). `play/stream.ts`'s `streamItems` merges the transcript, ledger roll rows and the scene into one "Table stream" `role=log`. It builds roll rows from ledger rows, and it emits each rules line (DM ruling, Difficulty, `why`, refusal, `State:`) from a settled `ai:dm` narration as its own Rules-category item, placed after the prose. `play/narration-rows.ts` splits narration into prose and dialogue segments, hides the dice and change lines and treats a `Deed: ` line (spec 111) as a rules line like `State:` and `why` rows, and strips the period the server restate puts after a closing quote. Filter chips "All", "In character", "Table talk" and "Rules" each show one category. `components/` holds the roll row, the room block and the filter chips; dialogue renders as rows, the column is 1024 px, and the streaming block carries `aria-busy` with no `aria-live`. `view-model.ts` names an `npc_say` row from `scene.cast`, falling back to the NPC id.
+
+Reactions and roll requests (spec 135, TASK-0276). `streamItems` adds two Rules-category kinds: `reaction` (only for the owning player, from the `reactions` projection, pinned while open) and `rollRequest` (from a `needs_ruling` intent with `request.roll`; every viewer gets the line, pinned only when `canAnswer`). `components/reaction-row.tsx` shows the trigger, "Take it", "Let it go", a countdown and "Extend +15s" (capped at 60 s from the offer, `reactions.ts`); a client timeout sends let-go as a hint and the server clock decides. `components/roll-request-row.tsx` shows the answer button only to the addressee. `ReactionPolicyControl` is an ask/auto/off radio group; `TableView` takes an optional `reactions` prop (commands, policy, callbacks) and no route passes it yet, because the server park, answer and extend transport is a later task. Nothing is stored in the browser.
 
 ## The one composer
 

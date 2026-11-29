@@ -48,6 +48,16 @@ export {
   ProposalCreatedV1,
   ProposalRejectedV1,
 } from "./events/proposals.js";
+export type {
+  ReactionAnswered,
+  ReactionExtended,
+  ReactionOffered,
+} from "./events/reaction.js";
+export {
+  ReactionAnsweredV1,
+  ReactionExtendedV1,
+  ReactionOfferedV1,
+} from "./events/reaction.js";
 export type { CastEntry, Scene, Way } from "./events/scene.js";
 export {
   CastEntrySchema,
@@ -123,6 +133,8 @@ export {
   CHARACTER_UNABLE_REASONS,
   GateRefusalCodeSchema,
 } from "./gate/refusals.js";
+export type { RollAnswerDecision } from "./gate/roll-request.js";
+export { canAnswerRollRequest } from "./gate/roll-request.js";
 export type { DmSeat } from "./gate/seat.js";
 export { DmSeatSchema } from "./gate/seat.js";
 export type {
@@ -169,6 +181,7 @@ export type {
   PresenceView,
   ProposalStatus,
   ProposalView,
+  ReactionView,
   ScenePresenceEntry,
   SessionProjections,
   SuggestionView,
