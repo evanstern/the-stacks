@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import {
   insertModelCall,
+  listFailedCalls,
   listModelCalls,
   modelCallTotals,
 } from "../../src/dm/model-calls.js";
@@ -81,6 +82,7 @@ describe.skipIf(!reachable)("usage ledger (database)", () => {
         "costUsd",
         "durationMs",
         "httpAttempts",
+        "replyExcerpt",
         "createdAt",
       ].sort(),
     );
@@ -193,5 +195,25 @@ describe.skipIf(!reachable)("usage ledger (database)", () => {
       .from(dmModelCalls)
       .where(eq(dmModelCalls.sessionId, sessionId));
     expect(left).toEqual([]);
+  });
+
+  it("keeps a failed call's reply excerpt and lists only those (spec 140)", async () => {
+    const sessionId = randomUUID();
+    const jobId = await makeJob(sessionId);
+    const bind = { jobId, sessionId, jobKind: "turn" as const, jobAttempt: 1 };
+    await insertModelCall(
+      requireDb(),
+      bind,
+      call({ outcome: "schema-mismatch", replyExcerpt: '{"bad":true}' }),
+    );
+    await insertModelCall(requireDb(), bind, call({ attempt: 2 }));
+    const failed = await listFailedCalls(requireDb(), sessionId);
+    expect(failed.map((r) => [r.outcome, r.replyExcerpt])).toEqual([
+      ["schema-mismatch", '{"bad":true}'],
+    ]);
+    const all = (
+      await listModelCalls(requireDb(), sessionId, { after: 0, limit: 10 })
+    ).rows;
+    expect(all.map((r) => r.replyExcerpt)).toEqual(['{"bad":true}', null]);
   });
 });
