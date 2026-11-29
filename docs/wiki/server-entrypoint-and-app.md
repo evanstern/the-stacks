@@ -9,7 +9,7 @@ sources:
   - apps/server/src/routes/tables.ts
   - apps/server/src/dm/script/env.ts
 size_budget_exempt: spec 102 adds the gate plannerInputs wiring line to the one server-entrypoint-and-app note; the entrypoint does not split without a TASK of its own
-verified_against: 0882dcb94032fa81551a3e9225721939e4cb7179
+verified_against: 9ff0633f6b15c793fd68329cf9ffe936dcd9e574
 ---
 
 # Server entrypoint and app
@@ -81,7 +81,7 @@ load context, so the two callers cannot drift. It registers, **in this exact ord
 `app.onError(errorHandler)` / `app.notFound(notFoundHandler)` first, then `app.route("/health",
 ...)`, `app.route("/api/echo", ...)`, `app.route("/api/tables", createTablesRoute({ db, validateSession }))` (TASK-0175), `app.route("/auth", ...)`, `app.route("/library",
 createLibraryRoutes(...))` (TASK-0024, [[ingestion]]), `app.route("/dm",
-createDmRoutes(...))` (TASK-0046, operator-only, [[dm-runtime]]; since TASK-0163 it also serves `GET /dm/seeds` and refuses a start that seats one user twice), and finally `app.use("*",
+createDmRoutes(...))` (TASK-0046, operator-only, [[dm-runtime]]; since TASK-0163 it also serves `GET /dm/seeds` and refuses a start that seats one user twice; spec 128 adds `POST /dm/sessions/:sessionId/stop`, the operator stop, [[debug-view]]), and finally `app.use("*",
 createWebMiddleware({ clientRoot: web?.clientRoot, handler: web?.handler, lookup:
 identityLookup, listJobs: web?.listJobs ?? ((limit) => listJobs(db, limit)) }))`. The web
 middleware is mounted **last** on purpose: it is a catch-all
