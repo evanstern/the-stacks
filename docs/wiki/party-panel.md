@@ -10,7 +10,7 @@ sources:
   - apps/web/app/play/components/margin.tsx
   - packages/session-model/src/events/party.ts
   - apps/server/src/dm/nodes/resolve.ts
-verified_against: 5a0f4cf5ac7e0652d7e17b3b8414fd5f41768dca
+verified_against: f8d48b1e1c0147813acef4aadd49ce5bb85f9df8
 ---
 
 # Party panel

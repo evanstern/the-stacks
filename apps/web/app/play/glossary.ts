@@ -2,6 +2,13 @@ import type { TargetRef } from "@the-stacks/intent";
 import type { SessionProjections } from "@the-stacks/session-model";
 import { verbsMatching } from "./commands.ts";
 import { conditionText } from "./conditions.ts";
+import {
+  type Band,
+  bandRank,
+  bandsFrom,
+  hpWord,
+  viewerCombatantId,
+} from "./life-state.ts";
 
 export interface GlossaryEntry {
   /** The actor id a `@` token and `resolverOf` give back. */
@@ -9,6 +16,10 @@ export interface GlossaryEntry {
   name: string;
   kind: "character" | "monster" | "npc";
   facts: string[];
+  /** Distance band from the viewer's own combatant; absent without spatial data (spec 134). */
+  band?: Band;
+  /** The HP word for a combatant (spec 134 FR-002). */
+  hpWord?: string;
 }
 
 export interface NounSpan {
@@ -32,6 +43,8 @@ export interface Completion {
   label: string;
   /** The id (target completions) or the hint (verbs). */
   detail: string;
+  /** A short listbox note: the HP word and "out of reach" (spec 134). */
+  note?: string;
 }
 
 const isWordChar = (c: string | undefined): boolean =>
@@ -76,10 +89,19 @@ const DOWN = new Set(["unconscious", "stable"]);
 export function glossaryOf(
   p: Pick<
     SessionProjections,
-    "party" | "engine" | "scene" | "transcript" | "scenePresence"
+    | "party"
+    | "engine"
+    | "scene"
+    | "transcript"
+    | "scenePresence"
+    | "spatial"
+    | "viewer"
   >,
 ): GlossaryEntry[] {
   const out: GlossaryEntry[] = [];
+  const bands = p.spatial
+    ? bandsFrom(p, viewerCombatantId(p))
+    : new Map<string, Band>();
   for (const m of p.party) {
     const facts: string[] = [];
     if (m.class !== undefined && m.level !== undefined)
@@ -90,7 +112,16 @@ export function glossaryOf(
       if (ac !== null) facts.push(`AC ${ac}`);
       facts.push(`Conditions: ${conditionText(conditions)}`);
     }
-    out.push({ id: m.characterId, name: m.name, kind: "character", facts });
+    out.push({
+      id: m.characterId,
+      name: m.name,
+      kind: "character",
+      facts,
+      band: m.combatantId ? bands.get(m.combatantId) : undefined,
+      hpWord: m.combatant
+        ? hpWord(m.combatant.hp, m.combatant.lifeState)
+        : undefined,
+    });
   }
   const partyCombatants = new Set(
     p.party.map((m) => m.combatantId).filter((id) => id !== null),
@@ -100,7 +131,14 @@ export function glossaryOf(
     const facts = [`Conditions: ${conditionText(c.conditions)}`];
     if (c.lifeState === "dead") facts.push("dead");
     else if (DOWN.has(c.lifeState)) facts.push("down");
-    out.push({ id, name: c.name, kind: "monster", facts });
+    out.push({
+      id,
+      name: c.name,
+      kind: "monster",
+      facts,
+      band: bands.get(id),
+      hpWord: hpWord(c.hp, c.lifeState),
+    });
   }
   const spoken = p.transcript.flatMap((e) =>
     e.kind === "talk" || e.kind === "narration" ? [e.text] : [],
@@ -167,14 +205,28 @@ export function completions(
         : head === "#"
           ? targets.zones
           : targets.entities;
+    const info = new Map(glossary.map((g) => [g.id, g]));
     return pool
       .filter(
         (t) =>
           t.id.toLowerCase().startsWith(rest) ||
           t.name.toLowerCase().startsWith(rest),
       )
-      .map((t) => ({ insert: `${head}${t.id}`, label: t.name, detail: t.id }))
-      .sort(byLabel);
+      .map((t) => {
+        const g = head === "@" ? info.get(t.id) : undefined;
+        const note = [g?.hpWord, g?.band === "out" ? "out of reach" : undefined]
+          .filter((x) => x !== undefined)
+          .join(", ");
+        return {
+          insert: `${head}${t.id}`,
+          label: t.name,
+          detail: t.id,
+          note: note === "" ? undefined : note,
+          rank: bandRank(g?.band),
+        };
+      })
+      .sort((a, b) => a.rank - b.rank || byLabel(a, b))
+      .map(({ rank: _rank, ...c }) => c);
   }
   const names = [...glossary.map((g) => g.name), ...targets.ways];
   return names
