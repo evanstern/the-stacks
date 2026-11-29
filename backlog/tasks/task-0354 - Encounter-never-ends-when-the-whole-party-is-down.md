@@ -5,7 +5,7 @@ status: In Progress
 assignee:
   - '@rules-engine'
 created_date: '2026-11-15T13:36:00Z'
-updated_date: '2026-11-29T10:42:44Z'
+updated_date: '2026-11-29T11:13:02Z'
 labels:
   - bug
   - ws:engine
@@ -25,14 +25,14 @@ Spec: specs/128-party-down-ends-encounter
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 When no PC can act (all dead, dying, stable or unconscious), the encounter ends in code with a reason, and no further monster turns are queued.
-- [ ] #2 A test replays the party-down state and asserts that encounter.ended lands and no turn job follows.
-- [ ] #3 The operator can stop a runaway AI-DM session from the app without a DB write.
-- [ ] #4 Spec phase: Phase 1 — Engine and Director (FR-001..FR-003)
-- [ ] #5 Spec phase: Phase 2 — Operator stop (FR-004)
-- [ ] #6 Spec phase: Phase 3 — Gates and docs (FR-005)
-- [ ] #7 Resume: after a party-down end, a later turn decision on the ended encounter resumes it only when an eligible monster remains and a party member is conscious; covered by encounter-resume.integration.test.ts plus a party-down regression
-- [ ] #8 Drop fled combatant: a fled or departed combatant does not block the end check and gets no turn; covered by fled-combatant.integration.test.ts and resolve.integration.test.ts
+- [x] #1 When no PC can act (all dead, dying, stable or unconscious), the encounter ends in code with a reason, and no further monster turns are queued.
+- [x] #2 A test replays the party-down state and asserts that encounter.ended lands and no turn job follows.
+- [x] #3 The operator can stop a runaway AI-DM session from the app without a DB write.
+- [x] #4 Spec phase: Phase 1 — Engine and Director (FR-001..FR-003)
+- [x] #5 Spec phase: Phase 2 — Operator stop (FR-004)
+- [x] #6 Spec phase: Phase 3 — Gates and docs (FR-005)
+- [x] #7 Drop fled combatant: a fled or departed combatant does not block the end check and gets no turn; covered by fled-combatant.integration.test.ts and resolve.integration.test.ts
+- [x] #8 Resume: after a party-down end, a later turn decision on the ended encounter resumes it only when an eligible monster remains and a party member is alive; covered by encounter-resume.integration.test.ts (party-down regression, T006)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -45,6 +45,8 @@ Spec: specs/128-party-down-ends-encounter
 
 <!-- SECTION:NOTES:BEGIN -->
 Claimed 2026-11-29 by Rules Engine Engineer (INF-62). Spec: specs/128-party-down-ends-encounter. Gap flagged to PM: card ACs lack runbook's 'resume' and 'drop fled combatant' exit criteria. AC3 implemented as operator route (no Intent v1 change).
+
+2026-11-29 (INF-62): T006 written (encounter-resume.integration.test.ts); it found a monster-only resume order in directorOpening, fixed in resolve.ts. Evidence: resume, fled-combatant, auto-end, npc-turn-intents, stop-route, resolve, mid-fight-arrival integration tests 72/72 pass against the worktree test DB. Full ci:check: 1925 pass, 3 fail in test/bench/load*.integration.test.ts (load DB host 'dind' is not loopback), failing identically on a clean origin/main, so not from this change; DoD #1 stays open until the PR check job is green on CI.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

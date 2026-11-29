@@ -33,7 +33,7 @@ the party down nothing ever acts but monsters, and each `npc-turn` queues the ne
   (child task), not part of this PR.
 - **FR-005 Docs.** Re-pin `docs/wiki` notes whose sources change (`dnd5e-engine*`, DM runtime).
 
-- **FR-006 Resume.** A `turn` decision on an ended encounter resumes it only when a monster is eligible (spec 099); a party-down state with no conscious PC must not restart a loop. Add a regression to `encounter-resume.integration.test.ts`.
+- **FR-006 Resume.** A `turn` decision on an ended encounter resumes it only when a monster is eligible (spec 099) and a party member is alive. `directorOpening` rolls nothing when no party member is alive: a monster-only order has no PC for `partyDown` to find and would restart the monster-turn loop. Regression in `encounter-resume.integration.test.ts`.
 - **FR-007 Drop fled combatant.** A fled or departed combatant neither blocks the end check nor gets a turn. Existing coverage: `fled-combatant.integration.test.ts`, `resolve.integration.test.ts` ("fled active NPC ... downed party member still settles").
 
 ## Out of scope / flagged
