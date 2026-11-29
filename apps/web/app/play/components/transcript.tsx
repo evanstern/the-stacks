@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { GlossaryEntry } from "../glossary.ts";
 import { narrationRows } from "../narration-rows.ts";
 import type { TableCommands } from "../source.ts";
 import type { StreamItem } from "../stream.ts";
@@ -58,11 +59,16 @@ export function Transcript({
   items,
   commands,
   onNotQuite,
+  draft,
+  glossary,
 }: {
   items: readonly StreamItem[];
   commands: TranscriptCommands;
   /** Not quite: move focus to the composer (FR-017). */
   onNotQuite: () => void;
+  /** The one draft path (FR-019a); absent for a viewer who controls no character. */
+  draft?: (seed: string) => void;
+  glossary?: readonly GlossaryEntry[];
 }) {
   // The seq of the `say` line whose inline editor is open (one at a time).
   const [editing, setEditing] = useState<number | null>(null);
@@ -83,7 +89,7 @@ export function Transcript({
             {entry.kind === "roll" ? (
               <RollRow roll={entry} />
             ) : entry.kind === "room" ? (
-              <RoomBlock room={entry} />
+              <RoomBlock room={entry} draft={draft} glossary={glossary} />
             ) : entry.kind === "rules" ? (
               <p data-kind="rules" className="text-sm text-muted-foreground">
                 {entry.text}
