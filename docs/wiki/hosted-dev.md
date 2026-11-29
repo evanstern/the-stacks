@@ -10,7 +10,7 @@ sources:
   - .github/workflows/deploy-dev.yml
   - .github/workflows/drift-dev.yml
   - docs/ops/dev-vm-104.md
-size_budget_exempt: TASK-0373 adds the AGENT_RO_PASSWORD deploy step to the one hosted-dev note; the note sat within 400 chars of the 8000 budget and the runbook does not split without a TASK of its own
+size_budget_exempt: the note sat under the 8000 budget before TASK-0373; the agent_ro password step is one pre-swap sentence in the one deploy CLI note, which does not split without a TASK of its own
 verified_against: 5658e6e6b68c2a59c4431570b6398988a1fd45a3
 ---
 
@@ -49,7 +49,7 @@ so the host needs no pnpm install).
   `GET /health` for up to 180s (`healthMatches`: `status === "ok" && commit === sha`) — see
   [[health-check]]. `--force-unhealthy` layers `deploy/dev/compose.force-unhealthy.yml` (a
   broken `DATABASE_URL`) onto the swap step only, to prove the rollback path without a real
-  broken commit.
+  broken commit. Pre-swap, `setAgentRoPassword` (TASK-0373) sets `agent_ro`'s password from `AGENT_RO_PASSWORD`; unset or failed only warns.
 - `status`: prints the running commit, the `/health` body, the `stacks-dev-*` image tags, and
   the newest backups.
 - `drift`: no Docker — `driftVerdict` compares `main` HEAD to `/health`'s `commit`. An
@@ -90,8 +90,7 @@ the shared `tailscale` Docker container on vm-104 (not this repo's compose stack
 ## Secrets and backups
 
 Secrets live only in `/home/stacks/dev/.env`, mode `0600`, never printed or committed; adding
-a key means editing that file on vm-104 by hand and redeploying to pick it up. `AGENT_RO_PASSWORD` (TASK-0373) is such a key: `init-secrets` leaves it blank, and on each
-deploy `setAgentRoPassword` runs `ALTER ROLE agent_ro PASSWORD` inside the `db` container (role created by migration 0011; backs the ops-readonly MCP). The value travels via exec env, never argv, psql stderr is discarded, and unset means warn-and-skip — it never fails the deploy. Every deploy
+a key means editing that file on vm-104 by hand and redeploying to pick it up. `AGENT_RO_PASSWORD` is one such key (`init-secrets` leaves it blank). Every deploy
 backs up the database before migrating; `backup` also runs on demand. Non-manual backups are
 pruned to the newest 10; a `--name <label>` backup is never auto-pruned. `deploy` also prunes
 `stacks-dev-app`/`stacks-dev-migrate` images down to the current plus 2 previous tags
