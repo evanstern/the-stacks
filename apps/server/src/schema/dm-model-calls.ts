@@ -16,7 +16,7 @@ import { jobs } from "./jobs.js";
  * `dm_model_calls` (specs/037-debug-api data-model.md): one row per DM model
  * attempt, written as the attempt ends. Operational state beside `jobs`, not
  * the session plane: it is not an event and no projection reads it. It holds
- * no prompt or completion text. Code only inserts; nothing updates a row.
+ * no prompt text; a non-ok attempt keeps a bounded, redacted reply excerpt. Code only inserts; nothing updates a row.
  */
 export const dmModelCalls = pgTable(
   "dm_model_calls",
@@ -44,6 +44,8 @@ export const dmModelCalls = pgTable(
     costUsd: doublePrecision("cost_usd"),
     durationMs: integer("duration_ms"),
     httpAttempts: integer("http_attempts"),
+    // Spec 140: bounded, redacted reply text of a non-ok attempt; null for ok.
+    replyExcerpt: text("reply_excerpt"),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),

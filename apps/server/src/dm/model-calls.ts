@@ -1,12 +1,12 @@
-import { and, asc, eq, gt, sql } from "drizzle-orm";
+import { and, asc, eq, gt, isNotNull, sql } from "drizzle-orm";
 import type { DbClient } from "../auth/session.js";
 import { type DmModelCallRow, dmModelCalls } from "../schema/dm-model-calls.js";
 import type { RecordedCall } from "./pipeline/context.js";
 
 /**
  * The usage ledger (specs/037-debug-api data-model.md): one `dm_model_calls`
- * row per DM model attempt. Code only inserts; no row holds prompt or
- * completion text.
+ * row per DM model attempt. Code only inserts. No row holds prompt text;
+ * a non-ok attempt keeps a bounded, redacted reply excerpt (spec 140).
  */
 
 export interface ModelCallBinding {
@@ -38,6 +38,7 @@ export async function insertModelCall(
     costUsd: call.costUsd,
     durationMs: call.durationMs,
     httpAttempts: call.httpAttempts,
+    replyExcerpt: call.replyExcerpt ?? null,
   });
 }
 
@@ -134,4 +135,21 @@ export async function modelCallTotals(
     add(totals.byModel[key] as UsageTotals, r);
   }
   return totals;
+}
+
+/** Spec 140: every call of the session that kept a reply excerpt, oldest first. */
+export async function listFailedCalls(
+  db: DbClient,
+  sessionId: string,
+): Promise<DmModelCallRow[]> {
+  return db
+    .select()
+    .from(dmModelCalls)
+    .where(
+      and(
+        eq(dmModelCalls.sessionId, sessionId),
+        isNotNull(dmModelCalls.replyExcerpt),
+      ),
+    )
+    .orderBy(asc(dmModelCalls.id));
 }
