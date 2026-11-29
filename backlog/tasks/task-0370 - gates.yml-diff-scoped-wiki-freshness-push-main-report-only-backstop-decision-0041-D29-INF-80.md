@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-29T06:29:26Z'
+updated_date: '2026-11-29T06:31:17Z'
 labels:
   - ci
   - wiki
@@ -31,3 +32,9 @@ After the praxisflux release that ships the diff-scoped and report modes: bump e
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+INF-81: routed to Ops as INF-84, held in backlog until praxisflux release with diff-scoped/report modes ships (operator session owns). Bump to release tag then.
+<!-- SECTION:NOTES:END -->

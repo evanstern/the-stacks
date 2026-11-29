@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-29T06:29:32Z'
+updated_date: '2026-11-29T06:31:18Z'
 labels:
   - doctrine
   - wiki
@@ -30,3 +31,9 @@ Update the AGENTS.md merge-queue section and the runbook template. Main may carr
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+INF-81: HELD by PM until Evan ratifies D29 items 2 and 3 (operator session surfacing).
+<!-- SECTION:NOTES:END -->
