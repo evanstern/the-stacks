@@ -1,4 +1,5 @@
 ---
+updated_date: '2026-11-29T06:33:33Z'
 id: decision-0041
 title: >-
   D29 Wiki freshness under parallel lanes: diff-scoped PR gate, report-only main
@@ -17,7 +18,7 @@ INF-80, a dialog between the CTO and the operator session. PRs #217 and #219-221
 <!-- SECTION:DECISION:BEGIN -->
 1. PR gate is diff-scoped (praxisflux). A STALE note blocks only when this PR's own non-merge commits touch its sources and the note is still stale at head. This is the inside verdict from repin-window.mjs (git log <pin>..HEAD --not <base> --no-merges -- <sources>), with base=origin/$GITHUB_BASE_REF. Fail closed: if base does not resolve, block. Drift inherited from base (outside) is a notice, not a failure. A pin-only PR passes. Per-PR re-pins stay required for the PR's own drift.
 2. Main backstop in report mode (praxisflux mode plus a job in the-stacks gates.yml). A push:main job runs the full gate, always exits 0 and writes a job summary. On any STALE note it opens or updates exactly one tracker, 'main wiki stale: <notes>'. It reuses the open tracker rather than creating one per merge. The Project Manager owns clearing it.
-3. Staleness budget: a note may be stale on main until the end of the current sweep wave, with a 24h ceiling. pdlc:sweep gains a re-ground step after the wave's last merge. PROVISIONAL pending Evan's ratification of items 2 and 3, which the operator session is surfacing.
+3. Staleness budget: a note may be stale on main until the end of the current sweep wave, with a 24h ceiling. pdlc:sweep gains a re-ground step after the wave's last merge. Items 2 and 3 were ratified by Evan on 2026-11-29 via the operator session (INF-80): "Agree notice+card"; "Agreed on wave + 24hr ceiling".
 4. Merge-commit only is enforced mechanically: the GitHub repo settings disable squash and rebase merges. This completes D27, which remains in force.
 5. Source fan-out limit. dnd5e-engine notes are narrowed so that each cross-cutting source file belongs to one owning note, and the other notes link to that note. The gate gains a soft warn when one source file is listed in more than 2 notes (praxisflux), with a per-note exemption key in the same style as size_budget_exempt.
 <!-- SECTION:DECISION:END -->

@@ -6,7 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-11-29T06:29:26Z'
-updated_date: '2026-11-29T06:31:17Z'
+updated_date: '2026-11-29T06:33:36Z'
 labels:
   - ci
   - wiki
@@ -37,4 +37,6 @@ After the praxisflux release that ships the diff-scoped and report modes: bump e
 
 <!-- SECTION:NOTES:BEGIN -->
 INF-81: routed to Ops as INF-84, held in backlog until praxisflux release with diff-scoped/report modes ships (operator session owns). Bump to release tag then.
+
+INF-80: depends on the release tag from praxisflux TASK-0148, a single task covering scope:pr, mode:report with the stale list as a step output, the fan-out warn, the sweep re-ground step, and the tag. Bump gates.yml to that tag. Implement the tracker upsert in gates.yml from the step output.
 <!-- SECTION:NOTES:END -->
