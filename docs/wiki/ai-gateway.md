@@ -16,7 +16,7 @@ sources:
   - .env.example
   - apps/server/src/dm/script/env.ts
   - apps/server/dm-scripts/greyhollow-live.json
-verified_against: 0882dcb94032fa81551a3e9225721939e4cb7179
+verified_against: 5658e6e6b68c2a59c4431570b6398988a1fd45a3
 ---
 
 # AI gateway

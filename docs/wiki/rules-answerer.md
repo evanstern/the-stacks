@@ -7,7 +7,7 @@ sources:
   - apps/server/src/library/cite.ts
   - apps/server/src/routes/library.ts
   - .env.example
-verified_against: 7a36c9e9e90450f473fc5e54a082d0ce7c083727
+verified_against: 5658e6e6b68c2a59c4431570b6398988a1fd45a3
 ---
 
 # Rules answerer
