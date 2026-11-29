@@ -209,8 +209,9 @@ export function renderRows(facts: NarrationFacts): FactRow[] {
   }
   // Pulls log before the NPC turn's rows, so the auditor's null-action group sees them first.
   for (const s of facts.pulled ?? []) push(s.rolls, s.changes);
-  if (facts.npcTurn) push(facts.npcTurn.rolls, facts.npcTurn.changes);
+  // TASK-0356: settle saves log as the turn passes, before the NPC acts; ship in ledger order.
   for (const s of facts.settled ?? []) push(s.rolls, s.changes);
+  if (facts.npcTurn) push(facts.npcTurn.rolls, facts.npcTurn.changes);
   for (const s of facts.direct ?? []) {
     if (s.deed)
       rows.push({

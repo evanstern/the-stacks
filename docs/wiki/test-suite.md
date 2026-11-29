@@ -35,7 +35,7 @@ sources:
   - apps/server/test/ai-round.bench-test.ts
   - tsconfig.json
 size_budget_exempt: spec 102 adds the server tsconfig reference to packages/intent in the one test-suite note; the suite map does not split without a TASK of its own
-verified_against: 18b5a8143edac670e86a8f5d68e9ade6114b8218
+verified_against: 06c6fb937d5c7494c0140d3f51fcb8412ac99fa4
 ---
 
 # Test suite
@@ -155,7 +155,7 @@ normally handles this ordering, but a bare `vitest run` in `apps/server` does no
 ## 4v4 round bench (TASK-0299, spec 107)
 
 `apps/server/test/ai-round.bench-test.ts` also runs in `pnpm check:timing`. It loads the fixture seed
-`test/dm/fixtures/greyhollow-ford-4v4.json` (one human seat, three companions, four goblins) with
+`test/dm/fixtures/greyhollow-ford-4v4.json` (one human seat, three companions, four goblins; `goblin-4` is a melee-only SRD wolf placed in `camp-post`, so the bench asserts it records a `move` Intent, spec 137; `test/dm/melee-only-monster.integration.test.ts` covers the same move-then-attack path with a zombie) with
 the script `test/dm/scripts/ai-round-4v4.json`, and times one round through the real gate, queue and
 worker: from the human's `action.commit` of a slash attack to the `table-mode.changed` row that makes
 the human active in round 2. `BUDGET_MS = 60000` is constitution IX's round budget. The strict fake

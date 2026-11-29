@@ -294,6 +294,40 @@ describe.skipIf(!reachable)(
       ).toBe(true);
     });
 
+    it("pull-in: an NPC target outside the order joins initiative, with its dice line in the turn facts (spec 138)", async () => {
+      // initiative x7, Pell's join d20 12, attack d20 15, damage 4.
+      const w = await inTurnMode([...initDice(0), 12, 15, 4]);
+      const id = await commitAction(w, "Tamsin attacks Pell.");
+      const out = await run(w, [stages(id, [atk("pell")])], {
+        job: nextJob(),
+      });
+      expect(out.actionResults[0]).toMatchObject({ outcome: "applied" });
+      const rows = await readRows(w);
+      const added = rows.findIndex(
+        (r) =>
+          r.type === "combatant.added" && eventOf(r).combatantId === "pell",
+      );
+      expect(added).toBeGreaterThan(-1);
+      // AC1: the joiner is in the order.
+      const order = (await w.projections()).encounter?.order ?? [];
+      expect(order.map((e) => e.combatantId)).toContain("pell");
+      // AC2: its initiative dice line is in the rows and the carrier's facts.
+      const dice = rows.filter(
+        (r) =>
+          r.type === "dice.rolled" &&
+          eventOf(r).purpose === "initiative" &&
+          eventOf(r).combatantId === "pell",
+      );
+      expect(dice).toHaveLength(1);
+      expect(dice[0]?.seq).toBeGreaterThan(rows[added]?.seq ?? Infinity);
+      const settled = (await carrierPayloads(w)).find(
+        (c) => c.outcome === "settled",
+      );
+      expect(settled?.facts).toContainEqual(
+        expect.objectContaining({ kind: "pull-in", actorId: "pell" }),
+      );
+    });
+
     it("needs_ruling: a cast the planner cannot rule on is not part of this kind group", () => {
       // attack never asks for a ruling (planner contract); the ruling seat paths run in the check and deed groups.
       expect(true).toBe(true);

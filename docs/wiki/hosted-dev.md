@@ -10,7 +10,7 @@ sources:
   - .github/workflows/deploy-dev.yml
   - .github/workflows/drift-dev.yml
   - docs/ops/dev-vm-104.md
-verified_against: 3e6be73f61bcdba0b2df26cc0669c33be406bc26
+verified_against: ee5788d978624bb98e52bb97bfe35a0ae844c10b
 ---
 
 # Hosted dev (vm-104)
@@ -80,9 +80,11 @@ commit has had time to finish.
 `dev` is tailnet-only: `tailscale serve --bg --https=8443 http://127.0.0.1:3000`, run inside
 the shared `tailscale` Docker container on vm-104 (not this repo's compose stack), publishes
 `https://vm-104.tailb3c1b6.ts.net:8443` to tailnet devices only. `app` itself still binds only
-`127.0.0.1:3000` (see [[compose-stack]]) — the LAN can't reach it even if `serve` were misconfigured. **Gotcha:** the first HTTPS request after running
-`serve` waits — observed ~30s (TASK-0021 T015) — for Tailscale to issue the certificate
-(`SetDNS`/ACME); a short client timeout fails before issuance finishes. Retry rather than treat that first failure as a misconfiguration.
+`127.0.0.1:3000` (see [[compose-stack]]) — the LAN can't reach it even if `serve` were misconfigured. **Gotcha:** the first HTTPS request after `serve` waits ~30s (TASK-0021 T015) for certificate issuance; retry rather than treat it as misconfiguration.
+
+## AI and embeddings
+
+`compose.dev.yml` runs a digest-pinned `ollama` (bge-m3); chat uses 9router on vm-103. See the runbook.
 
 ## Secrets and backups
 

@@ -576,3 +576,47 @@ describe("spec 121: startlement on the fact sheet", () => {
     ).toBe(false);
   });
 });
+
+describe("fact sheet: settle vs NPC turn order (TASK-0356, spec 131)", () => {
+  it("ships settle death saves before the NPC attack, as the ledger logs them", () => {
+    const ch = (target: string) =>
+      ({ kind: "life-state", target, before: "a", after: "b" }) as const;
+    const rows = renderRows(
+      facts({
+        actions: [],
+        npcTurn: {
+          name: "Goblin",
+          plan: { intent: "attack", reasons: [], say: null, held: false },
+          rolls: [],
+          outcomes: [],
+          changes: [ch("Npc")],
+        },
+        settled: [
+          { name: "Snag", rolls: [], outcomes: [], changes: [ch("Settled")] },
+        ],
+      }),
+    );
+    expect(rows.map((r) => r.text)).toEqual([
+      renderRows(
+        facts({
+          actions: [],
+          settled: [
+            { name: "Snag", rolls: [], outcomes: [], changes: [ch("Settled")] },
+          ],
+        }),
+      )[0]?.text,
+      renderRows(
+        facts({
+          actions: [],
+          npcTurn: {
+            name: "Goblin",
+            plan: { intent: "attack", reasons: [], say: null, held: false },
+            rolls: [],
+            outcomes: [],
+            changes: [ch("Npc")],
+          },
+        }),
+      )[0]?.text,
+    ]);
+  });
+});

@@ -213,3 +213,19 @@ Features are specified with GitHub Spec Kit (`specify`) under `specs/NNN-<featur
   `connection_request`) and block — never fall back to the shell.
 - Sub-agent dispatch briefs and runbooks must carry this rule; where they would say
   `git push` / `gh pr create|merge`, name the connector tools instead.
+
+## Merge method: merge commits only (D27/D29)
+
+- **Merge-queue merges use `merge-pull-request` with `merge_method=merge`.** Squash and
+  rebase are forbidden. This is mandatory for wiki-pinned PRs: squash rewrites the SHAs the
+  wiki pins, which breaks freshness.
+- Repo settings have squash and rebase merging disabled, so the connector cannot use them.
+- The PM verifies `merge_method=merge` in the merge checklist before every merge.
+
+## Main wiki-staleness budget (D29)
+
+- The PR wiki gate blocks only on the PR's own drift. Drift inherited from `main` is a notice, not a block.
+- `main` may carry stale wiki notes until the end of the current sweep wave, with a hard 24h ceiling from first stale.
+- The Project Manager owns the single `main wiki stale: <notes>` tracker and clears it. The `push:main` report-only backstop opens/updates it: one tracker, not one per merge.
+- Every sweep wave ends with a re-ground step after the wave's last merge: `/grounding-wiki:wiki-update`, re-pin, and the PR lands as a merge commit.
+- Source: decision-0041 (D29), ratified by Evan 2026-11-29.
