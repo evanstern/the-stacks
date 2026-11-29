@@ -214,6 +214,11 @@ Same UI rules as TASK-0247. One sonnet dispatch per phase; `pnpm ci:check` green
 5. Wiki re-ground (`play-route`, `chat-ui`, `turn-floor`), `CAPSULES.md` and `INDEX.md`.
 6. Verify: non-browser gates; the Brave live check **[orchestrator]**.
 
+### Part 2 task list
+
+The derived task list is `tasks.md` "Tasks addendum: Intent pills" (T101 to T116, phases P1 to P6). No new
+spec number; no design change from the sections above.
+
 ### Part 2 overlap
 
 - TASK-0247 merges first.
