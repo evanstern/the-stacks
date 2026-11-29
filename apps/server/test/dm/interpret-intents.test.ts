@@ -288,3 +288,24 @@ describe("SC-002 proxy: the 2026-10-26 capture's turn reads on attempt 1", () =>
     }
   });
 });
+
+describe("clarify is one open question (spec 132, TASK-0309)", () => {
+  const reading = (clarify: string | null) => ({
+    actionId: "act-1",
+    stages: [],
+    clarify,
+    followUps: [],
+  });
+  it("rejects an either-or clarify", () => {
+    const q =
+      "Wenna's still shut up at the ferry-house — do you head back there to ask her, or call out from here?";
+    expect(InterpretReadingSchema.safeParse(reading(q)).success).toBe(false);
+  });
+  it("accepts an open question and null", () => {
+    expect(
+      InterpretReadingSchema.safeParse(reading("Where do you want to go?"))
+        .success,
+    ).toBe(true);
+    expect(InterpretReadingSchema.safeParse(reading(null)).success).toBe(true);
+  });
+});
