@@ -271,6 +271,22 @@ export interface ScenePresenceEntry {
   seq: number;
 }
 
+/** One reaction offer, folded from reaction.* rows (decision-0044). Owner and DM only. */
+export interface ReactionView {
+  reactionId: string;
+  combatantId: string;
+  actorUserId: string;
+  reaction: string;
+  trigger: string;
+  offeredSeq: number;
+  /** Offer time (row ts); the cap on extension counts from here. */
+  offeredAt: string;
+  expiresAt: string;
+  status: "open" | "answered";
+  answer: "take" | "let_go" | null;
+  by: "owner" | "policy" | "timeout" | null;
+}
+
 export interface SessionProjections {
   /** Projection shape version. */
   v: 1;
@@ -288,6 +304,8 @@ export interface SessionProjections {
   ledger: LedgerRow[];
   /** Always [] for a player viewer (AC #5). */
   trackers: Tracker[];
+  /** Reaction offers, open and answered; empty for a viewer who does not own them. */
+  reactions: ReactionView[];
   engine: EngineState;
   gate: GateView;
   /** Always [] for a player viewer. */

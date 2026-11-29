@@ -34,6 +34,7 @@ export function emptyProjections(viewer: Viewer): SessionProjections {
     actions: [],
     ledger: [],
     trackers: [],
+    reactions: [],
     engine: emptyState(),
     gate: { seat: { kind: "ai" }, policyOverrides: {} },
     proposals: [],
@@ -246,6 +247,56 @@ function applyKnown(
         ...checked,
         trackers,
         ledger: [...p.ledger, sessionChangeRow(event)],
+      };
+    }
+    case "reaction.offered": {
+      if (p.reactions.some((r) => r.reactionId === event.payload.reactionId)) {
+        return bump(p, "ignoredTransitions");
+      }
+      return {
+        ...p,
+        reactions: [
+          ...p.reactions,
+          {
+            ...event.payload,
+            offeredSeq: event.seq,
+            offeredAt: event.ts,
+            status: "open",
+            answer: null,
+            by: null,
+          },
+        ],
+      };
+    }
+    case "reaction.answered": {
+      const open = p.reactions.find(
+        (r) => r.reactionId === event.payload.reactionId && r.status === "open",
+      );
+      if (!open) return bump(p, "ignoredTransitions");
+      return {
+        ...p,
+        reactions: p.reactions.map((r) =>
+          r === open
+            ? {
+                ...r,
+                status: "answered" as const,
+                answer: event.payload.answer,
+                by: event.payload.by,
+              }
+            : r,
+        ),
+      };
+    }
+    case "reaction.extended": {
+      const open = p.reactions.find(
+        (r) => r.reactionId === event.payload.reactionId && r.status === "open",
+      );
+      if (!open) return bump(p, "ignoredTransitions");
+      return {
+        ...p,
+        reactions: p.reactions.map((r) =>
+          r === open ? { ...r, expiresAt: event.payload.expiresAt } : r,
+        ),
       };
     }
     case "journal.entry.added":
