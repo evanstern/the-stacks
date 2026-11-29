@@ -38,7 +38,7 @@ sources:
   - apps/web/app/debug/waiting.ts
   - apps/web/app/routes/play-debug.tsx
 size_budget_exempt: TASK-0272 renames the narrate-audit section to narrate-check in the one debug-page note; the note sat 126 chars over the budget with that line and its routes, columns and slide-outs are one page that does not split without a TASK of its own
-verified_against: 62214d4016b1b30ce482f3b1a1525a30013a81bf
+verified_against: 34c582c273aaa37662fc25a4d7e2ce5b03448bf8
 ---
 
 # Debug view API
@@ -55,8 +55,9 @@ Every route runs the `/dm` auth middleware, then `requireOperator`: no session i
 player is `403`, both before any query validation or read. Query values are Zod-checked; a
 failure is `400` in the standard shape ([[error-contract]]). No route appends an event, changes
 a job or enqueues work. Nothing is masked: DM-visibility events and DM-only seed fields return.
-No response carries prompt or completion text. The one exception is the bounded excerpts inside
-a failed job's `result.failure.detail` ([[dm-failure-and-gates]]). A turn job's `result` also
+No response carries prompt text. The exceptions are the bounded excerpts inside
+a failed job's `result.failure.detail` ([[dm-failure-and-gates]]) and `replyExcerpt` on each `/calls` row (spec 140: the
+redacted, bounded reply of a non-`ok` attempt, else null). A turn job's `result` also
 carries `presenceSeq` and, when the pre-pipeline marker write fails, `failure.node = "presence"`
 ([[dm-turn-jobs]]); the routes return them as stored. The routes ship in every
 environment with no flag. `GET /dm/sessions/:id/turns` is unchanged.
