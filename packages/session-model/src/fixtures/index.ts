@@ -6,6 +6,7 @@ import { groupSignoff } from "./group-signoff.js";
 import { oneChatStream } from "./one-chat-stream.js";
 import { presenceMarker } from "./presence-marker.js";
 import { proposalExamples } from "./proposal-examples.js";
+import { reactions } from "./reactions.js";
 import { secretTracker } from "./secret-tracker.js";
 import { spatialFog } from "./spatial-fog.js";
 import { talkOnly } from "./talk-only.js";
@@ -24,6 +25,7 @@ export {
   oneChatStream,
   presenceMarker,
   proposalExamples,
+  reactions,
   secretTracker,
   spatialFog,
   talkOnly,
