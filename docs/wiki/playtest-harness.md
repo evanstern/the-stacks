@@ -28,7 +28,7 @@ sources:
   - apps/server/seeds/greyhollow-ford-reed-camp.json
   - apps/server/dm-scripts/runbook-a-reed-camp.json
 size_budget_exempt: the note sat within 40 chars of the 8000 budget before TASK-0195; the per-runbook scenario section is a short pointer to docs/design/playtest-scenarios.md, and the in-process harness above is one pipeline that does not split without a TASK of its own
-verified_against: d7b35f3cc5f95cfaeedc9b87d875e95c0efe4daf
+verified_against: 591f1fddab9ba8d2e5df8814b41592be8b40837b
 ---
 
 # Playtest harness
