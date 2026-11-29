@@ -7,7 +7,7 @@ sources:
   - packages/dnd5e-engine/src/commands/encounter.ts
   - packages/dnd5e-engine/src/commands/move.ts
   - packages/dnd5e-engine/src/schema/state.ts
-verified_against: bee4a861c34da5dddf3fec35a189b74863ad93d9
+verified_against: f9acf511a89c1aed9daed9113a8db7625df14467
 ---
 
 # 5e engine: reactions
