@@ -7,7 +7,7 @@ sources:
   - apps/server/src/dm/narration-words.ts
   - apps/server/src/dm/gates/plan-gate.ts
   - specs/051-output-claim-gate/contracts/claim-gate.md
-verified_against: bef67a1c3c142713d36c751b14af9ba0e3f5d382
+verified_against: 3bdcd153cc34533c43a0bf0ed15f503f8fbb6b94
 ---
 
 # Output claim gate (retired)
