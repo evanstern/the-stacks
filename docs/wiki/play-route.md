@@ -1,6 +1,6 @@
 ---
 name: play-route
-description: The play route (TASK-0047, specs/030-play-route) - one shared TableView over live or fixture sources, the pure modules, gate-request writes, the DM approvals and ledger slide-outs, the presence strip, the one composer, send router, read ring and confirm row (TASK-0315), the in-flight narration block (spec 108), floor controls, turn-order strip, the table margin (TASK-0236), the Debug link, scene panels, the Table mode (TASK-0165) and DM seat (TASK-0177) slide-outs and fixture routes.
+description: The play route (TASK-0047, specs/030-play-route) - one shared TableView over live or fixture sources, pure modules, gate-request writes, DM approvals and ledger slide-outs, presence strip, the one composer, send router, read ring, confirm row, in-flight narration (spec 108), floor controls, turn banner, action bar and off-turn refusal (spec 133), turn order, table margin, Debug link, scene panels, Table mode and DM seat slide-outs, fixture routes.
 kind: component
 sources:
   - apps/web/app/routes/play.tsx
@@ -37,6 +37,8 @@ sources:
   - apps/web/app/play/components/table-header.tsx
   - apps/web/app/play/components/floor-controls.tsx
   - apps/web/app/play/components/turn-order.tsx
+  - apps/web/app/play/components/turn-banner.tsx
+  - apps/web/app/play/components/action-bar.tsx
   - apps/web/app/play/components/margin.tsx
   - apps/web/app/play/components/mini-strip.tsx
   - apps/web/app/play/components/status-strip.tsx
@@ -45,7 +47,7 @@ sources:
   - apps/web/app/play/components/commit-control.tsx
   - apps/web/app/play/components/table-mode-panel.tsx
   - apps/web/app/play/components/dm-seat-panel.tsx
-verified_against: 8a133b911d7bec9d1f2e0ad294a520ae34110dff
+verified_against: c2b15d0bc67dd741c08134c1afec30143aa6a354
 size_budget_exempt: spec 105 (TASK-0315) replaces the sign-off paragraph with the composer, send router, read ring and confirm row in the one play-route note; the note sat 806 chars over budget already and the table view does not split without a TASK of its own
 ---
 
@@ -125,17 +127,19 @@ The composer, ledger
 
 **The table stream** (spec 091, TASK-0247). `play/stream.ts`'s `streamItems` merges the transcript, ledger roll rows and the scene into one "Table stream" `role=log`. It builds roll rows from ledger rows, and it emits each rules line (DM ruling, Difficulty, `why`, refusal, `State:`) from a settled `ai:dm` narration as its own Rules-category item, placed after the prose. `play/narration-rows.ts` splits narration into prose and dialogue segments, hides the dice and change lines and treats a `Deed: ` line (spec 111) as a rules line like `State:` and `why` rows, and strips the period the server restate puts after a closing quote. Filter chips "All", "In character", "Table talk" and "Rules" each show one category. `components/` holds the roll row, the room block and the filter chips; dialogue renders as rows, the column is 1024 px, and the streaming block carries `aria-busy` with no `aria-live`. `view-model.ts` names an `npc_say` row from `scene.cast`, falling back to the NPC id.
 
-Reactions and roll requests (spec 135, TASK-0276). `streamItems` adds two Rules-category kinds: `reaction` (only for the owning player, from the `reactions` projection, pinned while open) and `rollRequest` (from a `needs_ruling` intent with `request.roll`; every viewer gets the line, pinned only when `canAnswer`). `components/reaction-row.tsx` shows the trigger, "Take it", "Let it go", a countdown and "Extend +15s" (capped at 60 s from the offer, `reactions.ts`); a client timeout sends let-go as a hint and the server clock decides. `components/roll-request-row.tsx` shows the answer button only to the addressee. `ReactionPolicyControl` is an ask/auto/off radio group; `TableView` takes an optional `reactions` prop (commands, policy, callbacks) and no route passes it yet, because the server park, answer and extend transport is a later task. Nothing is stored in the browser.
-
 ## The one composer
 
-`components/composer.tsx` is one composer with one Send (TASK-0315, specs/105-one-composer-web). A Speaker listbox and a Mention listbox are inline, not modals. `send.ts`'s `routeSend` parses each line with the intent grammar (every slash verb) and sends an `intent` request through `intentFrame`: `commit` is `declared` in free mode and `confirmed` in turn mode. In turn mode the active player's plain prose sends `action.declare` then `action.commit` back to back, under the hint "Enter commits your turn". A parse refusal sends nothing. Fixture mode appends carrier rows only (`local-log.ts`: `localIntentEvents`, `localAcceptEvents`).
+`components/composer.tsx` is one composer with one Send (TASK-0315, specs/105-one-composer-web). A Speaker listbox and a Mention listbox are inline, not modals. `send.ts`'s `routeSend` parses each line with the intent grammar (every slash verb) and sends an `intent` request through `intentFrame`: `commit` is `declared` in free mode and `confirmed` in turn mode. In turn mode the active player's plain prose sends `action.declare` then `action.commit` back to back, under the hint "Enter commits your turn". A parse refusal sends nothing. Off turn (spec 133, TASK-0275), `routeSend` also refuses a non-DM player's deed, check, combat, movement or turn-control line with "It is not your turn." (reactions, speech and out-of-character lines pass; the gate's `NOT_YOUR_TURN` stays the authority). Fixture mode appends carrier rows only (`local-log.ts`: `localIntentEvents`, `localAcceptEvents`).
 
 Intent pills (TASK-0329, spec 091 part 2). `pill.ts`'s `pillOf` parses the line at commit `draft` and `components/intent-pill.tsx` shows it in an always-mounted `role="status"` region named "Intent preview", with PARSE_* wording from `labels.ts` on a refusal. The composer has one shared listbox for `/` verbs, `@` and Tab; `/?` or `?` on an empty line toggles help; an unknown `/word` is refused inline. Focus returns to the input after a keyboard pick or Escape. A sent line stays read-only (`pending`) until its id echoes in `p.intents` or `p.actions`. The composer exposes `ComposerHandle.draft(seed: Intent | string)`; `TableView` owns the one `draft` function, which `components/noun-text.tsx` (glossary names as buttons with inline expansions and "Talk to"/"Attack" stubs) and the room block's way buttons call. A draft sends nothing.
 
 `read-ring.ts`'s `readIndicator` is hidden for 2 s, then an 8-segment ring, then "The DM is reading the table…" from the `read` marker, capped at 30 s from the marker's `ts` (`markerTs`). It is hidden in turn mode, under a human seat and for a DM viewer. While Thinking, Send becomes an interrupt strip in a `<fieldset>` (`components/read-ring.tsx`).
 
 `components/transcript.tsx` adds the chips "Asks the DM" (an `ask_dm` line), "DM aside" and "Table talk". The `confirm` item renders `components/confirm-row.tsx`: each line has "👍 Yes" and "Not quite" (focuses the composer) or one of "Waiting on ...", "Confirmed" and "Superseded". The human DM gets "Confirm as action..." (`components/confirm-editor.tsx`, sends `action.suggest`) on a player's say line, and a Confirm control on a declared deed (kind `intent`).
+
+## Turn banner and action bar
+
+Spec 133 (TASK-0275). In turn mode with an encounter, `toTableViewModel` adds `banner` (round, active label, Action and Bonus pips) and, only on the viewer's own turn, `actionBar` (the verbs legal now). Pips read `engine.encounter.economy` (spec 117) structurally, since web does not import the engine; a record for another combatant or round reads as unspent. The bar drops the Action verbs once the Action is spent and always keeps Move and End turn. `components/turn-banner.tsx` sits above the mini strip; `components/action-bar.tsx` sits above the composer and its buttons call the one `draft` function: nothing is sent on click.
 
 ## DM seat
 
