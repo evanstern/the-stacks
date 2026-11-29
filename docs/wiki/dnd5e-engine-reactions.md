@@ -6,7 +6,6 @@ sources:
   - packages/dnd5e-engine/src/commands/attacks.ts
   - packages/dnd5e-engine/src/commands/encounter.ts
   - packages/dnd5e-engine/src/commands/move.ts
-  - packages/dnd5e-engine/src/schema/state.ts
 verified_against: f9acf511a89c1aed9daed9113a8db7625df14467
 ---
 

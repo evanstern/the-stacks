@@ -15,7 +15,6 @@ sources:
   - packages/dnd5e-engine/src/schema/state.ts
   - packages/dnd5e-engine/src/schema/commands.ts
   - packages/dnd5e-engine/src/schema/refusals.ts
-  - packages/dnd5e-engine/src/commands/move.ts
   - packages/dnd5e-engine/src/commands/economy.ts
   - packages/dnd5e-engine/src/space.ts
   - packages/dnd5e-engine/test/purity.test.ts

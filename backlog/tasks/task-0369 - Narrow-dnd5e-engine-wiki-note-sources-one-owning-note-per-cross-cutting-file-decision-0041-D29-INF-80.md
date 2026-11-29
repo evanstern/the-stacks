@@ -3,9 +3,11 @@ id: TASK-0369
 title: >-
   Narrow dnd5e-engine wiki note sources: one owning note per cross-cutting file
   (decision-0041 D29, INF-80)
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@rules-engine-engineer'
 created_date: '2026-11-29T06:29:20Z'
+updated_date: '2026-11-29T06:31:36Z'
 labels:
   - wiki
   - debt
@@ -31,3 +33,9 @@ Re-scope the sources in docs/wiki/dnd5e-engine*.md so that each source file (att
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dispatch: tier=none (done by lead, judgment work). Sources narrowed: no engine src file in >2 dnd5e-engine* notes; freshness passes for the six notes (playtest-harness stale is pre-existing from #222, not in scope).
+<!-- SECTION:NOTES:END -->
