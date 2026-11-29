@@ -15,7 +15,7 @@ sources:
   - apps/server/src/dm/nodes/schemas.ts
   - apps/server/dm-scripts/greyhollow-talk.json
   - apps/server/dm-scripts/greyhollow-confirm.json
-verified_against: 6a1c7ee9754496181b3c6a3dd88c1a999b7adc54
+verified_against: ce1a99c89813ac96470889986843de0d2d9a52c7
 ---
 
 # DM talk triggers
@@ -83,6 +83,6 @@ read writes nothing.
 
 `dm.react-v7` (spec 112: the reply speaker rule; spec 114: the confirm target shapes; spec 116: the params lines) uses purpose `dm.narrate` ([[dm-runtime]]); no new purpose or migration.
 
-**Confirm targets** (spec 114, TASK-0336). `dm.react-v6` added a `Targets (confirm items name only these)` section to the prompt, the target-ref shapes (`{kind, id}`, never a bare id) and a worked `EXAMPLE_CONFIRM`. `knownTargets` (`talk-turn.ts`) lists revealed zones, then present actors. `normalizeReact` runs as the `call.ts` `normalize` hook: a bare id string, or an object whose only key is `id`, that names exactly one known target becomes `{kind, id}`; unknown or ambiguous ids stay as written, so the schema fails and the re-ask runs ([[dm-failure-and-gates]]). `TalkResult.targetRepairs` counts the repairs in the parsing attempt. When a `talk` job fails for good, the worker posts a public `ai:dm` out-of-character `talk` row (`submitReadFailureNotice`, `READ_FAILURE_TEXT` in `nodes/resolve.ts`) asking the player to post again; a failed notice logs `dm.notice.failed`.
+**Confirm targets** (spec 114, TASK-0336). `dm.react-v6` added a `Targets (confirm items name only these)` section to the prompt, the target-ref shapes (`{kind, id}`, never a bare id) and a worked `EXAMPLE_CONFIRM`. `knownTargets` (`talk-turn.ts`) lists revealed zones, then present actors. `normalizeReact` runs as the `call.ts` `normalize` hook: a bare id string, or an object whose only key is `id`, that names exactly one known target becomes `{kind, id}`; unknown or ambiguous ids stay as written, so the schema fails and the re-ask runs ([[dm-failure-and-gates]]). `TalkResult.targetRepairs` counts the repairs in the parsing attempt. When a `talk`, `commit`, `intent` or `ruling` job fails for good (TASK-0345, spec 130; one `readNotice` call per failure exit in `worker.ts`), the worker posts a public `ai:dm` out-of-character `talk` row (`submitReadFailureNotice`, `READ_FAILURE_TEXT` in `nodes/resolve.ts`) asking the player to post again; a failed notice logs `dm.notice.failed`.
 
 **Confirm params** (spec 116, TASK-0347). `dm.react-v7` adds a `Body kinds, targets and params` section to the prompt: `PARAMS_LINES` is the per-kind target and params lines of the interpret `INTENT_GRAMMAR` (`prompts/interpret.ts`), sliced, never copied, plus the rule that `params` holds only the listed keys, and a worked `EXAMPLE_MOVE_CONFIRM` with `params: {}`. `stripParams` (`react-params.ts`) runs in the `normalize` hook after `normalizeReact`: it drops top-level `params` keys that a confirm item's kind schema does not list, only for kinds whose params schema is strict. It reads keys only, keeps known keys and nested values, and does not mutate its input. Each drop is a `ParamsStrip` `{kind: "params-stripped", item, bodyKind, key}`. A talk job now stores its check record on `jobs.result.check` (`TurnOutcome` `talk.check`, `worker.ts`; it was `null`); `check.stripped` holds the strips and is absent when none were dropped ([[dm-narration-quality]]).
