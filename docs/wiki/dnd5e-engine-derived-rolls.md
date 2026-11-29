@@ -7,11 +7,8 @@ sources:
   - packages/dnd5e-engine/src/spells.ts
   - packages/dnd5e-engine/src/commands/spells.ts
   - packages/dnd5e-engine/src/commands/attacks.ts
-  - packages/dnd5e-engine/src/commands/economy.ts
   - packages/dnd5e-engine/src/commands/help.ts
   - packages/dnd5e-engine/src/sides.ts
-  - packages/dnd5e-engine/src/schema/state.ts
-  - packages/dnd5e-engine/src/schema/events.ts
 verified_against: a824ef851688feaf3cf728b8a5fbced7d12327d7
 ---
 
