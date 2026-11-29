@@ -8,6 +8,7 @@ import { createAuthMiddleware } from "../auth/middleware.js";
 import type { DbClient, ValidateSession } from "../auth/session.js";
 import type { LegacyAuditRecord as AuditRecord } from "../dm/jobs.js";
 import {
+  cancelDmJobs,
   type DmJobRow,
   enqueueTurn,
   listDmJobs,
@@ -358,6 +359,14 @@ export function createDmRoutes({
       jobs: page.rows.map(toDebugJob),
       nextBefore: page.hasMore ? (page.rows.at(-1)?.id ?? null) : null,
     });
+  });
+
+  // Spec 128 FR-004: stop a runaway AI-DM session without a DB write or a DM seat.
+  route.post("/sessions/:sessionId/stop", async (c) => {
+    requireOperator(c);
+    const sessionId = sessionIdOf(c.req.param("sessionId"));
+    const cancelled = await cancelDmJobs(db, sessionId);
+    return c.json({ cancelled });
   });
 
   route.get("/sessions/:sessionId/seed", async (c) => {
