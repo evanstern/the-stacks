@@ -1,6 +1,7 @@
 import {
   type EngineCommand,
   encounterOver,
+  partyDown,
   RefusalCodeSchema,
 } from "@the-stacks/dnd5e-engine";
 import {
@@ -1004,7 +1005,8 @@ async function directorClosing(
   }
 
   // Spec 099 FR-020: code ends a fight no foe stands in. A party wipe does not
-  // end it (OQ-6). A depart that emptied the order already ended the engine's.
+  // end it (OQ-6); spec 128 (TASK-0354) ends it when no PC can act, or the AI DM would pass monster
+  // turns forever. A depart that emptied the order already ended the engine's.
   if (local.encounterActive) {
     const fresh = await ctx.deps.loadProjections(ctx.job.sessionId);
     if (fresh.encounter === null) {
@@ -1013,6 +1015,9 @@ async function directorClosing(
     } else if (encounterOver(fresh.engine)) {
       await endEncounter("No foe still stands.");
       await setMode({ mode: "free" }, "No foe still stands.");
+    } else if (partyDown(fresh.engine)) {
+      await endEncounter("The party is down.");
+      await setMode({ mode: "free" }, "The party is down.");
     }
   }
 
