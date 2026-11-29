@@ -6,16 +6,16 @@ triggers, AA contrast in light and dark). Standing rule: no modals.
 ## Layout (desktop; `narrow:` is 700 px or less)
 
 ```
-┌ header ─────────────────────────────────────────────────────────────────────────────┐
+┌ header ─────────────────────────────────────────────────────────────┐
 │ Scene title · location     [Mode badge]  [status]  [Ledger ▸] [Approvals (2) ▸] │
-├─────────────────────────────────────────────────────────────────────────────┤
+├─────────────────────────────────────────────────────────────────────┤
 │ notice: "3 entries not shown" (only when hiddenCount > 0)           │
 │ transcript (scrolls): talk lines, narration, action cards           │
-├─────────────────────────────────────────────────────────────────────────────┤
+├─────────────────────────────────────────────────────────────────────┤
 │ composer: (Talk | Action)  [IC | OOC] or [character] [This character | Party] │
 │           [ text input .................................... ] [Send] │
 │           inline notice (refused request), action hint              │
-└─────────────────────────────────────────────────────────────────────────────┘
+└─────────────────────────────────────────────────────────────────────┘
 fixture mode only, above the header: fixture name · View as (DM | Ana's player | …) · ◂ seq n/N ▸ · "Fixture — changes are local"
 ```
 
