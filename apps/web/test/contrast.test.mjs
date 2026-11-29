@@ -80,6 +80,11 @@ const TEXT_PAIRS = [
   ["muted-foreground", "accent"],
   ["secondary-foreground", "secondary"],
   ["accent-foreground", "accent"],
+  // Spec 091 part 2 (TASK-0329): the Intent pill (PARSE_* wording in destructive on card),
+  // the shared listbox (foreground on card, accent hover) and noun buttons (foreground and
+  // muted-foreground on card and muted).
+  ["destructive", "card"],
+  ["destructive", "background"],
 ];
 
 const NON_TEXT_PAIRS = [
