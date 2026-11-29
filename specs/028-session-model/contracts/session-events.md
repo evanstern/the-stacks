@@ -99,6 +99,9 @@ row's `payload_version`. Every type below is at version 1.
 | `party.member.changed` | `state-change` | any | `PartyMemberChangedV1` |
 | `tracker.changed` | `state-change` | `dm` only | `TrackerChangedV1` |
 | `journal.entry.added` | `record` | any | `JournalEntryAddedV1` |
+| `reaction.offered` | `lifecycle` | any (written with the owner's user id) | `ReactionOfferedV1` (spec 135, decision-0044) |
+| `reaction.answered` | `lifecycle` | any (owner's user id) | `ReactionAnsweredV1` (spec 135) |
+| `reaction.extended` | `lifecycle` | any (owner's user id) | `ReactionExtendedV1` (spec 135) |
 | each of the 18 engine event types | `marker` or `state-change` | any | `MechanicsEnvelopeV1` |
 
 Kinds (research R4):

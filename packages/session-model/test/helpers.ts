@@ -286,6 +286,19 @@ export const member = {
 
 /** A valid version-1 payload for every session-native type. */
 export const sessionPayloads: Record<string, unknown> = {
+  "reaction.offered": {
+    reactionId: "r-1",
+    combatantId: "pc-ana",
+    actorUserId: PLAYER_A,
+    reaction: "opportunity_attack",
+    trigger: "The goblin leaves your reach.",
+    expiresAt: "2026-10-26T18:00:16.000Z",
+  },
+  "reaction.answered": { reactionId: "r-1", answer: "take", by: "owner" },
+  "reaction.extended": {
+    reactionId: "r-1",
+    expiresAt: "2026-10-26T18:00:31.000Z",
+  },
   talk: { text: "Hello.", channel: "ic", characterId: "ana" },
   narration: { text: "The door groans.", actionIds: ["act-1"] },
   "action.declared": {
@@ -416,6 +429,32 @@ export const sessionPayloads: Record<string, unknown> = {
 
 /** A payload that fails the schema of the same type. */
 export const invalidSessionPayloads: Record<string, unknown[]> = {
+  "reaction.offered": [
+    {
+      reactionId: "r-1",
+      combatantId: "pc-ana",
+      actorUserId: PLAYER_A,
+      reaction: "opportunity_attack",
+      trigger: "",
+      expiresAt: "2026-10-26T18:00:16.000Z",
+    },
+    {
+      reactionId: "r-1",
+      combatantId: "pc-ana",
+      actorUserId: PLAYER_A,
+      reaction: "opportunity_attack",
+      trigger: "x",
+      expiresAt: "soon",
+    },
+  ],
+  "reaction.answered": [
+    { reactionId: "r-1", answer: "maybe", by: "owner" },
+    { reactionId: "r-1", answer: "take", by: "dm" },
+  ],
+  "reaction.extended": [
+    { reactionId: "r-1", expiresAt: "later" },
+    { reactionId: "r-1" },
+  ],
   talk: [
     { text: "", channel: "ic", characterId: null },
     { text: "x", channel: "loud", characterId: null },
