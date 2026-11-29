@@ -304,6 +304,29 @@ describe.skipIf(!reachable)("DM routes (database)", () => {
     expect(manual?.trigger).toBe("manual");
   });
 
+  it("stop: an operator cancels every live DM job of the session and nothing else (spec 128)", async () => {
+    const app = appWith({ count: 0 });
+    const { cookie } = await cookieFor("operator");
+    const sessionId = randomUUID();
+    const other = randomUUID();
+    const res0 = await post(app, `/dm/sessions/${sessionId}/turn`, cookie);
+    const { jobId } = (await res0.json()) as { jobId: string };
+    await requireDb().execute(
+      sql`UPDATE jobs SET status='running', claim_token=gen_random_uuid(), heartbeat_at=now() WHERE id=${jobId}`,
+    );
+    await post(app, `/dm/sessions/${other}/turn`, cookie);
+    const res = await post(app, `/dm/sessions/${sessionId}/stop`, cookie);
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({ cancelled: 1 });
+    const mine = await listDmJobs(requireDb(), sessionId, 10, "turn");
+    expect(mine.map((j) => j.status)).toEqual(["failed"]);
+    const theirs = await listDmJobs(requireDb(), other, 10, "turn");
+    expect(theirs.map((j) => j.status)).toEqual(["queued"]);
+    const { cookie: player } = await cookieFor("player");
+    const denied = await post(app, `/dm/sessions/${sessionId}/stop`, player);
+    expect(denied.status).toBe(403);
+  });
+
   it("turns: lists records without prose", async () => {
     const app = appWith({ count: 0 });
     const { cookie } = await cookieFor("operator");
