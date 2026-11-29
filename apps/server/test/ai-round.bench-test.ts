@@ -21,6 +21,7 @@ import {
   db,
   loudSkip,
   player,
+  readRows,
   requireDb,
   TAMSIN_USER,
 } from "./dm/world.js";
@@ -63,7 +64,7 @@ describe.skipIf(!db)("4v4 round bench (database)", () => {
     fresh(w);
     await run(w, { director: turnInto(), job: nextJob() });
     fresh(w);
-    // Everyone in the reed camp, except one goblin one edge away (monster-policy step 7).
+    // Everyone in the reed camp, except one melee-only goblin one 5 ft edge away, who must move first (spec 137).
     for (const id of ["tamsin", "odo", "kestrel", "wren"]) {
       await cmd(w, {
         type: "combatant.place",
@@ -74,7 +75,7 @@ describe.skipIf(!db)("4v4 round bench (database)", () => {
     await cmd(w, {
       type: "combatant.place",
       combatantId: "goblin-4",
-      zoneId: "reed-marsh",
+      zoneId: "camp-post",
     });
 
     const { worker } = workerFor(w, { loadSeed: () => seed });
@@ -138,5 +139,15 @@ describe.skipIf(!db)("4v4 round bench (database)", () => {
       "companions skip the Director (spec 118)",
     ).toBe(1);
     expect(count("dm.narrate")).toBe(8);
+    // spec 137: the melee-only goblin-4 starts a zone away, so it must move before it attacks
+    const moves = (await readRows(w)).filter(
+      (r) =>
+        r.type === "intent.recorded" &&
+        (r.payload as { intent: { kind: string; actor: { id: string } } })
+          .intent.kind === "move" &&
+        (r.payload as { intent: { actor: { id: string } } }).intent.actor.id ===
+          "goblin-4",
+    );
+    expect(moves.length, "goblin-4 never moved").toBeGreaterThan(0);
   }, 120_000);
 });
