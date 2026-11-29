@@ -13,7 +13,7 @@ sources:
   - apps/server/src/dm/gates/plan-gate.ts
   - apps/server/src/dm/seed/schema.ts
   - specs/033-director-robustness/contracts/rules-terms.md
-verified_against: 17fff2058f6b2b7bd4dc2ac7e3b7a3b5a1d0c8ce
+verified_against: 17fff2059839f3da14de50443088d5e56e1c3b3d
 ---
 
 # DM failure record and rules-term gates
