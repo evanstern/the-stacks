@@ -7,7 +7,7 @@ sources:
   - packages/dnd5e-engine/src/commands/encounter.ts
   - packages/dnd5e-engine/src/commands/move.ts
   - packages/dnd5e-engine/src/schema/state.ts
-verified_against: 6a012514832b2b6c386f305dcb9f4ef05269c7a0
+verified_against: 4ae8e92673437b595e0de18f0788c9fd8b5b3692
 ---
 
 # 5e engine: reactions
@@ -22,10 +22,12 @@ and `REACTION_SPENT` when the attacker already spent its Reaction. On success it
 `attack.resolved` event with `reaction: true` and an `encounter.changed` event that adds the
 attacker to `reactionsSpent`. `turn.advance` clears the incoming combatant's id from
 `reactionsSpent` and from `dodging` ([[dnd5e-engine-economy]]) with one `encounter.changed`, emitted when either list holds it, so a Dodge ends in the same event that returns the Reaction. `initiative.leave` clears both lists for the
-leaver and the incoming combatant (`combatant.depart` composes the same `leaveEvents`, [[dnd5e-engine]]). `turn.advance` also rolls the outgoing combatant's end-of-turn repeat saves before moving on ([[dnd5e-engine]]); this touches neither list. `encounter.end` drops the encounter, and with it `reactionsSpent` and `dodging`.
+leaver and the incoming combatant (`combatant.depart` composes the same `leaveEvents`, [[dnd5e-engine]]). `encounter.end` drops the encounter, and with it `reactionsSpent` and `dodging`.
 
 Spec 117: an `attack.roll` with `reaction: true` against a dodger rolls with disadvantage like any attack on it ([[dnd5e-engine-economy]]). A Reaction is not an Action or Bonus Action, so it never touches the `economy` record.
 
 Spec 094 adds zone checks. When both combatants are placed, an `attack.roll` with an attack entry checks the band between them ([[space]]): a melee entry (or melee-or-ranged at the engaged band) needs the engaged band and refuses `OUT_OF_REACH` otherwise; a ranged use refuses `OUT_OF_RANGE` beyond `rangeFt.long` and gains disadvantage beyond `rangeFt.normal`. Spec 099 adds a further disadvantage source for a ranged use: a hostile in a melee pair with the attacker (`closeCombatFoes`, [[dnd5e-engine-derived-rolls]]); spec 101 makes a reaction attack form that pair in the same `encounter.changed` that spends the Reaction. `provokers` still reads zones. With either side unplaced, no check runs. `provokers` (`src/commands/move.ts`) names who may take an opportunity attack when a mover leaves a zone: it skips anyone whose id is in `reactionsSpent` ([[dnd5e-engine]]).
 
 Spec 119: a reaction `attack.roll` that hits a `paralyzed` or `unconscious` target with a melee use resolves `critical-hit`, like any derived attack ([[dnd5e-engine-derived-rolls]]).
+
+Spec 126: a Shocking Grasp hit adds the target to `reactionsSpent` through an `encounter.changed` event (no Opportunity Attack until the start of its next turn); a target not in the order is unaffected ([[dnd5e-engine-derived-rolls]]).

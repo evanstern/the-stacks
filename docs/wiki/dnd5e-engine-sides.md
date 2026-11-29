@@ -9,10 +9,10 @@ sources:
   - packages/dnd5e-engine/src/commands/move.ts
   - packages/dnd5e-engine/src/commands/attacks.ts
   - packages/dnd5e-engine/src/commands/spells.ts
-verified_against: 6a012514832b2b6c386f305dcb9f4ef05269c7a0
+verified_against: 4ae8e92673437b595e0de18f0788c9fd8b5b3692
 ---
 
-Part of the 5e engine ([[dnd5e-engine]]); the command entry point and refusal rules are there. Spec 125 leaves sides untouched: `turn.advance` now rolls repeat saves (it takes the rng) and `spell.cast` gains `hold-person`; neither reads or changes pairs or sides.
+Part of the 5e engine ([[dnd5e-engine]]); the command entry point and refusal rules are there.
 
 A `Combatant` may carry `side`: `party`, `hostile` or `neutral` (`SideSchema`); `combatant.add`
 accepts it and a missing side stays missing. `combatant.side` sets it and emits `combatant.sided`
@@ -45,4 +45,3 @@ with a derived attack and `spell.cast` attack spells fold `disadvantage` through
 `closeCombatSources` when the attack is ranged (a melee-or-ranged entry is ranged only outside the
 engaged band) and a close-combat foe exists. With no sides the rule is off. `ponytail:` "within 5
 feet" is a melee pair until grid mode (R5).
-
