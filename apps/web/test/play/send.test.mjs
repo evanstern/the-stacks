@@ -52,10 +52,23 @@ test("turn mode, non-active player: prose is a say at confirmed", () => {
   assert.equal(r.intent.commit, "confirmed");
 });
 
-test("turn mode, non-active player: a slash verb goes at confirmed for the gate to refuse", () => {
-  const r = routeSend("/do climb", ctx({ mode: "turn", active: false }));
-  assert.equal(r.kind, "intent");
-  assert.equal(r.intent.commit, "confirmed");
+test("turn mode, non-active player: a deed, check, combat or move is refused", () => {
+  for (const line of ["/do climb", "/check stealth", "/dash", "/end"]) {
+    const r = routeSend(line, ctx({ mode: "turn", active: false, id: "i" }));
+    assert.equal(r.kind, "refused", line);
+    assert.equal(r.message, "It is not your turn.");
+  }
+});
+
+test("turn mode, non-active player: speech, ooc and the DM are not refused", () => {
+  const off = { mode: "turn", active: false };
+  assert.equal(routeSend("/say hi", ctx(off)).kind, "intent");
+  assert.equal(routeSend("((brb))", ctx(off)).kind, "intent");
+  assert.equal(
+    routeSend("/do climb", ctx({ ...off, dm: true })).kind,
+    "intent",
+  );
+  assert.equal(routeSend("/do climb", ctx({ mode: "free" })).kind, "intent");
 });
 
 test("(( and /ooc are ooc; the out-of-character chip sends ooc", () => {

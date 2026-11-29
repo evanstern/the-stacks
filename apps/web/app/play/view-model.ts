@@ -159,7 +159,43 @@ export interface ComposerView {
   hint: string | null;
 }
 
+/** The turn banner (spec 133 FR-001). A pip is true while that slot is unspent. */
+export interface TurnBannerView {
+  round: number;
+  activeLabel: string;
+  pips: { action: boolean; bonus: boolean };
+}
+
+export interface ActionBarVerb {
+  token: string;
+  label: string;
+  /** The composer seed `draft` takes; a slash verb, never sent on click. */
+  seed: string;
+}
+
+/** The legal-now verbs on the viewer's own turn (spec 133 FR-002). */
+export interface ActionBarView {
+  verbs: ActionBarVerb[];
+}
+
+const ACTION_VERBS: ReadonlyArray<readonly [string, string, string]> = [
+  ["/attack", "Attack", "/attack @"],
+  ["/cast", "Cast", "/cast "],
+  ["/dash", "Dash", "/dash"],
+  ["/dodge", "Dodge", "/dodge"],
+  ["/disengage", "Disengage", "/disengage"],
+  ["/hide", "Hide", "/hide"],
+  ["/help", "Help", "/help @"],
+  ["/search", "Search", "/search"],
+];
+const ALWAYS_VERBS: ReadonlyArray<readonly [string, string, string]> = [
+  ["/move", "Move", "/move"],
+  ["/end", "End turn", "/end"],
+];
+
 export interface TableViewModel {
+  banner: TurnBannerView | null;
+  actionBar: ActionBarView | null;
   scene: { title: string; location: string | null } | null;
   mode: ModeView;
   floor: FloorControls;
@@ -498,7 +534,44 @@ export function toTableViewModel(
   const canSend = isDm || controlled.length > 0;
 
   const d = p.diagnostics;
+  const enc = p.encounter;
+  let banner: TurnBannerView | null = null;
+  let actionBar: ActionBarView | null = null;
+  if (mode.mode === "turn" && enc) {
+    // The engine's economy record is stale unless it is the active combatant's, this round.
+    const eco = (
+      p.engine as unknown as {
+        encounter?: {
+          economy?: {
+            combatantId: string;
+            round: number;
+            actionUsed: boolean;
+            bonusActionUsed: boolean;
+          };
+        } | null;
+      }
+    ).encounter?.economy;
+    const fresh =
+      eco &&
+      eco.combatantId === enc.activeCombatantId &&
+      eco.round === enc.round
+        ? eco
+        : null;
+    const pips = {
+      action: !fresh?.actionUsed,
+      bonus: !fresh?.bonusActionUsed,
+    };
+    banner = { round: enc.round, activeLabel: mode.activeLabel, pips };
+    if (mode.isViewersTurn) {
+      const verbs = [...(pips.action ? ACTION_VERBS : []), ...ALWAYS_VERBS].map(
+        ([token, label, seed]) => ({ token, label, seed }),
+      );
+      actionBar = { verbs };
+    }
+  }
   return {
+    banner,
+    actionBar,
     scene: p.scene
       ? { title: p.scene.title, location: p.scene.location }
       : null,
