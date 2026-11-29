@@ -26,6 +26,9 @@ sources:
   - apps/web/app/play/dm-seat.ts
   - apps/web/app/play/components/action-card.tsx
   - apps/web/app/play/components/composer.tsx
+  - apps/web/app/play/components/intent-pill.tsx
+  - apps/web/app/play/components/noun-text.tsx
+  - apps/web/app/play/pill.ts
   - apps/web/app/play/components/transcript.tsx
   - apps/web/app/play/components/confirm-row.tsx
   - apps/web/app/play/components/confirm-editor.tsx
@@ -42,7 +45,7 @@ sources:
   - apps/web/app/play/components/commit-control.tsx
   - apps/web/app/play/components/table-mode-panel.tsx
   - apps/web/app/play/components/dm-seat-panel.tsx
-verified_against: b811b90d03f6e4769956e6db4f8a3cd7fce790df
+verified_against: 5e567d9315e7d9f22c909f36de09e035dece3c6a
 size_budget_exempt: spec 105 (TASK-0315) replaces the sign-off paragraph with the composer, send router, read ring and confirm row in the one play-route note; the note sat 806 chars over budget already and the table view does not split without a TASK of its own
 ---
 
@@ -125,6 +128,8 @@ The composer, ledger
 ## The one composer
 
 `components/composer.tsx` is one composer with one Send (TASK-0315, specs/105-one-composer-web). A Speaker listbox and a Mention listbox are inline, not modals. `send.ts`'s `routeSend` parses each line with the intent grammar (every slash verb) and sends an `intent` request through `intentFrame`: `commit` is `declared` in free mode and `confirmed` in turn mode. In turn mode the active player's plain prose sends `action.declare` then `action.commit` back to back, under the hint "Enter commits your turn". A parse refusal sends nothing. Fixture mode appends carrier rows only (`local-log.ts`: `localIntentEvents`, `localAcceptEvents`).
+
+Intent pills (TASK-0329, spec 091 part 2). `pill.ts`'s `pillOf` parses the line at commit `draft` and `components/intent-pill.tsx` shows it in an always-mounted `role="status"` region named "Intent preview", with PARSE_* wording from `labels.ts` on a refusal. The composer has one shared listbox for `/` verbs, `@` and Tab; `/?` or `?` on an empty line toggles help; an unknown `/word` is refused inline. Focus returns to the input after a keyboard pick or Escape. A sent line stays read-only (`pending`) until its id echoes in `p.intents` or `p.actions`. The composer exposes `ComposerHandle.draft(seed: Intent | string)`; `TableView` owns the one `draft` function, which `components/noun-text.tsx` (glossary names as buttons with inline expansions and "Talk to"/"Attack" stubs) and the room block's way buttons call. A draft sends nothing.
 
 `read-ring.ts`'s `readIndicator` is hidden for 2 s, then an 8-segment ring, then "The DM is reading the table…" from the `read` marker, capped at 30 s from the marker's `ts` (`markerTs`). It is hidden in turn mode, under a human seat and for a DM viewer. While Thinking, Send becomes an interrupt strip in a `<fieldset>` (`components/read-ring.tsx`).
 
