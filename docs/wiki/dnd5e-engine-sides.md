@@ -9,10 +9,10 @@ sources:
   - packages/dnd5e-engine/src/commands/move.ts
   - packages/dnd5e-engine/src/commands/attacks.ts
   - packages/dnd5e-engine/src/commands/spells.ts
-verified_against: 4ae8e92673437b595e0de18f0788c9fd8b5b3692
+verified_against: bee4a861c34da5dddf3fec35a189b74863ad93d9
 ---
 
-Part of the 5e engine ([[dnd5e-engine]]); the command entry point and refusal rules are there.
+Part of the 5e engine ([[dnd5e-engine]]); the command entry point and refusal rules are there. Spec 125 leaves sides untouched: `turn.advance` now rolls repeat saves (it takes the rng) and `spell.cast` gains `hold-person`; neither reads or changes pairs or sides.
 
 A `Combatant` may carry `side`: `party`, `hostile` or `neutral` (`SideSchema`); `combatant.add`
 accepts it and a missing side stays missing. `combatant.side` sets it and emits `combatant.sided`
