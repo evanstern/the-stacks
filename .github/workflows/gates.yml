@@ -5,6 +5,9 @@ name: Gates
 on:
   pull_request:
     branches: [main]
+  # decision-0041 D29: PRs gate only their own drift; main gets a report-only backstop.
+  push:
+    branches: [main]
 
 concurrency:
   group: gates-${{ github.ref }}
@@ -12,35 +15,78 @@ concurrency:
 
 jobs:
   gate-spec-bridge:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: evanstern/praxisflux@v1.0.2
+      - uses: evanstern/praxisflux@v1.1.0
         with: { gates: spec-bridge }
 
   gate-wiki-freshness:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: evanstern/praxisflux@v1.0.2
-        with: { gates: wiki-freshness }
+      - uses: evanstern/praxisflux@v1.1.0
+        with: { gates: wiki-freshness, scope: pr }
 
   gate-tiers:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: git clone --quiet --depth 1 --branch v1.0.2 https://github.com/evanstern/praxisflux.git "$RUNNER_TEMP/praxisflux"
+      - run: git clone --quiet --depth 1 --branch v1.1.0 https://github.com/evanstern/praxisflux.git "$RUNNER_TEMP/praxisflux"
       - run: node "$RUNNER_TEMP/praxisflux/pdlc/scripts/tiers.mjs" --root . --check
 
   gate-scope:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - run: node scripts/check-spec-scope.mjs "origin/${{ github.base_ref }}"
+
+  main-wiki-backstop:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: gates
+        uses: evanstern/praxisflux@v1.1.0
+        with: { gates: wiki-freshness, mode: report }
+      - name: Upsert 'main wiki stale' tracker
+        uses: actions/github-script@v7
+        env:
+          STALE: ${{ steps.gates.outputs.stale-notes }}
+        with:
+          script: |
+            const title = 'main wiki stale';
+            const stale = (process.env.STALE || '').split(',').map(s => s.trim()).filter(Boolean);
+            const { owner, repo } = context.repo;
+            const open = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: 'open', per_page: 100 });
+            const existing = open.find(i => !i.pull_request && i.title === title);
+            const sha = context.sha.slice(0, 8);
+            if (stale.length === 0) {
+              if (existing) {
+                await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: `Wiki fresh on main at ${sha}; closing.` });
+                await github.rest.issues.update({ owner, repo, issue_number: existing.number, state: 'closed', state_reason: 'completed' });
+              }
+              return;
+            }
+            const body = `Stale wiki notes on main at ${sha}:\n\n${stale.map(n => `- \`${n}\``).join('\n')}\n\nRe-ground with /grounding-wiki:wiki-update.`;
+            if (existing) {
+              await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner, repo, title, body });
+            }
