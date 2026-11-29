@@ -375,7 +375,8 @@ function setAgentRoPassword(sha) {
       cwd: ROOT,
       env: { ...composeEnv(sha), AGENT_RO_PW: password },
       input: sql,
-      stdio: ["pipe", "ignore", "inherit"],
+      // stderr ignored: a psql error can echo the failed statement.
+      stdio: ["pipe", "ignore", "ignore"],
     },
   );
   console.log(
