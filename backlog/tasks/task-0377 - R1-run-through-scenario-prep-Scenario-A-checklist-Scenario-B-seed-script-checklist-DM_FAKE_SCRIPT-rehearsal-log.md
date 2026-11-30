@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@qa-engineer'
 created_date: '2026-11-29T23:58:00Z'
-updated_date: '2026-11-30T00:27:30Z'
+updated_date: '2026-11-30T01:15:12Z'
 labels:
   - ws:tooling
   - replan-2026-11
@@ -26,9 +26,9 @@ Parent INF-107. Product Manager reviews checklist rows. Scenario A: docs/playtes
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Scenario A checklist committed (PM reviewed)
-- [ ] #2 Scenario B seed, optional dm-script and checklist committed (PM reviewed)
-- [ ] #3 DM_FAKE_SCRIPT rehearsal log of Scenario B committed
+- [x] #1 Scenario A checklist committed (PM reviewed)
+- [x] #2 Scenario B seed, optional dm-script and checklist committed (PM reviewed)
+- [x] #3 DM_FAKE_SCRIPT rehearsal log of Scenario B committed
 <!-- AC:END -->
 
 ## Definition of Done
@@ -41,4 +41,6 @@ Parent INF-107. Product Manager reviews checklist rows. Scenario A: docs/playtes
 
 <!-- SECTION:NOTES:BEGIN -->
 Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5 (QA Engineer, direct; no sub-agent dispatch). Rehearsal log: docs/playtests/2026-11-30-r1-last-stand-scenario-rehearsal.md
+
+Merged via PR #240, merge commit a3518fa09ec557ca49901c3c422af16cfad4db84. CI run 46332201954 success, Gates 46332201888 success, Deploy dev run 46333228477 success (INF-110). Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5 (QA Engineer, direct).
 <!-- SECTION:NOTES:END -->
