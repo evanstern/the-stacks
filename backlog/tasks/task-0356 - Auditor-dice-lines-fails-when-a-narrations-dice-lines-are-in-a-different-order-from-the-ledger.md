@@ -3,11 +3,11 @@ id: TASK-0356
 title: >-
   Auditor dice-lines fails when a narration's dice lines are in a different
   order from the ledger
-status: In Progress
+status: Done
 assignee:
   - '@qa'
 created_date: '2026-11-15T13:40:00Z'
-updated_date: '2026-11-29T05:54:43Z'
+updated_date: '2026-11-30T00:00:24Z'
 labels:
   - bug
   - ws:tooling
@@ -29,6 +29,7 @@ Spec: specs/131-auditor-dice-lines-ordering
 <!-- AC:BEGIN -->
 - [x] #1 The cause is named: the dice-line order in the shipped narration or the check's comparison.
 - [x] #2 A replay of seq 158 from session 6031b671 passes dice-lines after the fix.
+- [x] #3 Spec phase: Phase 1 — Fix and replay test (FR-001, AC #1, AC #2)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -41,6 +42,8 @@ Spec: specs/131-auditor-dice-lines-ordering
 
 <!-- SECTION:NOTES:BEGIN -->
 Cause: shipped order was wrong (renderRows emitted npcTurn before settled); auditor unchanged. Fixed in fact-sheet.ts renderRows; replay test in fact-sheet.test.ts. Spec 131.
+
+spec-bridge sync: Phase 1 — Fix and replay test (FR-001, AC #1, AC #2): 3/3 — status In Progress → Done
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -54,3 +57,9 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=cc/claude-sonnet-5-
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All spec tasks complete (Phase 1 — Fix and replay test (FR-001, AC #1, AC #2): 3/3). Derived Done by spec-bridge sync.
+<!-- SECTION:FINAL_SUMMARY:END -->

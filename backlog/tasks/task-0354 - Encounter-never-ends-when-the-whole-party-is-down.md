@@ -1,11 +1,11 @@
 ---
 id: TASK-0354
 title: Encounter never ends when the whole party is down
-status: In Progress
+status: Done
 assignee:
   - '@rules-engine'
 created_date: '2026-11-15T13:36:00Z'
-updated_date: '2026-11-29T11:13:10Z'
+updated_date: '2026-11-30T00:00:19Z'
 labels:
   - bug
   - ws:engine
@@ -33,6 +33,7 @@ Spec: specs/128-party-down-ends-encounter
 - [x] #6 Spec phase: Phase 3 — Gates and docs (FR-005)
 - [x] #7 Drop fled combatant: a fled or departed combatant does not block the end check and gets no turn; covered by fled-combatant.integration.test.ts and resolve.integration.test.ts
 - [x] #8 Resume: after a party-down end, a later turn decision on the ended encounter resumes it only when an eligible monster remains and a party member is alive; covered by encounter-resume.integration.test.ts (party-down regression, T006)
+- [x] #9 Spec phase: Phase 4 — Resume and drop-fled (FR-006, FR-007)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -47,6 +48,8 @@ Spec: specs/128-party-down-ends-encounter
 Claimed 2026-11-29 by Rules Engine Engineer (INF-62). Spec: specs/128-party-down-ends-encounter. Gap flagged to PM: card ACs lack runbook's 'resume' and 'drop fled combatant' exit criteria. AC3 implemented as operator route (no Intent v1 change).
 
 2026-11-29 (INF-62): T006 written (encounter-resume.integration.test.ts); it found a monster-only resume order in directorOpening, fixed in resolve.ts. Evidence: resume, fled-combatant, auto-end, npc-turn-intents, stop-route, resolve, mid-fight-arrival integration tests 72/72 pass against the worktree test DB. Full ci:check: 1925 pass, 3 fail in test/bench/load*.integration.test.ts (load DB host 'dind' is not loopback), failing identically on a clean origin/main, so not from this change; DoD #1 stays open until the PR check job is green on CI.
+
+spec-bridge sync: Phase 1 — Engine and Director (FR-001..FR-003): 3/3 · Phase 2 — Operator stop (FR-004): 1/1 · Phase 3 — Gates and docs (FR-005): 1/1 · Phase 4 — Resume and drop-fled (FR-006, FR-007): 2/2 — status In Progress → Done
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -62,3 +65,9 @@ Implemented directly by the lead on Sonnet (no sub-dispatch); model id read from
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All spec tasks complete (Phase 1 — Engine and Director (FR-001..FR-003): 3/3 · Phase 2 — Operator stop (FR-004): 1/1 · Phase 3 — Gates and docs (FR-005): 1/1 · Phase 4 — Resume and drop-fled (FR-006, FR-007): 2/2). Derived Done by spec-bridge sync.
+<!-- SECTION:FINAL_SUMMARY:END -->

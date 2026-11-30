@@ -4,7 +4,7 @@ title: Deed posted mid-narration is told one narration late and fails deeds-narr
 status: Done
 assignee: []
 created_date: '2026-11-15T04:42:00Z'
-updated_date: '2026-11-15T06:14:00Z'
+updated_date: '2026-11-30T00:00:06Z'
 labels:
   - playtest
   - ws:dm
@@ -26,6 +26,9 @@ Spec: specs/115-deed-mid-narration
 <!-- AC:BEGIN -->
 - [x] #1 A deed posted while a narration is streaming is told by a narration whose segment the auditor assigns it to
 - [x] #2 The 8c7d506e pattern (deed during an in-flight NPC narration) has a test that passes deeds-narrated and dice-lines
+- [x] #3 Spec phase: Window export and cut-aware segments (FR-001–FR-006; AC #1)
+- [x] #4 Spec phase: The 8c7d506e replay (FR-007, FR-008; AC #2)
+- [x] #5 Spec phase: Wiki
 <!-- AC:END -->
 
 ## Definition of Done
@@ -55,6 +58,8 @@ Dispatch: tier=haiku pinned=cc/claude-haiku-5-5 served=cc/claude-haiku-5-5
 spec-bridge sync: Phase 1 5/5 · Phase 2 3/3 · Phase 3 wiki 4/4 — status In Progress → Done. Merged PR #186 44ce9c13.
 
 Deploy check: vm-104 /health serves 12527068, which contains merge 44ce9c13. Worktree, branch and stack removed; env:prune --check: no orphans.
+
+spec-bridge sync: Window export and cut-aware segments (FR-001–FR-006; AC #1): 5/5 · The 8c7d506e replay (FR-007, FR-008; AC #2): 3/3 · Wiki: 4/4
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
