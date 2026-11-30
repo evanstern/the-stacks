@@ -4,7 +4,7 @@ title: Reactions and roll requests
 status: In Progress
 assignee: []
 created_date: '2026-11-07T05:13:00Z'
-updated_date: '2026-11-29T10:59:14Z'
+updated_date: '2026-11-29T23:59:26Z'
 labels:
   - ws:table-ux
   - replan-2026-11
@@ -32,11 +32,11 @@ Spec: specs/135-reactions-and-roll-requests
 - [ ] #1 An OA trigger pauses the turn and shows the row to that player only.
 - [ ] #2 Timeout defaults to "let it go"; the timer extends per user.
 - [ ] #3 Only the addressed player can answer a roll request.
-- [ ] #4 Spec phase: Contract
-- [ ] #5 Spec phase: Stream kinds
-- [ ] #6 Spec phase: Rows
+- [x] #4 Spec phase: Contract
+- [x] #5 Spec phase: Stream kinds
+- [x] #6 Spec phase: Rows
 - [ ] #7 Spec phase: Server
-- [ ] #8 Spec phase: Close
+- [x] #8 Spec phase: Close
 <!-- AC:END -->
 
 ## Definition of Done
@@ -53,6 +53,8 @@ Merged from TASK-0218 (Offer a party member's opportunity attack to its player) 
 Operator C-AMD ruling 2026-11-13 on spec 091: "Approve all". Spec 091 OQ-A11: add the reaction and roll-request rows as StreamItem kinds in category Rules, pinned for the addressed player (FR-010). Hold until TASK-0247 merges.
 
 CTO ruling decision-0044 (D32, INF-96): additive reaction.offered/answered/extended events, owner-scoped reactions projection; OQ-2..OQ-5 defaults confirmed. Server half (park/resume, OA offer hook) to be carded by PM for Platform/Backend and Rules Engine.
+
+spec-bridge sync: Contract: 2/2 · Stream kinds: 2/2 · Rows: 3/3 · Server: 0/1 · Close: 1/1
 <!-- SECTION:NOTES:END -->
 
 ## Comments

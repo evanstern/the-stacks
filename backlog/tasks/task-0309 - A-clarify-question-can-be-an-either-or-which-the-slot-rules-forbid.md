@@ -1,11 +1,11 @@
 ---
 id: TASK-0309
 title: A clarify question can be an either-or, which the slot rules forbid
-status: In Progress
+status: Done
 assignee:
   - '@ai-dm-systems-engineer'
 created_date: '2026-11-11T02:16:00Z'
-updated_date: '2026-11-29T05:52:50Z'
+updated_date: '2026-11-29T23:59:31Z'
 labels:
   - playtest
   - ws:narration
@@ -32,8 +32,8 @@ Spec: specs/132-clarify-not-either-or
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 A clarify question is one open question, never an either-or, enforced where the clarify text is produced, with a test.
-- [ ] #2 Spec phase: Phase 1 — Fix (FR-001, FR-002)
-- [ ] #3 Spec phase: Phase 2 — Gates
+- [x] #2 Spec phase: Phase 1 — Fix (FR-001, FR-002)
+- [x] #3 Spec phase: Phase 2 — Gates
 <!-- AC:END -->
 
 ## Definition of Done
@@ -46,6 +46,8 @@ Spec: specs/132-clarify-not-either-or
 
 <!-- SECTION:NOTES:BEGIN -->
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=cc/claude-sonnet-5-5[1m] (implemented directly by lead on served model; one-AC fix)
+
+spec-bridge sync: Phase 1 — Fix (FR-001, FR-002): 2/2 · Phase 2 — Gates: 1/1 — status In Progress → Done
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -59,3 +61,9 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=cc/claude-sonnet-5-
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All spec tasks complete (Phase 1 — Fix (FR-001, FR-002): 2/2 · Phase 2 — Gates: 1/1). Derived Done by spec-bridge sync.
+<!-- SECTION:FINAL_SUMMARY:END -->

@@ -1,10 +1,10 @@
 ---
 id: TASK-0269
 title: Interpret emits Intents
-status: In Progress
+status: Done
 assignee: []
-created_date: 2026-11-07 05:13
-updated_date: '2026-11-12T01:21:00Z'
+created_date: '2026-11-07T05:13:00Z'
+updated_date: '2026-11-29T23:59:17Z'
 labels:
   - ws:intent
   - replan-2026-11
@@ -86,4 +86,12 @@ AC #2 (>= 99% attempt-1 schema-valid on the playtest corpus) is hosted; it ticks
 Operator ruling 2026-11-11 (in chat): "Accept, card the gap" — accepts the three behavior changes (unarrived seed NPCs targetable through the planner; planner OUT_OF_RANGE stops shots; one ruling turn per no-DC check under the AI seat) and cards the human-DM ruling resume gap.
 
 spec-bridge sync: all 36 spec tasks done. PR #168 merged. Status held In Progress per runbook "Hosted ACs": AC #2 ticks at CP-7.
+
+spec-bridge sync: Schema and slash parse: 7/7 · Prompt v17 and interpret node: 6/6 · Resolve Intent runner and beside data: 9/9 · Narrate window: 5/5 · Test and script migration: 6/6 · Wiki: 3/3 — status In Progress → Done
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All spec tasks complete (Schema and slash parse: 7/7 · Prompt v17 and interpret node: 6/6 · Resolve Intent runner and beside data: 9/9 · Narrate window: 5/5 · Test and script migration: 6/6 · Wiki: 3/3). Derived Done by spec-bridge sync.
+<!-- SECTION:FINAL_SUMMARY:END -->

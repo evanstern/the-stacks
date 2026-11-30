@@ -5,8 +5,8 @@ title: >-
   encounter
 status: Done
 assignee: []
-created_date: '2026-11-02 04:31'
-updated_date: '2026-11-02 23:15'
+created_date: '2026-11-02T04:31:00Z'
+updated_date: '2026-11-29T23:59:15Z'
 labels:
   - dm
   - gate
@@ -39,7 +39,17 @@ Spec: specs/068-noncombatant-targets
 - [x] #2 An attack or damage step on a non-combatant is still refused
 - [x] #3 A test replays run 3 seq 118 and resolves the free-Pell action
 - [x] #4 A step that targets a present actor outside the order adds that actor as a combatant with its own initiative roll, when it can act
+- [x] #5 Spec phase: The gate and the snapshot, pure (card AC #1, #2, #4)
+- [x] #6 Spec phase: The pull in resolve and the run 3 replay (card AC #3, #4; merge condition)
+- [x] #7 Spec phase: DB suites and mutation guard **[orchestrator]**
+- [x] #8 Spec phase: Contracts and wiki re-ground
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [x] #1 All tests and checks run green
+- [x] #2 All acceptance criteria are met or explicitly bypassed with notes
+<!-- DOD:END -->
 
 ## Implementation Notes
 
@@ -69,6 +79,8 @@ Dispatch: tier=haiku pinned=cc/claude-haiku-5-5 served=claude-haiku-5-5 (wiki re
 Hosted evidence, runbook A playtest run 1 (2026-11-02, session 9296c653, seq 97-99): Snag's NPC turn named Pell, the gate passed with pull: [pell], and resolve added Pell as a combatant (hp 4) and rolled him into initiative (16).
 
 Operator ruling 2026-11-02 (playtest run 1) reverses AC #2 / spec 068 OQ-4: "we should be able to attack anyone regardless of combatant state." Follow-up: TASK-0210.
+
+spec-bridge sync: The gate and the snapshot, pure (card AC #1, #2, #4): 7/7 · The pull in resolve and the run 3 replay (card AC #3, #4; merge condition): 7/7 · DB suites and mutation guard **[orchestrator]**: 2/2 · Contracts and wiki re-ground: 6/6
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
@@ -76,9 +88,3 @@ Operator ruling 2026-11-02 (playtest run 1) reverses AC #2 / spec 068 OQ-4: "we 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 A present non-combatant NPC can be named in checks, conditions and heals. Resolve pulls it in (SRD commoner by default) and into initiative during an encounter. Attacks and damage on one stay refused. Run 3 seq 118 replay resolves free-Pell. Merged in PR #106.
 <!-- SECTION:FINAL_SUMMARY:END -->
-
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [x] #1 All tests and checks run green
-- [x] #2 All acceptance criteria are met or explicitly bypassed with notes
-<!-- DOD:END -->
