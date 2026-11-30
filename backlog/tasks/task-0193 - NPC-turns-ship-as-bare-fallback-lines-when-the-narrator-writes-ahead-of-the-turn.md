@@ -5,8 +5,8 @@ title: >-
   turn
 status: Done
 assignee: []
-created_date: '2026-11-02 04:31'
-updated_date: '2026-11-02 23:05'
+created_date: '2026-11-02T04:31:00Z'
+updated_date: '2026-11-29T23:59:04Z'
 labels:
   - dm
   - narration
@@ -38,7 +38,17 @@ Spec: specs/071-npc-turn-narration
 - [x] #1 An NPC turn ships narration that states what that NPC did, or states that it held, in fiction
 - [x] #2 The narrator prompt marks which actor's turn this is and forbids narrating the next actor's action
 - [x] #3 A fake-gateway test replays run 3 seq 150-157 and ships a described Snag action, not the bare fallback
+- [x] #4 Spec phase: The plan and the turn reach narrate, audit and the fallback (card AC #1, #2; US1, US2)
+- [x] #5 Spec phase: The run 3 replay (card AC #3, merge condition; US1, US2)
+- [x] #6 Spec phase: A passed turn says why (card note, finding 14; US3)
+- [x] #7 Spec phase: Wiki re-ground
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [x] #1 All tests and checks run green
+- [x] #2 All acceptance criteria are met or explicitly bypassed with notes
+<!-- DOD:END -->
 
 ## Implementation Notes
 
@@ -58,6 +68,8 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5 (
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5 (spec 071 phases 3-4, e6f5e67d 9574507b)
 
 Hosted evidence, runbook A playtest run 1 (2026-11-02, session 9296c653): the no-mechanics goblin turn (seq 131) fell back to its planned action in fiction, not 'makes a move'. But narrate-v7's Turn/Next rule did not stop the narrator from showing other actors in the beat: 3 refusals each for Pell (seq 126) and the pot-helm goblin (seq 131). Pell's talk turn fell back to 'Pell Marsh speaks up' (TASK-0207).
+
+spec-bridge sync: The plan and the turn reach narrate, audit and the fallback (card AC #1, #2; US1, US2): 10/10 · The run 3 replay (card AC #3, merge condition; US1, US2): 6/6 · A passed turn says why (card note, finding 14; US3): 5/5 · Wiki re-ground: 5/5
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
@@ -65,9 +77,3 @@ Hosted evidence, runbook A playtest run 1 (2026-11-02, session 9296c653): the no
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 NPC turns narrate what the NPC did or that it held: facts carry Turn/Next lines and the monster's plan, narrate v7 forbids narrating the next actor, audit v4 lets the turn's actor act without a roll, and the fallback voices the planned action. Absence passes say why. Merged in PR #104.
 <!-- SECTION:FINAL_SUMMARY:END -->
-
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [x] #1 All tests and checks run green
-- [x] #2 All acceptance criteria are met or explicitly bypassed with notes
-<!-- DOD:END -->

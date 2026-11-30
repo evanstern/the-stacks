@@ -3,8 +3,8 @@ id: TASK-0192
 title: Interpret's maxTokens is too low for router-side thinking on cc/ routes
 status: Done
 assignee: []
-created_date: '2026-11-02 04:27'
-updated_date: '2026-11-02 22:43'
+created_date: '2026-11-02T04:27:00Z'
+updated_date: '2026-11-29T23:58:52Z'
 labels:
   - dm
   - ai
@@ -35,7 +35,16 @@ Spec: specs/067-dm-maxtokens-headroom
 - [x] #1 .env.example and the vm-104 runbook give dm.* maxTokens values with thinking headroom, with the reason stated
 - [x] #2 A DM call whose output hits maxTokens is recorded as truncated, distinct from invalid-json, in the calls ledger
 - [x] #3 A test covers the truncation outcome with the fake gateway
+- [x] #4 Spec phase: Defaults with thinking headroom (card AC #1, User Story 1)
+- [x] #5 Spec phase: The truncated outcome (card AC #2, #3, User Story 2)
+- [x] #6 Spec phase: Wiki re-ground
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All tests and checks run green
+- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
+<!-- DOD:END -->
 
 ## Implementation Notes
 
@@ -55,10 +64,6 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5 (
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5 (spec 067 phase 3, 14af5dd6)
 
 Hosted evidence, runbook A playtest run 1 (2026-11-02, session 9296c653, seq 48-50): dm.narrate recorded 'truncated' 3 times at exactly 500 output tokens with no visible text. The new outcome surfaced this at once. The repo default is 4000; vm-104 AI_PURPOSES likely still caps dm.narrate at 500 (only interpret was raised on 2026-11-02). Operator config fix per docs/ops/dev-vm-104.md 'Model budget'.
-<!-- SECTION:NOTES:END -->
 
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [ ] #1 All tests and checks run green
-- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
-<!-- DOD:END -->
+spec-bridge sync: Defaults with thinking headroom (card AC #1, User Story 1): 5/5 · The truncated outcome (card AC #2, #3, User Story 2): 11/11 · Wiki re-ground: 4/4
+<!-- SECTION:NOTES:END -->

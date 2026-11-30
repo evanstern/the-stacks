@@ -3,8 +3,8 @@ id: TASK-0164
 title: 'Party slide-out: each party character, its controller, vitals and turn order'
 status: Done
 assignee: []
-created_date: '2026-10-28 05:50'
-updated_date: '2026-11-02 23:05'
+created_date: '2026-10-28T05:50:00Z'
+updated_date: '2026-11-29T23:58:32Z'
 labels:
   - play-route
   - web
@@ -34,7 +34,17 @@ Spec: specs/072-party-slideout
 - [x] #3 The slide-out shows each character's class, level, current and max HP, and AC, and the seed schema adds class and level to party characters, which the shipped seeds fill
 - [x] #4 When turn order applies, the slide-out lists initiative order and marks the active turn
 - [x] #5 The slide-out opens from the table header as a slide-out, never a modal, in light and dark mode
+- [x] #6 Spec phase: Class and level from the seed to the party row (card AC #3; US2)
+- [x] #7 Spec phase: The Party slide-out (card AC #1, #2, #4, #5; US1, US3, US4)
+- [x] #8 Spec phase: Brave evidence (merge condition; SC-003)
+- [x] #9 Spec phase: Wiki re-ground
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [x] #1 All tests and checks run green
+- [x] #2 All acceptance criteria are met or explicitly bypassed with notes
+<!-- DOD:END -->
 
 ## Implementation Notes
 
@@ -56,6 +66,8 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5 (
 T006 released after TASK-0194 merged (PR #106). Merge with main: one conflict in specs/030 ui-surfaces.md, both amendments kept. ci:check: one known-flaky ws.integration T012 failed, passed on re-run.
 
 Hosted evidence, runbook A playtest run 1 (2026-11-02, session 9296c653): the operator opened the Party slide-out during combat — 'I did test the party tab -- seems good'.
+
+spec-bridge sync: Class and level from the seed to the party row (card AC #3; US2): 8/8 · The Party slide-out (card AC #1, #2, #4, #5; US1, US3, US4): 7/7 · Brave evidence (merge condition; SC-003): 4/4 · Wiki re-ground: 6/6
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
@@ -63,9 +75,3 @@ Hosted evidence, runbook A playtest run 1 (2026-11-02, session 9296c653): the op
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 A Party slide-out in the table header shows each party character with its controller, class, level, HP and AC, plus the initiative order with the active turn. Seeds carry class and level; scene start copies them. Brave evidence light and dark, no modal. Merged in PR #107; T008 tick in PR #108.
 <!-- SECTION:FINAL_SUMMARY:END -->
-
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [x] #1 All tests and checks run green
-- [x] #2 All acceptance criteria are met or explicitly bypassed with notes
-<!-- DOD:END -->

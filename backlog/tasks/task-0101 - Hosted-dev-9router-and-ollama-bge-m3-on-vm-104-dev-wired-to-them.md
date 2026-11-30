@@ -4,7 +4,7 @@ title: 'Hosted dev: 9router and ollama bge-m3 on vm-104, dev wired to them'
 status: In Progress
 assignee: []
 created_date: '2026-10-26T14:12:00Z'
-updated_date: '2026-11-29T05:45:18Z'
+updated_date: '2026-11-29T23:58:21Z'
 labels:
   - hosted-dev
   - ai
@@ -42,8 +42,8 @@ Spec: specs/141-hosted-dev-ollama
 - [ ] #5 The hosted-dev wiki note and the ops runbook describe the AI setup.
 - [ ] #6 Every docker compose command in docs/ops/dev-vm-104.md runs from the runner checkout path with --env-file /home/stacks/dev/.env (from TASK-0037).
 - [ ] #7 The hosted-dev wiki note states where the compose files live on vm-104 (from TASK-0037).
-- [ ] #8 Spec phase: Phase 1 — Deploy definition (FR-001..FR-003)
-- [ ] #9 Spec phase: Phase 2 — Docs (FR-004, FR-005)
+- [x] #8 Spec phase: Phase 1 — Deploy definition (FR-001..FR-003)
+- [x] #9 Spec phase: Phase 2 — Docs (FR-004, FR-005)
 - [ ] #10 Spec phase: Phase 3 — Hosted steps (Evan approval per command)
 <!-- AC:END -->
 
@@ -81,6 +81,8 @@ Verified from inside stacks-dev-app-1: 9router lists 4 models with the key, and 
 Still open: AC #2 (move stacks-ollama into the repo's deploy definition, pinned by digest) and AC #3 (record the decision: realm 9router on vm-103 over LAN HTTP, not CLIProxyAPI; the HTTP-on-LAN caveat stands). AC #5 is the docs.
 
 CP-5 ruling 2026-11-08 (docs/design/r1-fast-table-runbook.md): TASK-0037 merged into this card (two doc lines in the same files). Its two AC are added here.
+
+spec-bridge sync: Phase 1 — Deploy definition (FR-001..FR-003): 2/2 · Phase 2 — Docs (FR-004, FR-005): 2/2 · Phase 3 — Hosted steps (Evan approval per command): 0/1
 <!-- SECTION:NOTES:END -->
 
 ## Comments
