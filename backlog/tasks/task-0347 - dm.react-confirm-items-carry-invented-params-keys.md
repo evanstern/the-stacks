@@ -4,7 +4,7 @@ title: dm.react confirm items carry invented params keys
 status: Done
 assignee: []
 created_date: '2026-11-15T03:19:00Z'
-updated_date: '2026-11-15T06:21:00Z'
+updated_date: '2026-11-29T23:59:54Z'
 labels:
   - playtest
   - ws:dm
@@ -26,6 +26,9 @@ Spec: specs/116-react-confirm-params
 <!-- AC:BEGIN -->
 - [x] #1 A confirm item whose params hold unknown keys is repaired or stripped in code before validation, or the prompt schema states the allowed params per kind
 - [x] #2 A test covers a move confirm item with an invented params key
+- [x] #3 Spec phase: Prompt, strip, record and the hosted replay (FR-001–FR-011; AC #1, #2)
+- [x] #4 Spec phase: CI scenario invented-params confirm (FR-012–FR-014; AC #2)
+- [x] #5 Spec phase: Wiki
 <!-- AC:END -->
 
 ## Definition of Done
@@ -52,6 +55,8 @@ Merged origin/main (1c42b21e, TASK-0350 in), wiki re-pin d46d1bbc; all gates gre
 Runbook row: Dispatch: tier=haiku pinned=cc/claude-haiku-5-5 served=cc/claude-haiku-5-5
 
 spec-bridge sync: Prompt, strip, record and the hosted replay: 9/9 · CI scenario invented-params confirm: 4/4 · Wiki: 5/5 — status In Progress → Done
+
+spec-bridge sync: Prompt, strip, record and the hosted replay (FR-001–FR-011; AC #1, #2): 9/9 · CI scenario invented-params confirm (FR-012–FR-014; AC #2): 4/4 · Wiki: 5/5
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

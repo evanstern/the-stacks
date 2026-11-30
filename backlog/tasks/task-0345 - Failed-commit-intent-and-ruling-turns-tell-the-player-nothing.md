@@ -1,11 +1,11 @@
 ---
 id: TASK-0345
 title: Failed commit, intent and ruling turns tell the player nothing
-status: In Progress
+status: Done
 assignee:
   - '@ai-dm-systems-engineer'
 created_date: '2026-11-14T07:15:00Z'
-updated_date: '2026-11-29T05:54:28Z'
+updated_date: '2026-11-29T23:59:45Z'
 labels:
   - bug
   - ws:narration
@@ -27,7 +27,7 @@ Spec: specs/130-failed-turn-public-notice
 <!-- AC:BEGIN -->
 - [ ] #1 A failed commit, intent or ruling turn appends one public notice telling the player the DM could not answer, with a test per trigger
 - [ ] #2 No turn writes two public failure notices for one failure
-- [ ] #3 Spec phase: Implementation
+- [x] #3 Spec phase: Implementation
 <!-- AC:END -->
 
 ## Definition of Done
@@ -40,6 +40,8 @@ Spec: specs/130-failed-turn-public-notice
 
 <!-- SECTION:NOTES:BEGIN -->
 Spec: specs/130-failed-turn-public-notice. No sub-agent dispatch: change was ~30 lines in worker.ts and implemented directly by the lead (tier sonnet, served=cc/claude-sonnet-5-5[1m]). Public notice now for talk/commit/intent/ruling via one readNotice helper; tests in apps/server/test/dm/failed-turn-notice.integration.test.ts. test/dm: 1218 pass.
+
+spec-bridge sync: Implementation: 3/3 — status In Progress → Done
 <!-- SECTION:NOTES:END -->
 
 ## Comments
@@ -61,3 +63,9 @@ Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5
 
 ---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+All spec tasks complete (Implementation: 3/3). Derived Done by spec-bridge sync.
+<!-- SECTION:FINAL_SUMMARY:END -->
