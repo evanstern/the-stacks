@@ -3,10 +3,11 @@ id: TASK-0377
 title: >-
   R1 run-through scenario prep: Scenario A checklist, Scenario B
   seed/script/checklist, DM_FAKE_SCRIPT rehearsal log
-status: To Do
+status: In Progress
 assignee:
   - '@qa-engineer'
 created_date: '2026-11-29T23:58:00Z'
+updated_date: '2026-11-30T00:27:30Z'
 labels:
   - ws:tooling
   - replan-2026-11
@@ -35,3 +36,9 @@ Parent INF-107. Product Manager reviews checklist rows. Scenario A: docs/playtes
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5 (QA Engineer, direct; no sub-agent dispatch). Rehearsal log: docs/playtests/2026-11-30-r1-last-stand-scenario-rehearsal.md
+<!-- SECTION:NOTES:END -->
