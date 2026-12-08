@@ -12,7 +12,7 @@ describe("R1 run-through harness scenarios (TASK-0378)", () => {
     const s = loadScenario(dir(name));
     expect(s.seedId).toBe(seed);
     expect(s.ci).toBeNull();
-    expect(s.moves.free[0]?.actionId).toBe("act-rush");
-    expect(s.limits.maxMoves).toBeLessThanOrEqual(3);
+    expect(s.moves.free.some((m) => m.actionId === "act-rush")).toBe(true);
+    expect(s.limits.maxMoves).toBeGreaterThanOrEqual(10);
   });
 });

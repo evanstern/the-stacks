@@ -9,6 +9,10 @@
   "moves": {
     "free": [
       {
+        "text": "/cast bless",
+        "intent": true
+      },
+      {
         "text": "I charge along the old posts at the bugbear, longsword out.",
         "actionId": "act-rush"
       }
@@ -26,7 +30,7 @@
     ]
   },
   "limits": {
-    "maxMoves": 3,
+    "maxMoves": 12,
     "maxWallMs": 1800000
   },
   "dice": {
