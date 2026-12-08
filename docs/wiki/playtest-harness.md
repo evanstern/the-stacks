@@ -28,7 +28,7 @@ sources:
   - apps/server/seeds/greyhollow-ford-reed-camp.json
   - apps/server/dm-scripts/runbook-a-reed-camp.json
 size_budget_exempt: the note sat within 40 chars of the 8000 budget before TASK-0195; the per-runbook scenario section is a short pointer to docs/design/playtest-scenarios.md, and the in-process harness above is one pipeline that does not split without a TASK of its own
-verified_against: c71e9e18a43564f3ab615d6e8f484ca97dcd5065
+verified_against: 9571c5d09bcb568ed20d1d0a91a0abc2f4903a78
 ---
 
 # Playtest harness
@@ -158,5 +158,7 @@ plays (TASK-0195, `docs/design/playtest-scenarios.md`). Parts: a seed, an option
 `local-table.mjs seed <creds> <port> <seedId> a,b` seats two humans and `act` declares and
 commits one action (character `party` makes it party-scope; `comment` posts a stance, TASK-0349). A strict script needs a fresh stack per rehearsal; `r1-intent-reed-camp` plays typed `/move`, `/attack` and `/end` with no interpret call (spec 139). `watch.mjs` prints per turn `truncated=` and, after the spend line, `attempt-1 failures f/n = p%` and `out-max <purpose>=<tokens>` (TASK-0273). Runbook A ships seed `greyhollow-ford-reed-camp` and script
 `runbook-a-reed-camp`; a script consumes its calls in order, so a companion prompt must be scripted.
+
+Provider-mode runs of the R1 checklists (TASK-0378): scenarios `apps/server/playtests/scenarios/r1-reed-camp.json` (seed `greyhollow-ford-reed-camp-solo`, one human) and `r1-last-stand.json`, `maxMoves` 3 because the cost guard needs the ceiling above its upper bound; `r1-ui-driver.mjs` drives the browser rows on a scripted stack (`STACK_HOST` reaches a remote docker host) and `run-metrics.py <runDir>` prints the TASK-0278 latency and attempt-1 numbers.
 
 Spec 100: the `greyhollow-ford-reed-camp` seed now declares a space (start `causeway`, hidden `reed-camp` and `camp-post`) and zone fields ([[seed-npc-presence]]).
