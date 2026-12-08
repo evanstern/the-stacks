@@ -10,7 +10,7 @@ sources:
   - apps/server/test/playtest/playtest.integration.test.ts
   - docs/design/m2-demo/demo-session/report.json
   - docs/design/m2-demo/provider-playtest-stalled-5/report.json
-verified_against: 34c582c273aaa37662fc25a4d7e2ce5b03448bf8
+verified_against: 1acd3597cb3763f8ee888836441d1f24ec134e4d
 ---
 
 # M2 demo
