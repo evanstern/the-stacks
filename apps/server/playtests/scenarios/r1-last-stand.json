@@ -26,7 +26,7 @@
     ]
   },
   "limits": {
-    "maxMoves": 30,
+    "maxMoves": 3,
     "maxWallMs": 1800000
   },
   "dice": {

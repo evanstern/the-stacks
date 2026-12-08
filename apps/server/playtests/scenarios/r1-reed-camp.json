@@ -1,7 +1,7 @@
 {
   "v": 1,
   "name": "r1-reed-camp",
-  "seedId": "greyhollow-ford-reed-camp",
+  "seedId": "greyhollow-ford-reed-camp-solo",
   "seat": {
     "characterId": "tamsin",
     "userId": "00000000-0000-4000-8000-0000000000a1"
@@ -26,7 +26,7 @@
     ]
   },
   "limits": {
-    "maxMoves": 40,
+    "maxMoves": 3,
     "maxWallMs": 1800000
   },
   "dice": {

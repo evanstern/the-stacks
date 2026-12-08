@@ -1,45 +1,75 @@
 # R1 run-through automation — 2026-12-08 (INF-111 / TASK-0378)
 
-- **Environment:** local stack from `pnpm env:up` (`http://dind:9177`), branch `INF-111-…`, base `dec08fe0` (main). Never vm-104. Browser: Brave headless via the Playwright driver `.claude/skills/playtest-run/scripts/r1-ui-driver.mjs`.
-- **Scripts:** `DM_FAKE_SCRIPT=r1-intent-reed-camp` (Scenario A rows) and `r1-last-stand` (life-state row). Seeds `greyhollow-ford-reed-camp` (tamsin,kestrel seated to the operator) and `greyhollow-ford-last-stand`.
-- **Spend:** $0 of the $15 ceiling (TASK-0278). No paid model ran.
-- **Part 1 (provider-mode run, metrics and rules rows): NOT RUN.** This runner has no model provider configured: no `.env`, no `AI_PROVIDERS`/`HOSTED_API_KEY`, no Ollama on 11434. Only the agent's own runtime key exists and was not repurposed. Harness scenario files are committed and load (`apps/server/playtests/scenarios/r1-reed-camp.json`, `r1-last-stand.json`, test `apps/server/test/playtest/r1-scenarios.test.ts`); the run is one command once a provider is configured: `pnpm playtest run apps/server/playtests/scenarios/r1-reed-camp.json --mode provider --spend-ceiling-usd 6` (and B at 6, auditor headroom 3). Metric emission extension (watch.mjs) not started: nothing to measure without a model.
-- **Auditor verdict:** none (no provider run).
-- **Evidence:** driver `results.json` and PNGs were produced under /tmp on the runner (not committed: binary files cannot go through the connector push); rerun the driver to regenerate.
+- **Environment:** local stack from `pnpm env:up` (`http://dind:9177`), branch `INF-111-…`, base `dec08fe0` (main) plus this branch. Never vm-104. Browser: Brave headless via the Playwright driver `.claude/skills/playtest-run/scripts/r1-ui-driver.mjs`.
+- **Part 2 scripts:** `DM_FAKE_SCRIPT=r1-intent-reed-camp` (Scenario A UI rows) and `r1-last-stand` (life-state row); seeds `greyhollow-ford-reed-camp` and `greyhollow-ford-last-stand`.
+- **Spend:** $3.67 of the $15 ceiling (TASK-0278): A $1.97 (52 calls) + B $1.70 (44 calls), through 9router `cc/claude-sonnet-5-5` priced at $3/$15 per MTok, plus $0.04 on a failed first attempt (TASK-0381). Evan authorized 9router with a Sonnet-level model on this task (comment 660e74c2).
+- **Part 1 (provider mode, no `DM_FAKE_SCRIPT`): RAN, but short.** The cost guard refuses a ceiling below its upper-bound estimate, so with $6 per scenario only `maxMoves: 3` passes (upper bound $4.72; TASK-0382). Each run played 3 committed moves and ended `stalled` at that cap, not at an encounter end. The harness plays in-process against its own `_playtest` database.
+- **Seed note:** `greyhollow-ford-reed-camp` has Kestrel as a second human seat and the harness seats one human (scene start refuses: "no seat for kestrel"). Scenario A ran on a new solo variant, `greyhollow-ford-reed-camp-solo` (Kestrel companion, otherwise identical). Scenario B used `greyhollow-ford-last-stand` unchanged.
+- **Auditor verdict:** `incomplete` for both. Deterministic checks: 0 fail, 0 warn (A: 1 note, `leak/absent-actor` on segment 3). The model auditor (`playtest.audit`, Sonnet, maxTokens 700) returned `error: parse` on 7 of 10 segments in A and 8 of 8 in B (TASK-0380).
+- **Moves driven:** prose declarations only (an opening rush, then one attack line per turn). The brief's `/cast hold-person`, ambiguous "I attack", Bless refusal and off-turn `/attack` moves were not driven in Part 1: the harness has no cast verb and the 3-move cap left no room. Those rows stay not-reached. The off-turn refusal was covered in Part 2.
+- **Evidence:** run artifacts (`report.md`, `ledger.json`, `usage.json`, `transcript.jsonl`) were written under `/tmp/r1/runA5` and `/tmp/r1/runB` on the runner and are not committed (large, model-generated prose); UI screenshots likewise (binaries cannot go through the connector push). Metrics come from `.claude/skills/playtest-run/scripts/run-metrics.py <runDir>`. Rerun: `pnpm playtest run --scenario apps/server/playtests/scenarios/r1-reed-camp.json --mode provider --spend-ceiling-usd 6` (and `r1-last-stand.json`), with `AI_PROVIDERS`/`AI_PURPOSES`/`AI_PRICES` pointing at 9router and `TEST_DATABASE_URL` on a loopback host.
 
 Classes: bug, rough edge, missing feature, rules/DM quality, positive.
+
+## TASK-0278 metrics (from `transcript.jsonl` timestamps, 7 commits per run)
+
+| Metric | Target | Scenario A | Scenario B | Result |
+|---|---|---|---|---|
+| Commit to first fact row | p95 < 1 s | declared 3.7 to 20.9 s; typed intent 0.27 s | declared 4.7 to 23.6 s; typed 0.27 s | **fail** (declared path waits on director + interpret, about 6 to 7 s each) |
+| Commit to first narration | p50 < 10 s | p50 24.0 s (4.1 to 35.2) | p50 18.1 s (7.3 to 43.0) | **fail** |
+| Full round | < 60 s | not isolated (session 191 s) | not isolated (2 rounds, 174 s) | not measured |
+| Fallbacks | 0 | 0 | 0 | **pass** |
+| Attempt-1 failures | < 1% | 1 of 29 = 3.4% | 0 of 25 | **fail** in A; tiny sample |
+| Encounter ends | yes | no (stalled; goblin at 0 HP) | no (stalled; Kestrel unconscious) | **not reached** |
 
 ## Scenario A (reed-camp), 19 rows
 
 | id | item | status | note |
 |----|------|--------|------|
-| R1A-pills | Intent pill per verb (/attack, /move, /cast, /end) renders, editable before send. | pass | {"/attack @goblin-2 with Longsword":"Attack → Goblin with a pot-helm","/move #camp-post":"Move → camp-post","/cast guiding-bolt @goblin-2":"Cast → Goblin with a pot-helm","/end":"End turn"} |
-| R1A-pips-bar | Banner pips drain on an action; action bar. | pass | before: Action available, Bonus available; after attack: Action used, Bonus available |
-| R1A-offturn-refusal | Off-turn /attack refuses with "It is not your turn."; speech still posts. | pass | refusal text shown: true; speech posted: true |
-| R1A-at-targets | `@` list: range order, HP words, out-of-reach marks. | pass | entries: Brother Odo odo(unhurt) / Goblin by the fire goblin-4(unhurt) / Goblin lookout goblin-3(unhurt) / Goblin with a pot-helm goblin-2(unhurt) / Kestrel kestrel(unhurt) / Tamsin Vale tamsin(unhurt) / Pell Marsh pell / Snag snag / Snag snag / Wenna Marsh wenna / DM. Out-of-reach marks not asserted by the driver. |
-| R1A-zone-chip | Zone chip drafts a /move pill and sends nothing. | pass | chip causeway drafted "/move #causeway", pill "Move → causeway", page text delta 18 chars |
-| R1A-roll-request | Roll-request answer control. | not-reached | No script in r1-intent-reed-camp asks Tamsin for a roll; needs the real model. Non-owner refusal is SOLO-NA. |
-| R1A-life-state | A downed PC shows a word and a colour. | pass | (Scenario B script) roster: Tamsin Vale · HP 0/28 · AC 16 · Conditions: unconscious · Turn: free play; Tamsin Vale: unconscious; Brother Odo: unconscious; Kestrel: unconscious; tones: Tamsin Vale: down (saves 1/3, fails 2/3)=>down; Brother Odo: down=>down; Kestrel: down=>down |
-| R1A-clarify | Ambiguous "I attack" yields exactly one open question. | not-reached | Needs dm.interpret to ask; scripted run has no clarify reading. Real model only. |
-| R1A-failed-turn-notice | Failed turn posts a public notice. | not-reached | No turn failed in the scripted run; not forced. |
-| R1A-party-down | Party down ends the fight. | not-reached | Needs the real model; Scenario B rehearsal (2026-11-30) covers it on a script. |
-| R1A-stop | Operator stop cancels queued DM jobs. | not-reached | Covered by Scenario B rehearsal (2026-11-30): route reachable, cancelled 0 on idle session. |
-| S-sneak-attack | Sneak Attack is off. | not-reached | SOLO-NA / needs a rogue attack under the real model. |
-| S-spells-refused | Unresolvable spell is refused clearly. | not-reached | Needs the real model (no model key in this runner). |
-| R1A-fact-latency | Commit to first fact row p95 < 1 s. | not-reached | Needs the real model (no model key in this runner). |
-| R1A-first-narration | First narration p50 < 10 s. | not-reached | Needs the real model (no model key in this runner). |
-| R1A-round-time | Full round < 60 s. | not-reached | Needs the real model (no model key in this runner). |
-| R1A-fallbacks | Fallback lines = 0. | not-reached | Needs the real model (no model key in this runner). |
-| R1A-schema-attempt1 | Attempt-1 failures < 1%. | not-reached | Needs the real model (no model key in this runner). |
-| R1A-encounter-end | Encounter ends, free mode. | not-reached | Needs the real model (no model key in this runner). |
+| R1A-pills | Open the composer in turn mode. Type /attack, /move, /cast, /end. Each Intent pill renders with its verb, targets and params, and is editabl… | pass | Verbs rendered pills: "Attack → Goblin with a pot-helm", "Move → camp-post", "Cast → Goblin with a pot-helm", "End turn". UI driver, scripted stack. |
+| R1A-pips-bar | On Tamsin's turn the banner shows pips. Take an action: the action pip drains. Take a move: the move pip drains. The action bar drops each s… | pass | Before: Action available, Bonus available; after an attack: Action used, Bonus available. UI driver. |
+| R1A-offturn-refusal | While a monster or companion holds the turn, type /attack @goblin-2. The refusal reads "It is not your turn." Then post a speech line in the… | pass | "It is not your turn." shown for an off-turn /attack; speech line still posted. UI driver. |
+| R1A-at-targets | Type @ in the composer. The list shows range order (nearest first), HP words (not numbers), out-of-reach marks, and life-state margin. Evide… | pass | Entries listed with HP words (unhurt etc.): Brother Odo, Goblin by the fire, Goblin lookout, Goblin with a pot-helm, Kestrel, Tamsin Vale, Pell, Snag, Wenna. Out-of-reach marks not asserted. UI driver. |
+| R1A-zone-chip | Click a zone chip. It drafts a /move pill in the composer and sends nothing (no event in the ledger until Send). Evidence: screenshot of the… | pass | Chip "causeway" drafted "/move #causeway", pill "Move → causeway", nothing sent. UI driver. |
+| R1A-roll-request | Get the DM to address a roll request to Tamsin (for example "Tamsin, roll Perception"). The roll row shows the answer control. Non-owner ref… | not-reached | No script in r1-intent-reed-camp asks Tamsin for a roll, and the real runs never asked. Non-owner refusal is SOLO-NA. |
+| R1A-life-state | Let a PC drop. The life state shows as a word and a colour, and the narration agrees (unconscious, dying, stable, dead). Evidence: screensho… | pass | Scenario B script: Tamsin "unconscious" with tone `down` (saves/fails shown); real run B also produced Kestrel unconscious + death-save row. UI driver. |
+| R1A-clarify | Type an ambiguous action ("I attack"). Exactly one open question appears, not two or more. Answer it and the turn proceeds. Evidence: screen… | not-reached | Not driven. Side observation: the real model proposed an either-or clarify once; the schema rejected it on attempt 1 and it fixed it on retry (TASK-0309 guard working). |
+| R1A-failed-turn-notice | If any turn fails (provider error, schema failure), a public notice posts to the table. If none fails, record not-reached; do not force a fa… | not-reached | No turn failed in either real run; not forced. |
+| R1A-party-down | If the party goes down, the fight ends with "The party is down." and free mode (Scenario B proves this on a script). Record reached or not-r… | not-reached | Not reached in 3 moves; Scenario B rehearsal (2026-11-30) covers it on a script. |
+| R1A-stop | Operator stop (POST /dm/sessions/:id/stop) cancels queued DM jobs. Not-reached unless a runaway happens; Scenario B covers it. | not-reached | Covered by the Scenario B rehearsal (2026-11-30): route reachable, cancelled 0 on an idle session. |
+| S-sneak-attack | Sneak Attack is off (attack damage from the attack entry only). Record whether a rogue (Kestrel) attack would have qualified, and TASK-0225 … | not-reached | SOLO-NA / needs a rogue attack; Kestrel never attacked in 3 moves. |
+| S-spells-refused | Cast a spell the engine cannot resolve. It is refused with a clear message. Record which spells were tried and refused. Hold Person, Guiding… | not-reached | No cast move driven (the harness has no cast verb). |
+| R1A-fact-latency | Per committed combat action, record commit to first engine fact row from the debug ledger. Target p95 under 1 s (R1 exit 1). | fail | Declared actions 3.7 to 20.9 s; typed-intent commits 0.27 s (7 samples, max 20.9 s). See metrics table. |
+| R1A-first-narration | Per turn, record commit to the first narration token (or full narration if no streaming shows). Target p50 under 10 s (R1 exit 2). | fail | p50 24.0 s (range 4.1 to 35.2 s), 7 turns. |
+| R1A-round-time | Play one full round with every PC, companion and monster acting. Record wall time. Target under 60 s (R1 exit 3). | not-reached | A single full round was not isolated; the whole 3-move session took 191 s. |
+| R1A-fallbacks | Count audit-regenerate fallback lines in the narration. Target zero (R1 exit 4). | pass | 0 audit-regenerate lines in 10 narrations. |
+| R1A-schema-attempt1 | Count attempt-1 invalid-json, schema-mismatch and truncated outcomes in the debug ledger. Target under 1% (R1 exit 5). | fail | 1 of 29 DM calls (3.4%): dm.interpret clarify either-or. Sample too small to be a rate. |
+| R1A-encounter-end | The encounter ends (foes down or party down) and the table returns to free mode (R1 exit 6). | not-reached | Not reached: stalled at the 3-move cap before the fight ended. |
 
 ## Scenario B (last-stand), 12 rows
 
-All 12 rows (R1B-guiding-bolt, R1B-shocking-grasp, R1B-hold-person-repeat, R1B-party-wipe, R1B-no-npc-turn, R1B-stop, R1B-m-fact-latency, R1B-m-first-narration, R1B-m-round-time, R1B-m-fallbacks, R1B-m-schema-attempt1, R1B-m-encounter-end) are **not-reached**: they need the real model (no model key in this runner). The engine rows have scripted-rehearsal evidence in `2026-11-30-r1-last-stand-scenario-rehearsal.md`; this run drove only the browser rows.
+| id | status | note |
+|----|--------|------|
+| R1B-guiding-bolt, R1B-shocking-grasp, R1B-hold-person-repeat | not-reached | Odo's spell casts did not occur in 3 moves (no `assist.*` or `concentration.*` rows). Scripted-rehearsal evidence: `2026-11-30-r1-last-stand-scenario-rehearsal.md`. |
+| R1B-party-wipe, R1B-no-npc-turn | not-reached | Only Kestrel dropped (`life-state.changed` unconscious, `condition.applied` hp-zero, one death-save row) in 2 rounds. |
+| R1B-stop | not-reached | Not driven. |
+| R1B-m-fact-latency | fail | 4.7 to 23.6 s on declared actions, 0.27 s typed. |
+| R1B-m-first-narration | fail | p50 18.1 s (7.3 to 43.0 s). |
+| R1B-m-round-time | not-reached | 2 rounds in 174 s wall; one round not isolated. |
+| R1B-m-fallbacks | pass | 0. |
+| R1B-m-schema-attempt1 | pass | 0 of 25 DM calls (small sample). |
+| R1B-m-encounter-end | not-reached | Stalled at the 3-move cap. |
+
+One `dm.companion.refused` event (Kestrel, `action.comment`, `ACTION_NOT_OPEN`) was logged in B: a companion tried to comment on an action no longer open. No turn failed.
 
 ## Findings
 
 | # | Class | Observation | Existing card | Card |
 |---|-------|-------------|---------------|------|
-| 1 | bug | On a plain-HTTP, non-localhost origin (any local stack reached by hostname, e.g. `http://dind:9177`) the composer's Send does nothing: `crypto.randomUUID is not a function` is thrown (secure-context only API), no refusal or notice shows, and the typed line stays. Hosted dev uses HTTPS so it is not affected. The driver works around it with `--unsafely-treat-insecure-origin-as-secure`. | none found | TASK-0379 |
-| 2 | positive | Pills, `@` list (nearest first, HP words), zone chip (drafts `/move #zone`, no event sent), pips (Action used after an attack), off-turn refusal ("It is not your turn." with speech still posting) and the downed life state (word `unconscious`/`down` with `down` tone) all behave as specified. | n/a | n/a |
+| 1 | bug | On a plain-HTTP, non-localhost origin the composer's Send does nothing: `crypto.randomUUID is not a function` (secure-context only), no refusal shown. Hosted dev is HTTPS so it is not affected. | none found | TASK-0379 |
+| 2 | positive | Pills, `@` list, zone chip, pips, off-turn refusal and the downed life state all behave as specified. | n/a | n/a |
+| 3 | rough edge | Auditor returns `error: parse` on most segments on a Sonnet-level routed model; verdict `incomplete` in both runs. | none found | TASK-0380 |
+| 4 | rough edge | Harness discards the worker log, so a failed scene start shows only `stopped at resolve: internal`; extra human seats and a non-loopback playtest DB host also fail unhelpfully. | none found | TASK-0381 |
+| 5 | rough edge | Cost guard upper bound (maxMoves x 2 turns) forces `maxMoves: 3` under a $6 ceiling, so no real run reaches an encounter end. | none found | TASK-0382 |
+| 6 | rules/DM quality | First narration p50 18 to 24 s and declared-action fact row up to 21 s over the R1 targets (10 s / 1 s). Typed intents are 0.27 s. | TASK-0278 | TASK-0383 |
+| 7 | rough edge | One `dm.companion.refused` (`ACTION_NOT_OPEN`) for Kestrel in B; no turn failed. | none found | not carded (single occurrence, no impact) |
