@@ -273,10 +273,14 @@ function preflight(
   return { aiConfig, est };
 }
 
-/** Steps 5 and 6: the ceiling must be given and cover the upper bound. */
+/**
+ * Steps 5 and 6: a ceiling must be given. D34: the run-time budget wrapper is the
+ * only spend gate, so a ceiling below the upper-bound estimate warns and proceeds.
+ */
 function requireCeiling(
   ceiling: number | null,
   upperUsd: number | null,
+  warn: (line: string) => void = () => {},
 ): number {
   if (ceiling === null) {
     throw new Exit(
@@ -285,9 +289,8 @@ function requireCeiling(
     );
   }
   if (upperUsd !== null && upperUsd > ceiling) {
-    throw new Exit(
-      EXIT.unconfirmed,
-      `ceiling below upper-bound estimate (${money(ceiling)} < ${money(upperUsd)})`,
+    warn(
+      `warning: ceiling below upper-bound estimate (${money(ceiling)} < ${money(upperUsd)}); proceeding, the run-time ceiling stops the run (D34)`,
     );
   }
   return ceiling;
@@ -355,7 +358,7 @@ async function cmdRun(ctx: Ctx, v: Values["values"]): Promise<number> {
   if (mode === "provider") {
     const pre = preflight(ctx, scenario, { dm: true, audit: !noAudit });
     aiConfig = pre.aiConfig;
-    ceilingUsd = requireCeiling(ceiling, pre.est.upperUsd);
+    ceilingUsd = requireCeiling(ceiling, pre.est.upperUsd, ctx.io.out);
   } else if (!scenario.ci) {
     throw new Exit(EXIT.usage, "this scenario has no `ci` fixtures");
   }
@@ -524,7 +527,7 @@ async function cmdAudit(ctx: Ctx, v: Values["values"]): Promise<number> {
       { dm: false, audit: true },
       Math.max(segments, 1),
     );
-    const ceilingUsd = requireCeiling(ceiling, pre.est.upperUsd);
+    const ceilingUsd = requireCeiling(ceiling, pre.est.upperUsd, ctx.io.out);
     sink = countingSink(memorySink());
     gateway = budgetGateway(
       createGateway({ config: pre.aiConfig, sink, env: ctx.env }),
