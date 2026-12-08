@@ -211,6 +211,7 @@ describe.skipIf(!reachable)("DM routes (database)", () => {
       "greyhollow-ford-duo",
       "greyhollow-ford-last-stand",
       "greyhollow-ford-reed-camp",
+      "greyhollow-ford-reed-camp-solo",
       "greyhollow-ford-trio",
     ]);
     for (const s of json.seeds) {
@@ -225,12 +226,12 @@ describe.skipIf(!reachable)("DM routes (database)", () => {
       "tamsin",
       "kestrel",
     ]);
-    expect(json.seeds[4]?.humans.map((h) => h.characterId)).toEqual([
+    expect(json.seeds[5]?.humans.map((h) => h.characterId)).toEqual([
       "tamsin",
       "odo",
       "kestrel",
     ]);
-    expect(json.seeds[4]?.companions).toEqual([]);
+    expect(json.seeds[5]?.companions).toEqual([]);
     expect(
       (await app.request("/dm/seeds", { headers: { cookie: player.cookie } }))
         .status,

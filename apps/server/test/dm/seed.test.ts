@@ -348,6 +348,7 @@ describe("scene seed (AC #13)", () => {
       "greyhollow-ford-duo",
       "greyhollow-ford-last-stand",
       "greyhollow-ford-reed-camp",
+      "greyhollow-ford-reed-camp-solo",
       "greyhollow-ford-trio",
     ]);
   });

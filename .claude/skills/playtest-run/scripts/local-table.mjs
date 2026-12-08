@@ -18,7 +18,7 @@ import { createRequire } from "node:module";
 
 const [cmd, credsPath, port, ...rest] = process.argv.slice(2);
 if (!cmd || !credsPath || !port) { console.error("usage: local-table.mjs seed|talk|act|comment <creds-file> <port> ..."); process.exit(64); }
-const base = `http://localhost:${port}`;
+const base = `http://${process.env.STACK_HOST ?? "localhost"}:${port}`;
 const creds = JSON.parse(readFileSync(credsPath, "utf8"));
 const J = { "content-type": "application/json" };
 async function signIn({ username, password }) {
@@ -54,7 +54,7 @@ if (cmd === "seed") {
   const [sessionId, text, character = "tamsin"] = rest;
   const WebSocket = createRequire(new URL("../../../../apps/server/package.json", import.meta.url))("ws");
   const { cookie } = await signIn(creds.operator);
-  const ws = new WebSocket(`ws://localhost:${port}/ws`, { headers: { cookie } });
+  const ws = new WebSocket(`ws://${process.env.STACK_HOST ?? "localhost"}:${port}/ws`, { headers: { cookie } });
   ws.on("open", () => {
     ws.send(JSON.stringify({ type: "subscribe", sessionId }));
     ws.send(JSON.stringify({ type: "send", sessionId, eventType: "talk", payloadVersion: 1, visibility: "public",
@@ -71,7 +71,7 @@ if (cmd === "seed") {
   const WebSocket = createRequire(new URL("../../../../apps/server/package.json", import.meta.url))("ws");
   const party = character === "party";
   const { cookie } = await signIn(creds[account]);
-  const ws = new WebSocket(`ws://localhost:${port}/ws`, { headers: { cookie } });
+  const ws = new WebSocket(`ws://${process.env.STACK_HOST ?? "localhost"}:${port}/ws`, { headers: { cookie } });
   const send = (eventType, payload) => ws.send(JSON.stringify({ type: "send", sessionId, eventType, payload, payloadVersion: 1 }));
   ws.on("open", () => ws.send(JSON.stringify({ type: "subscribe", sessionId, afterSeq: 0 })));
   ws.on("message", (m) => {
@@ -87,7 +87,7 @@ if (cmd === "seed") {
   if (!["comment", "approve", "object"].includes(stance)) { console.error("stance is comment|approve|object"); process.exit(64); }
   const WebSocket = createRequire(new URL("../../../../apps/server/package.json", import.meta.url))("ws");
   const { cookie } = await signIn(creds[account]);
-  const ws = new WebSocket(`ws://localhost:${port}/ws`, { headers: { cookie } });
+  const ws = new WebSocket(`ws://${process.env.STACK_HOST ?? "localhost"}:${port}/ws`, { headers: { cookie } });
   ws.on("open", () => ws.send(JSON.stringify({ type: "subscribe", sessionId, afterSeq: 0 })));
   ws.on("message", (m) => {
     const f = JSON.parse(String(m));
