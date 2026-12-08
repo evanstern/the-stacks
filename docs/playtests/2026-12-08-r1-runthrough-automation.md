@@ -73,3 +73,38 @@ One `dm.companion.refused` event (Kestrel, `action.comment`, `ACTION_NOT_OPEN`) 
 | 5 | rough edge | Cost guard upper bound (maxMoves x 2 turns) forces `maxMoves: 3` under a $6 ceiling, so no real run reaches an encounter end. | none found | TASK-0382 |
 | 6 | rules/DM quality | First narration p50 18 to 24 s and declared-action fact row up to 21 s over the R1 targets (10 s / 1 s). Typed intents are 0.27 s. | TASK-0278 | TASK-0383 |
 | 7 | rough edge | One `dm.companion.refused` (`ACTION_NOT_OPEN`) for Kestrel in B; no turn failed. | none found | not carded (single occurrence, no impact) |
+
+## Second pass: D34 and runs to an encounter end (INF-113 / TASK-0382)
+
+- **Code:** decision-0046 (D34). `requireCeiling()` in `apps/server/src/playtest/cli.ts` now prints `warning: ceiling below upper-bound estimate (... ); proceeding, the run-time ceiling stops the run (D34)` and proceeds; no ceiling still exits 3. `contracts/cost-guard.md` step 6 amended. `cli.test.ts` now asserts the warning and that the run starts. The run-time `budgetGateway` is unchanged and is the only spend gate. Scenario `maxMoves` restored to 12 on both R1 scenarios.
+- **Environment:** worktree stack from `pnpm env:up` (commit `2538912c` plus this branch), 9router `cc/claude-sonnet-5-5` at $3/$15 per MTok (keys only in the gitignored worktree `.env`), `--mode provider`, ceiling `$5.50` per run. Run dirs `/tmp/r1b/runA`, `/tmp/r1b/runB` (not committed).
+- **Spend:** A $4.65 (119 calls, 12 moves), B $2.47 (69 calls, 3 moves). Pass total $7.12. Cumulative with the first pass ($3.67): **$10.79 of $15**, under the $11.33 cap.
+- **Outcomes:** A (`greyhollow-ford-reed-camp-solo`) `stalled` at the 12-move cap, 3 rounds, two goblins killed, no encounter end. B (`greyhollow-ford-last-stand`) `stalled` with `seat-downed`; the table fell back to free mode with "The party is down." (7 rounds, Tamsin and Kestrel down, one death-save sequence ending stable, one dead), so **B reached an encounter end**.
+- **Moves driven in B:** `/cast bless` (intent) was refused `SPELL_UNKNOWN` (expected refusal). Off-turn `/attack`, `/cast guiding-bolt`, `/cast hold-person`, `/cast shocking-grasp` were **not driven**: the scenario schema only supports one `moves.combat` text per turn and the seat was downed on round 2. Adding a per-turn move list is a harness gap (new card below).
+
+### TASK-0278 metrics (`run-metrics.py`)
+
+| Metric | Target | Scenario A | Scenario B | Result |
+|---|---|---|---|---|
+| Commit to first fact row | p95 < 1 s | declared 4.3 to 27.0 s, typed 0.19 to 0.28 s (19 commits) | declared 4.5 to 16.3 s, typed 0.27 to 0.52 s (10 commits) | **fail** (declared path) |
+| Commit to first narration | p50 < 10 s | p50 11.9 s (3.2 to 41.2) | p50 4.1 s (3.5 to 27.2) | A **fail** (marginal), B pass |
+| Full round | < 60 s | 50.2 s and 55.4 s between the seat's turns (2 full rounds) | not isolated (seat downed round 2) | **pass** (A) |
+| Fallbacks | 0 | 0 | 0 | **pass** |
+| Attempt-1 failures | < 1% | 0 multi-attempt of 73 DM calls | 0 of 40 | **pass** |
+| Encounter ends | yes | no (12-move cap, goblins not all down) | yes ("The party is down.") | B pass, A not reached |
+
+Round time is the interval between the seat's consecutive turn grants in `table-mode.changed` rows, so it includes companions, monster turns and the DM narration for each.
+
+### Auditor
+
+- Verdict `incomplete` for both. Model auditor `playtest.audit` returned `error: parse` on 19 of 23 segments in A and 9 of 18 in B (TASK-0380 still open; not fixed here), so the model verdict is incomplete.
+- Deterministic checks: A has 4 fail (`ledger-contradiction`: narration says a goblin is dead and the ledger records no change, F1 to F4) and 1 warn (F5 `end-on-demand`, generic closing prompt). B has 5 fail (`ledger-contradiction`, dice lines differ from the ledger: expected N, found N, first difference at line 1, F2 to F6) and 1 note.
+
+### New findings
+
+| # | Class | Observation | Card |
+|---|-------|-------------|------|
+| 8 | bug / rules/DM quality | A: narration declared goblins dead that the ledger did not record (4 findings). | TASK-0384 |
+| 9 | bug (auditor check) | B: the `dice-lines` check reports "expected 7, found 7; first difference at line 1" on five segments: equal counts with a text difference, probably formatting, so likely a false positive. | TASK-0385 |
+| 10 | missing feature | Scenario schema cannot script per-turn combat moves, so off-turn `/attack` and the three spell casts cannot be driven in provider mode. | TASK-0386 |
+| 11 | rules/DM quality | Narration still closes on a generic prompt (`end-on-demand`). | TASK-0387 |
