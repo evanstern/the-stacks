@@ -7,7 +7,7 @@ status: In Progress
 assignee:
   - '@qa-engineer'
 created_date: '2026-12-08T21:06:32Z'
-updated_date: '2026-12-08T21:53:39Z'
+updated_date: '2026-12-08T22:14:05Z'
 labels:
   - ws:tooling
   - replan-2026-11
@@ -31,8 +31,8 @@ Parent INF-107 / INF-111. Automate the R1 run-through checklists (TASK-0377). Pa
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All tests and checks run green
-- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
+- [x] #1 All tests and checks run green
+- [x] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
 
 ## Implementation Notes
@@ -41,4 +41,6 @@ Parent INF-107 / INF-111. Automate the R1 run-through checklists (TASK-0377). Pa
 Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5 (QA Engineer, direct). Part 2 done: r1-ui-driver.mjs, 7/8 browser rows verdict (roll-request not-reached). Part 1 NOT RUN: no model provider/key in the runner; scenario files committed. Spend $0 of $15. Log: docs/playtests/2026-12-08-r1-runthrough-automation.md. Finding: TASK-0379.
 
 Part 1 ran 2026-12-08 on 9router cc/claude-sonnet-5-5 (Evan authorized): spend $3.67 of $15 (A $1.97, B $1.70), 3-move runs (TASK-0382), auditor incomplete (TASK-0380). Metrics fail latency targets (TASK-0383). New solo seed greyhollow-ford-reed-camp-solo. PR #241.
+
+Merged: PR #241 merge commit 2538912c (checks green: check, wiki-freshness, tiers, spec-bridge, scope; no .env in file list). INF-112.
 <!-- SECTION:NOTES:END -->
