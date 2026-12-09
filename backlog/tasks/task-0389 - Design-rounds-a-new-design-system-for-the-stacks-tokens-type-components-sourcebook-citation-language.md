@@ -3,9 +3,10 @@ id: TASK-0389
 title: >-
   Design rounds: a new design system for the-stacks (tokens, type, components,
   sourcebook/citation language)
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
+updated_date: '2026-12-09T07:15:00Z'
 labels:
   - design
   - ui
@@ -34,3 +35,9 @@ Design a new, coherent design system for the-stacks before further UI build-out.
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Long-running design-rounds worktree: .worktrees/task-0389, branch task-0389-design-system (cut from origin/main 8c3e34cb). Resume here; do not start over. Spec number deliberately unclaimed until the decision exists (design-rounds Phase 5). Design System artifact: https://claude.ai/artifact/NZP2fCE3fPZPK2hz5mRWQA (slug ae9549c1-2b50-4e12-ad3e-bc8c81de2093).
+<!-- SECTION:NOTES:END -->
