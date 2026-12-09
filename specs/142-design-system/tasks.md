@@ -215,7 +215,7 @@ This phase runs beside Phases 5 to 8. Only T034 waits for it.
 
 Needs Phase 3 done.
 
-- [ ] T032 [sonnet] Create `apps/web/app/routes/design-specimen.tsx` at `/design`, wrapped in
+- [x] T032 [sonnet] Create `apps/web/app/routes/design-specimen.tsx` at `/design`, wrapped in
       `OperatorOnly` (`apps/web/app/shell/operator-only.tsx`). Register it in
       `apps/web/app/routes.ts`. Render real components with fixture data: a room block, narration
       with a monster noun ("Snag's") and an open expansion, an `npc_say` row, player talk, a roll
@@ -224,7 +224,7 @@ Needs Phase 3 done.
       stat-block card), the six entity kinds, and Library rows in each status. Take copy from the
       `greyhollow-ford-duo` seed and `packages/srd`. **Done:** `/design` renders for the operator and
       refuses a player. `test/no-dialog.test.mjs` and `test/play-surfaces.test.mjs` pass.
-- [ ] T033 [sonnet] Write `apps/web/scripts/render-states.mjs` per Gate 4. Run it on a worktree
+- [x] T033 [sonnet] Write `apps/web/scripts/render-states.mjs` per Gate 4. Run it on a worktree
       stack (`pnpm env:up`). Fix any gap under 10px in the container that stacks the blocks. Commit
       the shots and `docs/design/design-system/build/states.json`. Run `pnpm env:down` after.
       **Done:** `states.json` shows every gap ≥ 10px, every material block with its ground colour and
@@ -235,18 +235,18 @@ Needs Phase 3 done.
 
 Needs T020.
 
-- [ ] T034 [sonnet] [US3] Copy the picked family's WOFF2 files (regular, italic, semibold or bold;
+- [x] T034 [sonnet] [US3] Copy the picked family's WOFF2 files (regular, italic, semibold or bold;
       Latin subset) and its `OFL.txt` from `docs/design/design-system/serif/fonts/<family>/` to
       `apps/web/public/fonts/<family>/`. Write `apps/web/app/styles/fonts.css` with `@font-face`
       rules (`font-display: swap`, `unicode-range` for the subset, `src` on `/fonts/` only). Import
       it in `app.css`. Set `--font-serif` to the family, then the system serif stack. Preload the
       regular file in `apps/web/app/root.tsx` `links`. **Done:** `/play/fixtures/<name>` loads the
       serif from `/fonts/` on the app's origin.
-- [ ] T035 [haiku] [US3] Create `apps/web/test/fonts.test.mjs`. Assert: every `@font-face` `src`
+- [x] T035 [haiku] [US3] Create `apps/web/test/fonts.test.mjs`. Assert: every `@font-face` `src`
       starts with `/fonts/`; no `http:` or `https:` URL appears in any CSS under `apps/web/app/`;
       `OFL.txt` sits beside the files; total serif bytes ≤ 200 KB; `root.tsx` preloads one file
       under `/fonts/`. **Done:** the test passes.
-- [ ] T036 [haiku] [US3] Re-run `render-states.mjs` with the serif. Commit the new shots and
+- [x] T036 [haiku] [US3] Re-run `render-states.mjs` with the serif. Commit the new shots and
       `states.json`. **Done:** zero cross-origin requests; gaps still ≥ 10px.
 
 ## Phase 10: Final visual review
