@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T23:03:00Z'
+updated_date: '2026-12-09T23:04:00Z'
 labels:
   - design
   - ui
@@ -147,4 +147,11 @@ T017 (Phase 3 outcome): raster fallback shipped, SVG retired at runtime. M2 conf
 spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundational — tokens, materials, type tokens: 5/5 · US5 — texture gates, cross-engine, performance: 7/7 · US3 — serif checkpoint: 0/3 · US1 — the stream in B5b materials: 5/5 · US2 — book surfaces: 3/3 · US4 — entity links and possessives: 3/3 · Specimen route and state shots (Gate 4): 0/2 · US3 — the serif ships: 0/3 · Final visual review: 0/1 · Records and the Design System artifact: 0/4 · Close: 0/2
 
 Hosted-dev redeployed at 0d93a75d (Phases 1-3 and 5-7, raster tiles and seam fix), on the operator's instruction to deploy once the seam fix landed. deploy-dev exit 0; /health ok, commit 0d93a75d. A texture tile is served at /textures/*.webp (200 image/webp).
+
+T018: three serif candidates picked from the R17 longlist.
+- Source Serif 4: github.com/adobe-fonts/source-serif, licence file LICENSE.md, OFL-1.1. A text face with optical sizes and the most neutral of the three.
+- Literata: github.com/googlefonts/literata, OFL.txt. Designed for long-form e-reading.
+- Crimson Pro: github.com/Fonthausen/CrimsonPro, OFL.txt. An old-style book face, the most 'sourcebook' of the three.
+Passed over: Alegreya (calligraphic, busy at 16.5px), Spectral (light colour on dark parchment), EB Garamond (small x-height at 16.5px), Newsreader (close to Source Serif, which covers that niche).
+Operator go to download (2026-12-09, 'Yes, download'), given on the T018 checkpoint question. T019 verifies each licence at its upstream file and drops any that is not OFL-1.1.
 <!-- SECTION:NOTES:END -->
