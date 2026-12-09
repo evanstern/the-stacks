@@ -61,6 +61,32 @@ function citationLabel(n: number, citation: Citation): string {
   return `Citation ${n}: ${citation.book}${section}`;
 }
 
+/** The citation marker (spec 142 T026): a stone chip, numeral in mono and rubric. */
+export function CitationMarker({
+  n,
+  citation,
+  pressed,
+  onClick,
+}: {
+  n: number;
+  citation: Citation;
+  pressed: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={citationLabel(n, citation)}
+      aria-pressed={pressed}
+      title={citation.quote}
+      className="citation stone-chip mx-0.5 px-1 text-xs aria-pressed:outline aria-pressed:outline-1 aria-pressed:outline-[var(--rubric)]"
+    >
+      <span className="font-mono text-[var(--rubric)]">[{n}]</span>
+    </button>
+  );
+}
+
 function TurnView({
   turn,
   openN,
@@ -83,25 +109,21 @@ function TurnView({
           <p>{turn.message}</p>
         </div>
       ) : (
-        <div className="rounded-2xl bg-card px-3 py-2 text-sm">
+        <div className="rounded-2xl bg-card px-3 py-2 font-serif text-sm">
           <p className="whitespace-pre-wrap">
             {turn.parts.map((part, index) =>
               part.type === "text" ? (
                 // biome-ignore lint/suspicious/noArrayIndexKey: parts are append-only within a turn; index is stable.
                 <span key={index}>{part.text}</span>
               ) : (
-                <button
+                <CitationMarker
                   // biome-ignore lint/suspicious/noArrayIndexKey: parts are append-only within a turn; index is stable.
                   key={index}
-                  type="button"
+                  n={part.n}
+                  citation={turn.citations[part.n]}
+                  pressed={openN === part.n}
                   onClick={() => onOpenCitation(turn.id, part.n)}
-                  aria-label={citationLabel(part.n, turn.citations[part.n])}
-                  aria-pressed={openN === part.n}
-                  title={turn.citations[part.n].quote}
-                  className="citation mx-0.5 rounded border border-border px-1 text-xs text-primary aria-pressed:bg-accent"
-                >
-                  [{part.n}]
-                </button>
+                />
               ),
             )}
             {turn.state === "streaming" && (
@@ -150,6 +172,57 @@ function TurnView({
 }
 
 /**
+ * The source card (spec 142 T026): stone with end caps for a stat block,
+ * fibre parchment for every other kind. The breadcrumb is book and section
+ * only; the citation carries no page number (research R10).
+ */
+export function SourceCard({
+  citation,
+  markRef,
+}: {
+  citation: Citation;
+  markRef?: React.Ref<HTMLElement>;
+}) {
+  const parts = splitPassage(citation.passage.text, citation.quoteInPassage);
+  const stone = citation.passage.kind === "statBlock";
+  const crumb = [citation.book, ...citation.section].join(" › ");
+  return (
+    <div
+      data-source-card={stone ? "stone" : "parchment"}
+      className={cn(
+        "flex flex-col gap-2 text-sm",
+        stone ? "stone end-caps" : "parchment-fibre",
+      )}
+    >
+      <p
+        data-breadcrumb
+        className={cn(
+          "-mx-2 px-2 py-1 text-xs font-semibold",
+          stone ? "bg-[var(--stone-cell)]" : "bg-[var(--cell)]",
+        )}
+      >
+        {crumb}
+      </p>
+      <span className="stone-chip w-fit px-1.5 text-[11px] uppercase tracking-wide">
+        {kindLabel(citation.passage.kind)}
+      </span>
+      <p
+        className={cn(
+          "whitespace-pre-wrap",
+          citation.passage.kind === "table" ? "font-mono" : "font-serif",
+        )}
+      >
+        {parts[0]}
+        <mark ref={markRef} className="bg-mark text-mark-foreground">
+          {parts[1]}
+        </mark>
+        {parts[2]}
+      </p>
+    </div>
+  );
+}
+
+/**
  * The source pane (plan D11, FR-033-FR-035): book, section breadcrumb,
  * kind label, and the passage with the quote in a `<mark>`, scrolled into
  * view. Desktop-collapsible; on `narrow:` its visibility instead follows
@@ -175,15 +248,11 @@ function SourcePane({
     markRef.current?.scrollIntoView({ block: "nearest" });
   }, [citation]);
 
-  const parts = citation
-    ? splitPassage(citation.passage.text, citation.quoteInPassage)
-    : null;
-
   return (
     <aside
       aria-label="Source"
       className={cn(
-        "flex w-80 shrink-0 flex-col gap-2 border-l border-border pl-4 narrow:w-full narrow:border-t narrow:border-l-0 narrow:pt-4 narrow:pl-0",
+        "flex w-80 shrink-0 flex-col gap-3 border-l border-border pl-4 narrow:w-full narrow:border-t narrow:border-l-0 narrow:pt-4 narrow:pl-0",
         mobileHidden && "narrow:hidden",
       )}
     >
@@ -196,7 +265,9 @@ function SourcePane({
         Back to answer
       </button>
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold">Source passage</h2>
+        <h2 className="section-heading text-sm font-semibold">
+          Source passage
+        </h2>
         <button
           type="button"
           onClick={onToggleCollapse}
@@ -217,34 +288,12 @@ function SourcePane({
       <div
         id="source-body"
         className={cn(
-          "flex flex-col gap-1 text-sm",
+          "flex flex-col gap-3 text-sm",
           collapsed && "hidden narrow:flex",
         )}
       >
-        {citation && parts ? (
-          <>
-            <p className="font-semibold">{citation.book}</p>
-            {citation.section.length > 0 && (
-              <p className="text-xs text-muted-foreground">
-                {citation.section.join(" › ")}
-              </p>
-            )}
-            <p className="text-xs text-muted-foreground">
-              {kindLabel(citation.passage.kind)}
-            </p>
-            <p
-              className={cn(
-                "whitespace-pre-wrap",
-                citation.passage.kind === "table" && "font-mono",
-              )}
-            >
-              {parts[0]}
-              <mark ref={markRef} className="bg-mark text-mark-foreground">
-                {parts[1]}
-              </mark>
-              {parts[2]}
-            </p>
-          </>
+        {citation ? (
+          <SourceCard citation={citation} markRef={markRef} />
         ) : (
           <p className="text-muted-foreground">No citation selected.</p>
         )}
