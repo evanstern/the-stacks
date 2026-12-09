@@ -41,7 +41,7 @@ Spec: specs/142-design-system
 - [x] #14 Spec phase: US3 — the serif ships
 - [x] #15 Spec phase: Final visual review
 - [x] #16 Spec phase: Records and the Design System artifact
-- [ ] #17 Spec phase: Close
+- [x] #17 Spec phase: Close
 <!-- AC:END -->
 
 ## Definition of Done
