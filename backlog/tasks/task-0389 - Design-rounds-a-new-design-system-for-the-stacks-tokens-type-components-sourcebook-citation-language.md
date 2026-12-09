@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T21:27:00Z'
+updated_date: '2026-12-09T21:29:00Z'
 labels:
   - design
   - ui
@@ -137,4 +137,6 @@ Operator rulings 2026-12-09 (T016 / R16):
 2. Dark stone ceiling in Firefox: halve stone's noise colour SD (.02,.03,.05 -> .01,.015,.025). The probe passed this in all three engines. Raising ceil-stone was declined.
 3. Keep dark fibre 1.2 and dark page .55->.4. Original strengths leave the page with no margin unless it is lossless (M4, 544 KB), which was not chosen.
 Probe: ~/.cache/stacks-sweep/t0389/probe/. Operator go on the hosted-dev deploy of b1645490 (same two commands, announced).
+
+Hosted-dev redeployed at b1645490 (Phases 1, 2 and 5-7). deploy-dev exit 0; /health ok, commit b1645490.
 <!-- SECTION:NOTES:END -->
