@@ -1,6 +1,7 @@
 # Decision: chat UI and Library layout (TASK-0028 design rounds)
 
 - **Status:** accepted by the operator, 2026-09-29
+- Amended 2026-12 by TASK-0389 (spec 142)
 - **Task:** TASK-0028 (Chat UI: streaming answers and clickable citations)
 - **Follow-up cards:** TASK-0038 (library management), TASK-0039 (chat sessions)
 - **Stack:** doc-0003 / decision-0008 (React Router 8 SSR, Tailwind v4, shadcn/ui), landed by TASK-0040 before this task's build. Amended 2026-09-29; the visual direction is unchanged.
@@ -54,6 +55,7 @@
 ## Modifications the operator asked for on top of the chosen options
 
 1. **Palette: Daylight in both modes.**
+   - B5b (`docs/design/design-system/decision.md`) supersedes Daylight.
    - Light mode accent: teal `#0f6f63`. Dark mode accent: `#4fd1c0`.
    - Every colour is a CSS custom property on `:root`, redefined for `prefers-color-scheme: dark` and for the `[data-theme]` overrides.
    - All text meets WCAG AA contrast.
@@ -129,7 +131,7 @@ These routes do not ship in TASK-0028. The contracts on main (`ask-sse`, `http-i
   - `POST /library/ask` is read with a fetch stream reader;
   - `POST /library/uploads` uses XHR, for progress only;
   - `GET /library/jobs` is polled every 1–2 seconds while a job is queued or running.
-- **Constitution IX.** The app stays self-hostable: no CDN, no webfonts, the `system-ui` font stack, and locally bundled SVG icons.
+- **Constitution IX.** The app stays self-hostable: no CDN; one bundled OFL serif for story text (TASK-0389 OQ1); sans and mono stay system stacks, and locally bundled SVG icons.
 - **Stack.** doc-0003: React Router 8 framework mode with SSR by default; Tailwind v4; shadcn/ui copied into `apps/web`. Express the Daylight palette as Tailwind v4 theme tokens (CSS custom properties) with light and dark values. Loaders reach server data through the load context in `packages/shared`, never the app's own HTTP API and never `apps/server` imports.
 - **Rendering split.**
   - SSR the Library page and the shell: books and jobs load in the loader, so first paint shows real status.

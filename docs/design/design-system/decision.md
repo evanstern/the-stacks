@@ -194,15 +194,15 @@ The operator ruled OQ1-OQ3 on 2026-12-09, by question card.
 
 OQ1-OQ3 are ruled (see "Rulings" in section 5). These questions stay open. Each is stated without an answer.
 
-1. Inline SVG noise, or pre-rendered bundled texture images. What does rendering cost on long streams.
-2. Texture under forced-colors and high-contrast mode. It should drop.
-3. Windows wider than 2048px, where the fixed page tile can repeat.
-4. Stone at 390px. The party and turn-order panels are hidden there. Only the status strip and mini-strip carry stone, with chips and stat blocks inline. Whether that is enough stone at 390px is open.
-5. How to bind an entity link to its possessive ("Snag's") so a line break cannot split them. Round 1 noted this.
-6. The SRD Cover table data bug. In `packages/srd` `rule.json`, the Three-Quarters row is split in two. This is a separate defect, not a design question.
-7. **Which OFL serif.** The operator ruled "bundle one" but did not choose which. Every approved mockup rendered a system serif. The spec must include an operator checkpoint that shows 2-3 candidates in B5b before any font ships.
-8. **Page numbers.** Mockup breadcrumbs show "p. 15" and "p. 290". The app's citation model has a book and section breadcrumb and no page number (research.md section 1). The spec must not invent page numbers. Treat them as a mockup artifact unless the ingest adds them.
-9. **Cross-engine rendering.** Every render so far is Chromium (Brave). Check the SVG noise and the fixed page background in WebKit and Gecko. Bundled raster textures are the fallback.
-10. **Scripted measurement.** Texture floors and ceilings are hand-measured constants. The spec should make the measurement a script, so that "AA checked by script" stays true.
-11. **Stacked source cards.** At 1280px in state 7, the parchment table card and the stone stat-block card abut with no gap between the two materials.
-12. **Superseded decisions to amend.** `docs/design/chat-ui/decision.md` holds the Daylight palette and the "no webfonts" line. The current constitution (3.0.0, `.specify/memory/constitution.md`) has no font rule. The webfont line lives in the chat-ui decision.
+1. Inline SVG noise, or pre-rendered bundled texture images. What does rendering cost on long streams. Resolved: research R16 as amended; the raster tiles shipped (T016), by operator ruling 2026-12-09.
+2. Texture under forced-colors and high-contrast mode. It should drop. Resolved: the accessibility drop in `specs/142-design-system/contracts/materials.md` (FR-015), measured at 0 by Gate 1.
+3. Windows wider than 2048px, where the fixed page tile can repeat. Resolved: FR-016 sets `background-size: max(2048px, 100vw, 100vh)`; Gate 1 wide entries check it (`specs/142-design-system/contracts/texture-gates.md`).
+4. Stone at 390px. The party and turn-order panels are hidden there. Only the status strip and mini-strip carry stone, with chips and stat blocks inline. Whether that is enough stone at 390px is open. Resolved: OQ-B ruling in §5 (2026-12-09), enough as built.
+5. How to bind an entity link to its possessive ("Snag's") so a line break cannot split them. Round 1 noted this. Resolved: FR-027 in `specs/142-design-system/spec.md`, implemented by T030.
+6. The SRD Cover table data bug. In `packages/srd` `rule.json`, the Three-Quarters row is split in two. This is a separate defect, not a design question. Resolved: follow-up card (T040).
+7. **Which OFL serif.** The operator ruled "bundle one" but did not choose which. Every approved mockup rendered a system serif. The spec must include an operator checkpoint that shows 2-3 candidates in B5b before any font ships. Resolved: OQ4 in §5, Literata.
+8. **Page numbers.** Mockup breadcrumbs show "p. 15" and "p. 290". The app's citation model has a book and section breadcrumb and no page number (research.md section 1). The spec must not invent page numbers. Treat them as a mockup artifact unless the ingest adds them. Resolved: research R10; no page numbers rendered; the T027 test.
+9. **Cross-engine rendering.** Every render so far is Chromium (Brave). Check the SVG noise and the fixed page background in WebKit and Gecko. Bundled raster textures are the fallback. Resolved: Gate 2, `docs/design/design-system/build/cross-engine.md`.
+10. **Scripted measurement.** Texture floors and ceilings are hand-measured constants. The spec should make the measurement a script, so that "AA checked by script" stays true. Resolved: Gate 1 `apps/web/scripts/measure-textures.mjs` and `apps/web/test/textures.test.mjs`.
+11. **Stacked source cards.** At 1280px in state 7, the parchment table card and the stone stat-block card abut with no gap between the two materials. Resolved: the 10px gap rule (FR-017), verified by Gate 4 `states.json`.
+12. **Superseded decisions to amend.** `docs/design/chat-ui/decision.md` holds the Daylight palette and the "no webfonts" line. The current constitution (3.0.0, `.specify/memory/constitution.md`) has no font rule. The webfont line lives in the chat-ui decision. Resolved: T038 amended `docs/design/chat-ui/decision.md` (status line, B5b pointer, font clause); the font rule is OQ1 and FR-018 and FR-024.
