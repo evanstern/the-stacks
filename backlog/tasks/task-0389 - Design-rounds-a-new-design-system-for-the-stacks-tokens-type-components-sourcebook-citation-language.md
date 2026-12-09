@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T23:04:00Z'
+updated_date: '2026-12-09T23:05:00Z'
 labels:
   - design
   - ui
@@ -156,4 +156,6 @@ Passed over: Alegreya (calligraphic, busy at 16.5px), Spectral (light colour on 
 Operator go to download (2026-12-09, 'Yes, download'), given on the T018 checkpoint question. T019 verifies each licence at its upstream file and drops any that is not OFL-1.1.
 
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+
+T019 landed bd622ce4: serif/index.html lists Source Serif 4 (71 KB), Literata (102 KB) and Crimson Pro (79 KB), each OFL-1.1 and verified at upstream. No other-origin requests. Awaiting the operator pick (T020).
 <!-- SECTION:NOTES:END -->
