@@ -1,5 +1,17 @@
 import { useId, useState } from "react";
+import { EntityLink } from "~/components/entity-link";
 import { type GlossaryEntry, matchNouns } from "../glossary.ts";
+
+/** The possessive that trails a noun: `'s`, `’s`, or a bare apostrophe after a final s (FR-027). */
+function suffixLength(text: string, end: number): number {
+  const c = text[end];
+  if (c !== "'" && c !== "’") return 0;
+  if (text[end + 1] === "s" && !/[\p{L}\p{N}_]/u.test(text[end + 2] ?? ""))
+    return 2;
+  if (text[end - 1] === "s" && !/[\p{L}\p{N}_]/u.test(text[end + 1] ?? ""))
+    return 1;
+  return 0;
+}
 
 /**
  * Text with glossary names as buttons (FR-018). A click opens an inline expansion of the
@@ -27,15 +39,28 @@ export function NounText({
     const { entry } = span;
     parts.push(
       <span key={`${span.start}`}>
-        <button
-          type="button"
-          className="underline decoration-dotted underline-offset-2"
-          aria-expanded={open === i}
-          aria-controls={id}
-          onClick={() => setOpen(open === i ? null : i)}
-        >
-          {text.slice(span.start, span.end)}
-        </button>
+        <span className="whitespace-nowrap">
+          {entry.kind === "monster" ? (
+            <EntityLink
+              kind="monster"
+              name={text.slice(span.start, span.end)}
+              aria-expanded={open === i}
+              aria-controls={id}
+              onClick={() => setOpen(open === i ? null : i)}
+            />
+          ) : (
+            <button
+              type="button"
+              className="underline decoration-dotted underline-offset-2"
+              aria-expanded={open === i}
+              aria-controls={id}
+              onClick={() => setOpen(open === i ? null : i)}
+            >
+              {text.slice(span.start, span.end)}
+            </button>
+          )}
+          {text.slice(span.end, span.end + suffixLength(text, span.end))}
+        </span>
         {open === i && (
           <span
             id={id}
@@ -73,7 +98,7 @@ export function NounText({
         )}
       </span>,
     );
-    at = span.end;
+    at = span.end + suffixLength(text, span.end);
   });
   if (at < text.length) parts.push(text.slice(at));
   return <>{parts}</>;
