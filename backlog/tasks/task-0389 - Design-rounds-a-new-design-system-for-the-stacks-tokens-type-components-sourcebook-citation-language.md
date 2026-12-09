@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T22:00:00Z'
+updated_date: '2026-12-09T23:01:00Z'
 labels:
   - design
   - ui
@@ -141,4 +141,6 @@ Probe: ~/.cache/stacks-sweep/t0389/probe/. Operator go on the hosted-dev deploy 
 Hosted-dev redeployed at b1645490 (Phases 1, 2 and 5-7). deploy-dev exit 0; /health ok, commit b1645490.
 
 T016 implemented in M2 config (3a5b29fa, 228e0baa; re-measure 1b3ed48d; T013 4039e846; perf 0654ed31; cross-engine 5fdaefe8; R16 and contracts amended 2c7c5c2d). Total 302,054 B. Gates 1, 2 and 3 pass in Chromium, WebKit and Firefox, and Firefox dark stone passes after halving the noise colour. WebKit 390@2 absolute bar waived because the control also misses; deltas pass. Defect found: the tiles do not wrap seamlessly, with a 2-5 level step at each 1024 boundary, visible as a grid in materials wider than 1024px. It comes from the SVG filter region, not the raster. Orchestrator ruling: source bug, fix it and add a seam gate; no look change. Same agent, same dispatch.
+
+T017 (Phase 3 outcome): raster fallback shipped, SVG retired at runtime. M2 config per operator ruling. 16 WebP tiles, 380,714 B against the 600 KB budget. Opaque tiles moved from q70 to q100: lossy q70 left a 1-2 level wrap step at the tile edge, and q100 stays within budget. That is an orchestrator call within the ruling's intent; T037 shows it. Seam fix b77dd483: the SVG filter region is pinned to the tile so stitchTiles wraps on the tile period. A new seam gate fails CI if any tile's wrap step exceeds max(1 level, 2x adjacent). Before the fix the wrap step was 2-5 levels; after it, 0.1-0.6 on the opaque tiles. Gate 1 passes in Chromium, WebKit and Firefox; dark stone in all three is at most #2e3235 against #2e3236 after the noise-colour halving. Gate 2 passes, with the WebKit page std ratio at 1.000. Gate 3 passes; WebKit load fell from +687 ms to +16 ms, and Firefox's from +366 ms to +17 ms. Strength changes under Gate 1's failure rule: dark fibre 1.5 to 1.2 and dark page .55 to .4. The stone noise colour SD was halved by operator ruling. Commits: 3a5b29fa 228e0baa 1b3ed48d 4039e846 0654ed31 5fdaefe8 2c7c5c2d 9004d87a b77dd483 75ac0f7e c5e01be3 647e2798 91bf1fcb.
 <!-- SECTION:NOTES:END -->
