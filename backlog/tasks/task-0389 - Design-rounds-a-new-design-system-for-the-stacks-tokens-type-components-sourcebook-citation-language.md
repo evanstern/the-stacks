@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T18:52:00Z'
+updated_date: '2026-12-09T18:58:00Z'
 labels:
   - design
   - ui
@@ -124,4 +124,7 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 T016 first run stopped on the 600 KB budget: lossless-alpha WebP at 1x and 2x totals 22-30 MB. It committed nothing. A byte probe (opaque tiles, reduced render size, 1x only) is running before the operator rules on R16. Operator go (2026-12-09) to run Phases 5-7 alongside Phase 3; three parallel lanes, owning disjoint files. T030 and the noun-text half of T031 are dispatched after T024 and T029 land.
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Phase 5 landed (T021 3da41375, T022 db6fd3a6, T023 ecef676c, T024 27a241da, T025 aea18b1d + 45cd022e), ci:check green. Notes: T022 added an optional npcSay flag to the talk TranscriptItem in view-model.ts. T024 renders facts one per line. TurnOrder gained an embedded prop so stone does not nest in stone. Phase 6 landed (T026 + T027 3ec3a5ce, T028 52d7febb); SheetTitle carries .section-heading for every panel. T029 landed 57111345. T030 dispatched.
 <!-- SECTION:NOTES:END -->
