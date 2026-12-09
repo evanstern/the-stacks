@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T17:17:00Z'
+updated_date: '2026-12-09T17:18:00Z'
 labels:
   - design
   - ui
@@ -102,4 +102,6 @@ Operator (2026-12-09): "When done, please ensure we create the actual design sys
 Dispatch: tier=haiku pinned=cc/claude-haiku-5-5 served=claude-haiku-5-5
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Phase 1: T002 (0a72c9c9, playwright 1.65.2), T003 (3c08f8dc, Node generator; Python half-even rounding reproduced), T004 (75e48de4). ci:check failed only on biome format errors in texture-gen.mjs and textures.css. The 18 other lint findings are warnings that predate this work. T005 dispatched with the format fix. Playwright browsers installing (T001 go).
+
+spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundational — tokens, materials, type tokens: 0/5 · US5 — texture gates, cross-engine, performance: 0/7 · US3 — serif checkpoint: 0/3 · US1 — the stream in B5b materials: 0/5 · US2 — book surfaces: 0/3 · US4 — entity links and possessives: 0/3 · Specimen route and state shots (Gate 4): 0/2 · US3 — the serif ships: 0/3 · Final visual review: 0/1 · Records and the Design System artifact: 0/4 · Close: 0/2
 <!-- SECTION:NOTES:END -->
