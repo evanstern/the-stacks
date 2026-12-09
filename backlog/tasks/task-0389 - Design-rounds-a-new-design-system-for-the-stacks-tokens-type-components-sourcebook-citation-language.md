@@ -172,4 +172,6 @@ T041: Design System artifact updated to version 1796858535-4679 (https://claude.
 
 T042: wiki re-ground 57b6c95f. Notes re-verified: chat-ui, play-route, party-panel, turn-floor, react-router-app, client-identity, srd-data, ddb-parser. New note: design-system. Freshness: OK, 68 notes fresh.
 T043: pnpm ci:check green. Spec-bridge gate green. Dispatch lines are recorded per dispatch. The tiers check (tiers.mjs --check) exits 1, reporting all four agents 'replaced'. This failure predates the branch: main fails it identically, and the branch does not touch .claude/. Left for the operator: regenerating the agent definitions requires a session restart.
+
+spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundational — tokens, materials, type tokens: 5/5 · US5 — texture gates, cross-engine, performance: 7/7 · US3 — serif checkpoint: 3/3 · US1 — the stream in B5b materials: 5/5 · US2 — book surfaces: 3/3 · US4 — entity links and possessives: 3/3 · Specimen route and state shots (Gate 4): 2/2 · US3 — the serif ships: 3/3 · Final visual review: 1/1 · Records and the Design System artifact: 4/4 · Close: 2/2. All spec tasks complete; the Done flip is held until the PR merges. The branch is local only: this session has no GitHub connector to push or open the PR.
 <!-- SECTION:NOTES:END -->
