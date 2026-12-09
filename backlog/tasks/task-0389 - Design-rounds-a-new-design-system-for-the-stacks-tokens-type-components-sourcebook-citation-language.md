@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T16:49:00Z'
+updated_date: '2026-12-09T17:09:00Z'
 labels:
   - design
   - ui
@@ -75,4 +75,7 @@ Advisor: phase=design-pre-spec served=unreported outcome=adopted
 (The advisor tool returns no model id, so served is unreported rather than guessed.) Findings adopted: (1) decision.md rejection reasons for A, C, B5a and B5c were stated risks, not operator reasons; relabelled. (2) The dark contrast worst case is the texture's lightest point; ceil-* added to the check. (3) Every B5b state shot in both themes, at full resolution (8a7d8f6e). This found light stone p0.5 at #c2c8ce, under the floor; texture weakened, now #c7ccd2. (4) Serif choice deferred to an operator checkpoint in the spec. Next: claim spec 142 (origin/main fetched; highest is 141); spec authoring at the opus-implementer tier needs an operator checkpoint first.
 
 Operator checkpoint (2026-12-09): spec authoring escalated to opus-implementer tier — operator: "Yes, use Opus". Spec number 142 claimed (origin/main highest 141 at fetch).
+
+Dispatch: tier=opus pinned=cc/claude-opus-5-5[1m] served=claude-opus-5-5
+Spec 142 authored (d77c1221, ae9f2c02): specs/142-design-system/ — 5 user stories, 12 phases, 43 tasks. Operator checkpoints: T001 (Playwright browser download), T018 (serif candidate download), T020 (serif pick, OQ4), T037 (final visual review; rules OQ-A dark surfaces 1.37:1 vs page, OQ-B stone at 390, OQ-C person nouns without hue).
 <!-- SECTION:NOTES:END -->
