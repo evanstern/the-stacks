@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T07:51:00Z'
+updated_date: '2026-12-09T07:56:00Z'
 labels:
   - design
   - ui
@@ -53,4 +53,6 @@ Round 1 selection (operator, 2026-12-09): "I like B -- Ledger most. I would like
 
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Round 2 (c0d038ed, docs/design/design-system/round-2/index.html; served at http://localhost:8389/design-system/round-2/index.html). Responds to the round-1 selection: parchment now encodes the world and the books (narration, room blocks, citations and source cards, party panels, status strip, noun stat blocks) while paper stays the table and the engine (talk, rolls, confirm, composer). Axis: parchment intensity. B2a Vellum #f6efdf flat tint (risk: reads as warm cards). B2b Parchment #efe3c6 with a 2px accent page-edge rule (risk: busy when stacked). B2c Ground: parchment page, paper cards for table rows (risk: closest to Folio, rows look pasted on). Contrast fails 0. Asked of the operator: pick a variant or hybrid; OQ1-OQ3 still open.
+
+Round 2 feedback (operator, 2026-12-09): "I'm not seeing anything that looks like parchment" (pane was in system dark mode; dark parchment #2a241b was ~1.1:1 on the page, a palette defect). Then: "give a look at how D&D beyond handles their 'parchment'. I'd like something more akin to that." Findings in research.md section 5 (dabce471). Operator approved round 3: "Yes, build round 3" — framed, lifted, grained parchment objects on a near-white page, lamplit dark mode, variants of frame and grain strength.
 <!-- SECTION:NOTES:END -->
