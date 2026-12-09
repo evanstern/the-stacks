@@ -277,7 +277,7 @@ Needs T020.
       - structured table and stat-block rendering of passage text (research R12);
       - a roll row "why" grid with a rule citation chip (research R12).
       **Done:** four card ids are in the TASK-0389 notes.
-- [ ] T041 [orchestrator] Update the Design System artifact
+- [x] T041 [orchestrator] Update the Design System artifact
       (https://claude.ai/artifact/NZP2fCE3fPZPK2hz5mRWQA, slug
       `ae9549c1-2b50-4e12-ad3e-bc8c81de2093`) with the artifact tools. Include: the token tables
       from `contracts/tokens.md` with values read from `palettes.json`; the four grounds and the
