@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T17:11:00Z'
+updated_date: '2026-12-09T17:12:00Z'
 labels:
   - design
   - ui
@@ -96,4 +96,6 @@ Spec 142 authored (d77c1221, ae9f2c02): specs/142-design-system/ — 5 user stor
 Spec 142 linked (spec-bridge:link): Spec marker on the description, 12 phase ACs seeded; gate check ok. AC #4 (Design System artifact) waits on spec task T041, after the serif pick and the final review. Next: implementation per specs/142-design-system/tasks.md, starting with T001 (operator go to download Playwright's browsers).
 
 T001 operator go (2026-12-09): "Yes, download" — Playwright browser builds (chromium, webkit, firefox) from Playwright's download host, roughly 300-400 MB total, installed after T002 adds the dependency.
+
+Operator (2026-12-09): "When done, please ensure we create the actual design system for Claude for the-stacks." Plan: after Phase 1 lands, publish a first full version of the Design System artifact (AC #4, T041) from decision.md and round-5 tokens. Story serif is the system serif for now. T041 updates it again after T020 (serif pick) and T037 (final review).
 <!-- SECTION:NOTES:END -->
