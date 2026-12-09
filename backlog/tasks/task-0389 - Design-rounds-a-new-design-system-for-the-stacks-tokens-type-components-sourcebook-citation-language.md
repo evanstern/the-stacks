@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T23:06:00Z'
+updated_date: '2026-12-09T23:20:00Z'
 labels:
   - design
   - ui
@@ -163,4 +163,6 @@ T020: operator picked Literata (2026-12-09, question card). Recorded as OQ4 in d
 
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Phases 9 and 8 are in one dispatch: T034 ships Literata, then T035, T032, T033 and T036. T035 and T036 are tagged haiku but folded into the sonnet dispatch, since they depend on T034 and T033 in the same run.
+
+T037: operator signed off the built look (2026-12-09). OQ-A: accept, amend the 1.5:1 rule; dark materials separate by frame, shadow and caps (p50 parchment 1.39:1, stone 1.21:1). OQ-B: stone at 390px is enough as built. OQ-C: person nouns stay plain. Recorded in decision.md §5. No change was requested, so no follow-up cards.
 <!-- SECTION:NOTES:END -->
