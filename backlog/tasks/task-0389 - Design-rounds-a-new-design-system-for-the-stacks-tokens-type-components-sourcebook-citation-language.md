@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T16:40:00Z'
+updated_date: '2026-12-09T16:46:00Z'
 labels:
   - design
   - ui
@@ -69,4 +69,8 @@ Round 5 selection (operator, 2026-12-09): "B5b — Mechanics". B5a and B5c not c
 
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 OQ rulings (operator, 2026-12-09, question card): OQ1 bundle one self-hosted OFL serif (no CDN; amends no-webfont); OQ2 keep six entity hues plus glyphs; OQ3 one house style, no per-book hooks. Decision record 3a82971c, amended with rulings.
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Advisor: phase=design-pre-spec served=unreported outcome=adopted
+(The advisor tool returns no model id, so served is unreported rather than guessed.) Findings adopted: (1) decision.md rejection reasons for A, C, B5a and B5c were stated risks, not operator reasons; relabelled. (2) The dark contrast worst case is the texture's lightest point; ceil-* added to the check. (3) Every B5b state shot in both themes, at full resolution (8a7d8f6e). This found light stone p0.5 at #c2c8ce, under the floor; texture weakened, now #c7ccd2. (4) Serif choice deferred to an operator checkpoint in the spec. Next: claim spec 142 (origin/main fetched; highest is 141); spec authoring at the opus-implementer tier needs an operator checkpoint first.
 <!-- SECTION:NOTES:END -->
