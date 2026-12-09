@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T17:34:00Z'
+updated_date: '2026-12-09T18:01:00Z'
 labels:
   - design
   - ui
@@ -113,4 +113,6 @@ spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundation
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Phase 2 done: T006 309cb8e8, T010 a8c73933 (folded into the T006 dispatch because both edit app.css), T009 437c1e1e, T007 93d71a43, T008 c253e358 (437 contrast pairs, 0 failures). ci:check green.
+
+Hosted-dev deploy (operator go on both exact commands, 2026-12-09): branch shipped to vm-104 as a git bundle (~/task-0389.bundle), checked out in ~/deploy-task-0389 (a clone of the runner checkout, which was only read). deploy-dev.mjs deploy 882e6613 --allow-stale exited 0. /health reports commit 882e6613, status ok. Drift reports until the next main deploy; a merge to main will deploy over it. Clean up ~/task-0389.bundle and ~/deploy-task-0389 on vm-104 after merge, with a fresh go.
 <!-- SECTION:NOTES:END -->
