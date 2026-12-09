@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T18:58:00Z'
+updated_date: '2026-12-09T19:03:00Z'
 labels:
   - design
   - ui
@@ -34,7 +34,7 @@ Spec: specs/142-design-system
 - [x] #7 Spec phase: Foundational — tokens, materials, type tokens
 - [ ] #8 Spec phase: US5 — texture gates, cross-engine, performance
 - [ ] #9 Spec phase: US3 — serif checkpoint
-- [ ] #10 Spec phase: US1 — the stream in B5b materials
+- [x] #10 Spec phase: US1 — the stream in B5b materials
 - [ ] #11 Spec phase: US2 — book surfaces
 - [ ] #12 Spec phase: US4 — entity links and possessives
 - [ ] #13 Spec phase: Specimen route and state shots (Gate 4)
