@@ -39,12 +39,15 @@ export function NounText({
         {open === i && (
           <span
             id={id}
-            className="ml-1 rounded border border-border bg-muted px-1 text-xs text-muted-foreground"
+            className="stone end-caps my-2 block max-w-[520px] font-sans text-sm"
           >
-            {entry.facts.join("; ")}
+            {entry.facts.map((fact) => (
+              <span key={fact} className="block">
+                {fact}
+              </span>
+            ))}
             {draft && entry.kind !== "character" && (
-              <>
-                {" "}
+              <span className="mt-1 block">
                 <button
                   type="button"
                   className="underline"
@@ -64,7 +67,7 @@ export function NounText({
                     </button>
                   </>
                 )}
-              </>
+              </span>
             )}
           </span>
         )}
