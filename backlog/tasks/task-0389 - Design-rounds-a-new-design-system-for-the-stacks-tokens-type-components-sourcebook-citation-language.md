@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T18:31:00Z'
+updated_date: '2026-12-09T18:52:00Z'
 labels:
   - design
   - ui
@@ -118,4 +118,10 @@ Hosted-dev deploy (operator go on both exact commands, 2026-12-09): branch shipp
 
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Phase 3 first pass (T011 1917601d, T012 3f51259e, T014 69814568, T015 2fa24a52). Gate 1: light floors pass in all engines. Dark fibre weakened 1.5 to 1.2 and dark page .55 to .4 under the failure rule. Dark stone exceeds ceil-stone in Firefox (#2e3438) and WebKit (#283538), and weakening cannot fix it. Gate 3 FAIL: WebKit adds 590-740 ms load and p95 30-51 ms at 1280; Firefox adds ~360 ms load. Gate 2 FAIL: WebKit renders the dark page posterised (std ratio 1.291), stone 1.252. T013 test held outside the tree until Gate 1 passes. Orchestrator ruling: T016's condition is met; dispatching the raster fallback (R16), then re-running Gates 1-3.
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+T016 first run stopped on the 600 KB budget: lossless-alpha WebP at 1x and 2x totals 22-30 MB. It committed nothing. A byte probe (opaque tiles, reduced render size, 1x only) is running before the operator rules on R16. Operator go (2026-12-09) to run Phases 5-7 alongside Phase 3; three parallel lanes, owning disjoint files. T030 and the noun-text half of T031 are dispatched after T024 and T029 land.
 <!-- SECTION:NOTES:END -->
