@@ -22,12 +22,15 @@ export function NounText({
   text,
   glossary,
   draft,
+  defaultOpen = false,
 }: {
   text: string;
   glossary: readonly GlossaryEntry[];
   draft?: (seed: string) => void;
+  /** Open the first noun's expansion on first render (the /design specimen). */
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<number | null>(defaultOpen ? 0 : null);
   const base = useId();
   const spans = matchNouns(text, glossary);
   if (spans.length === 0) return <>{text}</>;
