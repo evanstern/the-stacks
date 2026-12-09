@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T08:02:00Z'
+updated_date: '2026-12-09T15:33:00Z'
 labels:
   - design
   - ui
@@ -58,4 +58,7 @@ Round 2 feedback (operator, 2026-12-09): "I'm not seeing anything that looks lik
 
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Round 3 (2a8b5fd8, docs/design/design-system/round-3/index.html; http://localhost:8389/design-system/round-3/index.html). Responds to the D&D Beyond parchment request: parchment as lifted, framed, grained objects on a near-white page; lamplit dark mode (dark tan 1.55:1 vs page, was 1.1:1). Axis: tan versus stone, and age. B3a Stone: one material, double frame (risk: may read as cards). B3b Sidebar: tan with heavy rules and diamond end caps for the world, stone double frame for books (risk: loud in a long stream). B3c Aged: B3b plus page grain and edge vignette (risk: busiest). Grain-aware contrast check fails 0. Asked: pick a variant; OQ1-OQ3 still open.
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Round 4 (c080253c, http://localhost:8389/design-system/round-4/index.html). Feedback on round 3: no visible noise, drab and flat; Stone borders and colours about right; caps liked but too heavy. Measured cause: round-3 grain varied the ground ~1/255 (SD 0.76). Round 4 keeps B3a Stone and adds tuned SVG texture (SD ~5 light, floor #e1d1b3 vs contrast floor #d8cbae); six light text tokens darkened to pass on it. Caps: 2px muted brown (#8f7a5a light) with 5px diamonds, on room blocks and stat blocks only. Axis: texture amount and placement. B4a Mottled (risk: stained), B4b Fibrous (risk: streaks vs text), B4c Laid adds page texture (risk: busiest; dark page clouds are strong). Back link still reads Round 1 (in body; identity rule). Asked: pick a variant; OQ1-OQ3 still open.
 <!-- SECTION:NOTES:END -->
