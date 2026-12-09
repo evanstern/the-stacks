@@ -289,10 +289,10 @@ Needs T020.
 
 ## Phase 12: Close
 
-- [ ] T042 [sonnet] Run `/grounding-wiki:wiki-update` in the worktree. Expect at least the `chat-ui`,
+- [x] T042 [sonnet] Run `/grounding-wiki:wiki-update` in the worktree. Expect at least the `chat-ui`,
       `play-route` and `party-panel` notes to need re-verification. Re-pin every note whose sources
       changed. **Done:** the wiki freshness check passes on the branch.
-- [ ] T043 [orchestrator] Run `pnpm ci:check`, the tiers check (`tiers.mjs --check`) and the
+- [x] T043 [orchestrator] Run `pnpm ci:check`, the tiers check (`tiers.mjs --check`) and the
       spec-bridge gate. Confirm one `Dispatch:` line per dispatch on the card. Run
       `spec-bridge:sync`. **Done:** all gates green; the card's phase criteria match this file.
 
