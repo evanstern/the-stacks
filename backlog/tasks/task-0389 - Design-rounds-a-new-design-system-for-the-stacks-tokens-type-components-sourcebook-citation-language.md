@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T23:01:00Z'
+updated_date: '2026-12-09T23:03:00Z'
 labels:
   - design
   - ui
@@ -145,4 +145,6 @@ T016 implemented in M2 config (3a5b29fa, 228e0baa; re-measure 1b3ed48d; T013 403
 T017 (Phase 3 outcome): raster fallback shipped, SVG retired at runtime. M2 config per operator ruling. 16 WebP tiles, 380,714 B against the 600 KB budget. Opaque tiles moved from q70 to q100: lossy q70 left a 1-2 level wrap step at the tile edge, and q100 stays within budget. That is an orchestrator call within the ruling's intent; T037 shows it. Seam fix b77dd483: the SVG filter region is pinned to the tile so stitchTiles wraps on the tile period. A new seam gate fails CI if any tile's wrap step exceeds max(1 level, 2x adjacent). Before the fix the wrap step was 2-5 levels; after it, 0.1-0.6 on the opaque tiles. Gate 1 passes in Chromium, WebKit and Firefox; dark stone in all three is at most #2e3235 against #2e3236 after the noise-colour halving. Gate 2 passes, with the WebKit page std ratio at 1.000. Gate 3 passes; WebKit load fell from +687 ms to +16 ms, and Firefox's from +366 ms to +17 ms. Strength changes under Gate 1's failure rule: dark fibre 1.5 to 1.2 and dark page .55 to .4. The stone noise colour SD was halved by operator ruling. Commits: 3a5b29fa 228e0baa 1b3ed48d 4039e846 0654ed31 5fdaefe8 2c7c5c2d 9004d87a b77dd483 75ac0f7e c5e01be3 647e2798 91bf1fcb.
 
 spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundational — tokens, materials, type tokens: 5/5 · US5 — texture gates, cross-engine, performance: 7/7 · US3 — serif checkpoint: 0/3 · US1 — the stream in B5b materials: 5/5 · US2 — book surfaces: 3/3 · US4 — entity links and possessives: 3/3 · Specimen route and state shots (Gate 4): 0/2 · US3 — the serif ships: 0/3 · Final visual review: 0/1 · Records and the Design System artifact: 0/4 · Close: 0/2
+
+Hosted-dev redeployed at 0d93a75d (Phases 1-3 and 5-7, raster tiles and seam fix), on the operator's instruction to deploy once the seam fix landed. deploy-dev exit 0; /health ok, commit 0d93a75d. A texture tile is served at /textures/*.webp (200 image/webp).
 <!-- SECTION:NOTES:END -->
