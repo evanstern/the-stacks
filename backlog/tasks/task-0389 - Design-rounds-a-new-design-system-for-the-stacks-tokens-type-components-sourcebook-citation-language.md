@@ -154,4 +154,6 @@ T018: three serif candidates picked from the R17 longlist.
 - Crimson Pro: github.com/Fonthausen/CrimsonPro, OFL.txt. An old-style book face, the most 'sourcebook' of the three.
 Passed over: Alegreya (calligraphic, busy at 16.5px), Spectral (light colour on dark parchment), EB Garamond (small x-height at 16.5px), Newsreader (close to Source Serif, which covers that niche).
 Operator go to download (2026-12-09, 'Yes, download'), given on the T018 checkpoint question. T019 verifies each licence at its upstream file and drops any that is not OFL-1.1.
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 <!-- SECTION:NOTES:END -->
