@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T23:20:00Z'
+updated_date: '2026-12-09T23:21:00Z'
 labels:
   - design
   - ui
@@ -165,4 +165,6 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Phases 9 and 8 are in one dispatch: T034 ships Literata, then T035, T032, T033 and T036. T035 and T036 are tagged haiku but folded into the sonnet dispatch, since they depend on T034 and T033 in the same run.
 
 T037: operator signed off the built look (2026-12-09). OQ-A: accept, amend the 1.5:1 rule; dark materials separate by frame, shadow and caps (p50 parchment 1.39:1, stone 1.21:1). OQ-B: stone at 390px is enough as built. OQ-C: person nouns stay plain. Recorded in decision.md §5. No change was requested, so no follow-up cards.
+
+T040 follow-up cards: TASK-0390 SRD Cover table row split (bug, next data-fix sweep); TASK-0391 entity links for the other five kinds (trigger: stream names them); TASK-0392 structured table and stat-block passages (trigger: ingest keeps structure); TASK-0393 roll-row why grid with a rule chip (trigger: engine attaches a rule citation).
 <!-- SECTION:NOTES:END -->
