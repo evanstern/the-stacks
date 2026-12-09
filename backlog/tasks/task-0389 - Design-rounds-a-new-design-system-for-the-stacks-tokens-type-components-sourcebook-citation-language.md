@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T17:20:00Z'
+updated_date: '2026-12-09T17:34:00Z'
 labels:
   - design
   - ui
@@ -31,7 +31,7 @@ Spec: specs/142-design-system
 - [x] #4 The Design System artifact holds the chosen tokens, type, components and README
 - [x] #5 A Spec Kit spec is authored against the decision and linked with spec-bridge:link
 - [x] #6 Spec phase: Setup — tooling and the texture generator
-- [ ] #7 Spec phase: Foundational — tokens, materials, type tokens
+- [x] #7 Spec phase: Foundational — tokens, materials, type tokens
 - [ ] #8 Spec phase: US5 — texture gates, cross-engine, performance
 - [ ] #9 Spec phase: US3 — serif checkpoint
 - [ ] #10 Spec phase: US1 — the stream in B5b materials
