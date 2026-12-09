@@ -30,6 +30,18 @@ Spec: specs/142-design-system
 - [ ] #3 The operator's selection is recorded in docs/design/design-system/decision.md with rejected directions and constraints
 - [ ] #4 The Design System artifact holds the chosen tokens, type, components and README
 - [ ] #5 A Spec Kit spec is authored against the decision and linked with spec-bridge:link
+- [ ] #6 Spec phase: Setup — tooling and the texture generator
+- [ ] #7 Spec phase: Foundational — tokens, materials, type tokens
+- [ ] #8 Spec phase: US5 — texture gates, cross-engine, performance
+- [ ] #9 Spec phase: US3 — serif checkpoint
+- [ ] #10 Spec phase: US1 — the stream in B5b materials
+- [ ] #11 Spec phase: US2 — book surfaces
+- [ ] #12 Spec phase: US4 — entity links and possessives
+- [ ] #13 Spec phase: Specimen route and state shots (Gate 4)
+- [ ] #14 Spec phase: US3 — the serif ships
+- [ ] #15 Spec phase: Final visual review
+- [ ] #16 Spec phase: Records and the Design System artifact
+- [ ] #17 Spec phase: Close
 <!-- AC:END -->
 
 ## Definition of Done
