@@ -1,0 +1,425 @@
+{
+  "versions": {
+    "chromium": "159.0.8154.6",
+    "webkit": "27.2",
+    "firefox": "159.0"
+  },
+  "rows": [
+    {
+      "theme": "light",
+      "ground": "parchment-fibre",
+      "eng": "webkit",
+      "ref": {
+        "p0.5": "#ddd2bc",
+        "p50": "#e8e0d0",
+        "p99.5": "#f4eee3",
+        "n": 270336,
+        "p50Grey": 224.638,
+        "std": 6.0076
+      },
+      "s": {
+        "p0.5": "#dcd1bb",
+        "p50": "#e8dfd0",
+        "p99.5": "#f4eee3",
+        "n": 270336,
+        "p50Grey": 223.927,
+        "std": 6.1575
+      },
+      "dP50": -0.71,
+      "stdRatio": 1.025,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "ground": "parchment-fibre",
+      "eng": "firefox",
+      "ref": {
+        "p0.5": "#ddd2bc",
+        "p50": "#e8e0d0",
+        "p99.5": "#f4eee3",
+        "n": 270336,
+        "p50Grey": 224.638,
+        "std": 6.0076
+      },
+      "s": {
+        "p0.5": "#dfd3be",
+        "p50": "#eae1d2",
+        "p99.5": "#f4efe4",
+        "n": 270336,
+        "p50Grey": 225.926,
+        "std": 5.881
+      },
+      "dP50": 1.29,
+      "stdRatio": 0.979,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "ground": "parchment-mottle",
+      "eng": "webkit",
+      "ref": {
+        "p0.5": "#e0d5c3",
+        "p50": "#ede4d6",
+        "p99.5": "#f5f0e6",
+        "n": 63296,
+        "p50Grey": 228.99,
+        "std": 5.1171
+      },
+      "s": {
+        "p0.5": "#dfd4c5",
+        "p50": "#ece4d7",
+        "p99.5": "#f5f0e6",
+        "n": 63296,
+        "p50Grey": 228.835,
+        "std": 5.2295
+      },
+      "dP50": -0.16,
+      "stdRatio": 1.022,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "ground": "parchment-mottle",
+      "eng": "firefox",
+      "ref": {
+        "p0.5": "#e0d5c3",
+        "p50": "#ede4d6",
+        "p99.5": "#f5f0e6",
+        "n": 63296,
+        "p50Grey": 228.99,
+        "std": 5.1171
+      },
+      "s": {
+        "p0.5": "#e0d7c6",
+        "p50": "#ece6d8",
+        "p99.5": "#f5f0e6",
+        "n": 63296,
+        "p50Grey": 230.327,
+        "std": 4.9909
+      },
+      "dP50": 1.34,
+      "stdRatio": 0.975,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "ground": "stone",
+      "eng": "webkit",
+      "ref": {
+        "p0.5": "#cacfd4",
+        "p50": "#dadde0",
+        "p99.5": "#e5e9eb",
+        "n": 97696,
+        "p50Grey": 220.586,
+        "std": 5.321
+      },
+      "s": {
+        "p0.5": "#c9ced5",
+        "p50": "#d9dddf",
+        "p99.5": "#e5e8ea",
+        "n": 97696,
+        "p50Grey": 220.304,
+        "std": 5.4894
+      },
+      "dP50": -0.28,
+      "stdRatio": 1.032,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "ground": "stone",
+      "eng": "firefox",
+      "ref": {
+        "p0.5": "#cacfd4",
+        "p50": "#dadde0",
+        "p99.5": "#e5e9eb",
+        "n": 97696,
+        "p50Grey": 220.586,
+        "std": 5.321
+      },
+      "s": {
+        "p0.5": "#cbd0d6",
+        "p50": "#dbdee2",
+        "p99.5": "#e6e9eb",
+        "n": 97696,
+        "p50Grey": 221.66,
+        "std": 5.2463
+      },
+      "dP50": 1.07,
+      "stdRatio": 0.986,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "ground": "page",
+      "eng": "webkit",
+      "ref": {
+        "p0.5": "#efe9df",
+        "p50": "#f5f2ec",
+        "p99.5": "#faf8f4",
+        "n": 1152000,
+        "p50Grey": 242.217,
+        "std": 3.3408
+      },
+      "s": {
+        "p0.5": "#efe9e0",
+        "p50": "#f5f2ec",
+        "p99.5": "#faf8f4",
+        "n": 1152000,
+        "p50Grey": 242.217,
+        "std": 3.2198
+      },
+      "dP50": 0,
+      "stdRatio": 0.964,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "light",
+      "ground": "page",
+      "eng": "firefox",
+      "ref": {
+        "p0.5": "#efe9df",
+        "p50": "#f5f2ec",
+        "p99.5": "#faf8f4",
+        "n": 1152000,
+        "p50Grey": 242.217,
+        "std": 3.3408
+      },
+      "s": {
+        "p0.5": "#efeae1",
+        "p50": "#f6f3ec",
+        "p99.5": "#faf8f4",
+        "n": 1152000,
+        "p50Grey": 243.147,
+        "std": 3.1021
+      },
+      "dP50": 0.93,
+      "stdRatio": 0.929,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "ground": "parchment-fibre",
+      "eng": "webkit",
+      "ref": {
+        "p0.5": "#322b22",
+        "p50": "#3d3529",
+        "p99.5": "#453929",
+        "n": 270336,
+        "p50Grey": 54.073,
+        "std": 2.6584
+      },
+      "s": {
+        "p0.5": "#302921",
+        "p50": "#3e3328",
+        "p99.5": "#443928",
+        "n": 270336,
+        "p50Grey": 52.881,
+        "std": 2.9951
+      },
+      "dP50": -1.19,
+      "stdRatio": 1.127,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "ground": "parchment-fibre",
+      "eng": "firefox",
+      "ref": {
+        "p0.5": "#322b22",
+        "p50": "#3d3529",
+        "p99.5": "#453929",
+        "n": 270336,
+        "p50Grey": 54.073,
+        "std": 2.6584
+      },
+      "s": {
+        "p0.5": "#332c23",
+        "p50": "#3f362b",
+        "p99.5": "#463b29",
+        "n": 270336,
+        "p50Grey": 55.368,
+        "std": 2.7703
+      },
+      "dP50": 1.3,
+      "stdRatio": 1.042,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "ground": "parchment-mottle",
+      "eng": "webkit",
+      "ref": {
+        "p0.5": "#332c24",
+        "p50": "#3d342a",
+        "p99.5": "#443828",
+        "n": 63296,
+        "p50Grey": 53.43,
+        "std": 2.4588
+      },
+      "s": {
+        "p0.5": "#322b20",
+        "p50": "#3b3427",
+        "p99.5": "#413928",
+        "n": 63296,
+        "p50Grey": 52.781,
+        "std": 2.7316
+      },
+      "dP50": -0.65,
+      "stdRatio": 1.111,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "ground": "parchment-mottle",
+      "eng": "firefox",
+      "ref": {
+        "p0.5": "#332c24",
+        "p50": "#3d342a",
+        "p99.5": "#443828",
+        "n": 63296,
+        "p50Grey": 53.43,
+        "std": 2.4588
+      },
+      "s": {
+        "p0.5": "#332d24",
+        "p50": "#3e352a",
+        "p99.5": "#453929",
+        "n": 63296,
+        "p50Grey": 54.372,
+        "std": 2.5935
+      },
+      "dP50": 0.94,
+      "stdRatio": 1.055,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "ground": "stone",
+      "eng": "webkit",
+      "ref": {
+        "p0.5": "#242a32",
+        "p50": "#2b313a",
+        "p99.5": "#2e3236",
+        "n": 97696,
+        "p50Grey": 48.522,
+        "std": 1.7772
+      },
+      "s": {
+        "p0.5": "#222833",
+        "p50": "#2d3035",
+        "p99.5": "#283538",
+        "n": 97696,
+        "p50Grey": 47.765,
+        "std": 2.2252
+      },
+      "dP50": -0.76,
+      "stdRatio": 1.252,
+      "okP50": true,
+      "okStd": false,
+      "pass": false
+    },
+    {
+      "theme": "dark",
+      "ground": "stone",
+      "eng": "firefox",
+      "ref": {
+        "p0.5": "#242a32",
+        "p50": "#2b313a",
+        "p99.5": "#2e3236",
+        "n": 97696,
+        "p50Grey": 48.522,
+        "std": 1.7772
+      },
+      "s": {
+        "p0.5": "#262b30",
+        "p50": "#2c323a",
+        "p99.5": "#2e3438",
+        "n": 97696,
+        "p50Grey": 49.432,
+        "std": 1.8086
+      },
+      "dP50": 0.91,
+      "stdRatio": 1.018,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    },
+    {
+      "theme": "dark",
+      "ground": "page",
+      "eng": "webkit",
+      "ref": {
+        "p0.5": "#1b1916",
+        "p50": "#1f1c17",
+        "p99.5": "#252019",
+        "n": 1152000,
+        "p50Grey": 28.337,
+        "std": 1.7036
+      },
+      "s": {
+        "p0.5": "#1c1714",
+        "p50": "#1e1c15",
+        "p99.5": "#252118",
+        "n": 1152000,
+        "p50Grey": 27.992,
+        "std": 2.1995
+      },
+      "dP50": -0.34,
+      "stdRatio": 1.291,
+      "okP50": true,
+      "okStd": false,
+      "pass": false
+    },
+    {
+      "theme": "dark",
+      "ground": "page",
+      "eng": "firefox",
+      "ref": {
+        "p0.5": "#1b1916",
+        "p50": "#1f1c17",
+        "p99.5": "#252019",
+        "n": 1152000,
+        "p50Grey": 28.337,
+        "std": 1.7036
+      },
+      "s": {
+        "p0.5": "#1b1916",
+        "p50": "#201d18",
+        "p99.5": "#262119",
+        "n": 1152000,
+        "p50Grey": 29.335,
+        "std": 1.855
+      },
+      "dP50": 1,
+      "stdRatio": 1.089,
+      "okP50": true,
+      "okStd": true,
+      "pass": true
+    }
+  ]
+}
