@@ -24,10 +24,10 @@ def page(rgb, s):
 T = {
   'light': dict(page='#faf8f4', parch='#f5f0e6', slate='#e6e9eb', ink='#1f1c18', pframe='#b9ab95', sframe='#a0a9b1',
                 pv='rgba(90,60,25,.09)', sv='rgba(30,45,60,.10)', sh='rgba(60,40,20,.18)',
-                tex=dict(fibre=fibre(PL, .75), mottle=mottle(SL, .62), page=page(PL, .4))),
+                tex={'fibre': fibre(PL, .75), 'parchment-mottle': mottle(PL, .75), 'stone-mottle': mottle(SL, .62), 'page': page(PL, .4)}),
   'dark': dict(page='#1b1916', parch='#38312a', slate='#2e3235', ink='#ece6db', pframe='#6b5c45', sframe='#5a636b',
                pv='rgba(0,0,0,.28)', sv='rgba(0,0,0,.28)', sh='rgba(0,0,0,.55)',
-               tex=dict(fibre=fibre(PD, 1.5), mottle=mottle(SD, 1.5), page=page(PD, .55))),
+               tex={'fibre': fibre(PD, 1.5), 'parchment-mottle': mottle(PD, 1.5), 'stone-mottle': mottle(SD, 1.5), 'page': page(PD, .55)}),
 }
 if __name__ == '__main__':
     out = sys.argv[1]
@@ -41,7 +41,7 @@ if __name__ == '__main__':
         fg = 'transparent' if notext else t['ink']
         css += (f".{th}{{background:{', '.join(t['tex']['page'])}, {t['page']};color:{fg}}}"
                 f".{th} .p{{background:{', '.join(t['tex']['fibre'])}, radial-gradient(ellipse at 50% 40%, transparent 55%, {t['pv']} 100%), {t['parch']};border:1px solid {t['pframe']};outline:1px solid {t['pframe']};box-shadow:0 4px 10px {t['sh']}}}"
-                f".{th} .s{{background:{', '.join(t['tex']['mottle'])}, radial-gradient(ellipse at 50% 40%, transparent 55%, {t['sv']} 100%), {t['slate']};border:1px solid {t['sframe']};outline:1px solid {t['sframe']};box-shadow:0 4px 10px {t['sh']};margin-bottom:16px}}")
+                f".{th} .s{{background:{', '.join(t['tex']['stone-mottle'])}, radial-gradient(ellipse at 50% 40%, transparent 55%, {t['sv']} 100%), {t['slate']};border:1px solid {t['sframe']};outline:1px solid {t['sframe']};box-shadow:0 4px 10px {t['sh']};margin-bottom:16px}}")
         html += (f"<div class='th {th}'><div><div class='card p'><b>Narration · fibre parchment · {th}</b><p>The party reaches Greyhollow Ford as the light goes amber. The ferry is chained, the ferry-house door hangs open, and the bell that should have rung for them is silent. Reeds hiss along the bank; somewhere downriver, smoke rises in a thin grey line.</p></div></div>"
                  f"<div><div class='card s'><b>Party · slate</b><p>Kestrel · HP 9/9 · AC 14<br>Tamsin Vale · HP 13/13 · AC 16</p></div><div class='card s'><b>Turn order · slate</b><p>Not in combat.</p></div></div></div>")
     open(out, 'w').write(f"<!doctype html><meta charset=utf-8><style>{css}</style>{html}")
