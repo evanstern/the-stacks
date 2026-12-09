@@ -12,12 +12,15 @@ import {
 export default function About() {
   return (
     <div className="p-4">
-      <h1 className="mb-4 text-lg font-semibold">About</h1>
+      <h1 className="section-heading mb-4 text-lg font-semibold">About</h1>
       <p className="mb-4 text-sm text-muted-foreground">
         the-stacks is 5E compatible.
       </p>
       <section aria-labelledby="attribution-heading" className="mb-4">
-        <h2 id="attribution-heading" className="mb-1 text-sm font-semibold">
+        <h2
+          id="attribution-heading"
+          className="section-heading mb-1 text-sm font-semibold"
+        >
           Attribution
         </h2>
         <blockquote className="max-w-prose border-l-2 border-border pl-3 text-sm">
@@ -25,14 +28,20 @@ export default function About() {
         </blockquote>
       </section>
       <section aria-labelledby="changes-heading" className="mb-4">
-        <h2 id="changes-heading" className="mb-1 text-sm font-semibold">
+        <h2
+          id="changes-heading"
+          className="section-heading mb-1 text-sm font-semibold"
+        >
           Changes
         </h2>
         <p className="max-w-prose text-sm">{SRD_CHANGE_NOTICE}</p>
       </section>
       {SRD_DATA_SOURCE && (
         <section aria-labelledby="source-heading">
-          <h2 id="source-heading" className="mb-1 text-sm font-semibold">
+          <h2
+            id="source-heading"
+            className="section-heading mb-1 text-sm font-semibold"
+          >
             Data source
           </h2>
           <p className="max-w-prose text-sm">

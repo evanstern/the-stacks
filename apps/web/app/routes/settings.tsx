@@ -51,7 +51,7 @@ export function SettingsView({
 }) {
   return (
     <div className="p-4">
-      <h1 className="mb-4 text-lg font-semibold">Settings</h1>
+      <h1 className="section-heading mb-4 text-lg font-semibold">Settings</h1>
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1 text-sm text-muted-foreground">Theme</legend>
         {OPTIONS.map(({ value, label }) => (
