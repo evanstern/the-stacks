@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T07:38:00Z'
+updated_date: '2026-12-09T07:48:00Z'
 labels:
   - design
   - ui
@@ -48,4 +48,6 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Round 1 (654d885c, docs/design/design-system/round-1/index.html). Axis: how much book shows through the table; one skeleton, three stylesheets, 9 states, real seed and SRD copy, light/dark, 1280/390, font-floor toggle. A Daylight = keep today's palette and sans, add entity links and citation marker (risk: generic, narration and mechanics share one voice). B Ledger = type encodes provenance: serif story, sans people/UI, mono engine numbers; book furniture only where a book is quoted (risk: three families, OS-dependent serif). C Folio = whole app as sourcebook: parchment, serif everywhere, small-caps over stepped red rules, read-aloud narration boxes (risk: skeuomorphic, dense, DDB-adjacent). Asked of the operator: pick a direction (or a hybrid) and rule OQ1 bundled fonts, OQ2 entity colour coding, OQ3 per-book theming. Noted: C's 66ch measure can split an entity link from its possessive; bind them in the real build.
+
+Round 1 selection (operator, 2026-12-09): "I like B -- Ledger most. I would like to see more sourcebook style parchment color used throughout, particularly when citing, displaying character information (party), and I'd also like to see it in narration." A and C not chosen; OQ1-OQ3 not yet ruled. Round 2 develops B with parchment on citation surfaces, party and character surfaces, and narration.
 <!-- SECTION:NOTES:END -->
