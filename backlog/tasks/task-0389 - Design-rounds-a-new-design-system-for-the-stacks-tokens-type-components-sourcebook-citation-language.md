@@ -40,7 +40,7 @@ Spec: specs/142-design-system
 - [x] #13 Spec phase: Specimen route and state shots (Gate 4)
 - [x] #14 Spec phase: US3 — the serif ships
 - [x] #15 Spec phase: Final visual review
-- [ ] #16 Spec phase: Records and the Design System artifact
+- [x] #16 Spec phase: Records and the Design System artifact
 - [ ] #17 Spec phase: Close
 <!-- AC:END -->
 
