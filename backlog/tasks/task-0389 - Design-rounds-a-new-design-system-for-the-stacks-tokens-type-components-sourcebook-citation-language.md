@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T17:09:00Z'
+updated_date: '2026-12-09T17:11:00Z'
 labels:
   - design
   - ui
@@ -94,4 +94,6 @@ Dispatch: tier=opus pinned=cc/claude-opus-5-5[1m] served=claude-opus-5-5
 Spec 142 authored (d77c1221, ae9f2c02): specs/142-design-system/ — 5 user stories, 12 phases, 43 tasks. Operator checkpoints: T001 (Playwright browser download), T018 (serif candidate download), T020 (serif pick, OQ4), T037 (final visual review; rules OQ-A dark surfaces 1.37:1 vs page, OQ-B stone at 390, OQ-C person nouns without hue).
 
 Spec 142 linked (spec-bridge:link): Spec marker on the description, 12 phase ACs seeded; gate check ok. AC #4 (Design System artifact) waits on spec task T041, after the serif pick and the final review. Next: implementation per specs/142-design-system/tasks.md, starting with T001 (operator go to download Playwright's browsers).
+
+T001 operator go (2026-12-09): "Yes, download" — Playwright browser builds (chromium, webkit, firefox) from Playwright's download host, roughly 300-400 MB total, installed after T002 adds the dependency.
 <!-- SECTION:NOTES:END -->
