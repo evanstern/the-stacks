@@ -15,7 +15,7 @@ Round 5 therefore has two materials and a textured page:
   - Long blocks get **fibre** parchment.
   - Tight blocks get **mottled** parchment, which has no fibres.
 - **Stone** is a new material: pale grey-blue slate with a mottled texture.
-- **The page** keeps B4c's mottle. It is now two layers with unrelated tile sizes (1013px and 1427px) and seeds, so the repeat is no longer visible.
+- **The page** keeps B4c's mottle. It is now one 2048px tile pinned to the window (`background-attachment: fixed`). Every texture uses whole noise cycles per tile, so tiles join without a seam. (A first build used 1013px and 1427px tiles; the 1013px tile showed a seam.)
 
 Token naming changes: `--parchment` is the warm material (round 4 called it `--stone`). `--stone` now means slate.
 
@@ -61,7 +61,7 @@ Copy the layers verbatim. Do not retune them.
 | `page` | `body` (the page ground), in every variant |
 
 - Material background: `background: <texture layers>, radial-gradient(ellipse at 50% 40%, transparent 55%, var(--parchment-vignette or --stone-vignette) 100%), var(--parchment or --stone);`.
-- Page background: `background: <page layers>, var(--page);`.
+- Page background: `background: <page layers>, var(--page); background-attachment: fixed;`. The page texture is one 2048px tile pinned to the window, so it never repeats inside a normal window.
 - Every parchment and stone block keeps the double frame and the lift (`0 4px 10px var(--shadow)`). Exception: capped blocks get top and bottom rules instead of the frame.
 - On stone, the frame uses `--stone-frame`, cells use `--stone-cell` and `--stone-cell2`, and row rules use `--stone-frame`.
 - Section headings keep the 2px `--accent` underline on both materials.

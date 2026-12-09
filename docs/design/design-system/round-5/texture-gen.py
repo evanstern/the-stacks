@@ -13,17 +13,18 @@ PL = (.5, .38, .22); PD = (.08, .05, .02)
 SL = (.26, .31, .37); SD = (.02, .03, .05)
 
 def fibre(rgb, s):
-    return [svg(180, '.75', 2, rgb, .5*s, -.16*s, 7), svg(300, '.03 .7', 2, rgb, .5*s, -.2*s, 11), svg(1024, '.006', 4, rgb, .75*s, -.27*s)]
+    return [svg(180, '%.10g' % (135/180), 2, rgb, .5*s, -.16*s, 7), svg(300, '%.10g %.10g' % (9/300, 210/300), 2, rgb, .5*s, -.2*s, 11), svg(1024, '%.10g' % (6/1024), 4, rgb, .75*s, -.27*s)]
 def mottle(rgb, s):
-    return [svg(180, '.75', 2, rgb, .45*s, -.15*s, 5), svg(1024, '.007', 4, rgb, .8*s, -.29*s, 9)]
+    return [svg(180, '%.10g' % (135/180), 2, rgb, .45*s, -.15*s, 5), svg(1024, '%.10g' % (7/1024), 4, rgb, .8*s, -.29*s, 9)]
 def page(rgb, s):
-    # two mottle layers with unrelated tile sizes and seeds, so the repeat period is very long
-    return [svg(1013, '.005', 4, rgb, .75*s, -.27*s, 21), svg(1427, '.0045', 3, rgb, .6*s, -.22*s, 33)]
+    # one 2048px tile, whole cycles per tile so stitching is seamless; the page pins it
+    # with background-attachment: fixed, so it never repeats inside a normal window
+    return [svg(2048, '%.10g' % (10/2048), 4, rgb, .75*s, -.27*s, 21), svg(2048, '%.10g' % (9/2048), 3, rgb, .6*s, -.22*s, 33)]
 
 T = {
   'light': dict(page='#faf8f4', parch='#f5f0e6', slate='#e6e9eb', ink='#1f1c18', pframe='#b9ab95', sframe='#a0a9b1',
                 pv='rgba(90,60,25,.09)', sv='rgba(30,45,60,.10)', sh='rgba(60,40,20,.18)',
-                tex=dict(fibre=fibre(PL, .75), mottle=mottle(SL, .85), page=page(PL, .4))),
+                tex=dict(fibre=fibre(PL, .75), mottle=mottle(SL, .8), page=page(PL, .4))),
   'dark': dict(page='#1b1916', parch='#38312a', slate='#2e3235', ink='#ece6db', pframe='#6b5c45', sframe='#5a636b',
                pv='rgba(0,0,0,.28)', sv='rgba(0,0,0,.28)', sh='rgba(0,0,0,.55)',
                tex=dict(fibre=fibre(PD, 1.5), mottle=mottle(SD, 1.5), page=page(PD, .55))),
