@@ -38,6 +38,8 @@ The operator chose **B5b — Mechanics**.
 
 Long blocks get fibre. Tight blocks get mottle. Fibre looks busy in tight areas.
 
+Roll rows and initiative rows stay paper in B5b, even though they carry numbers. Stone is for live state, stat blocks and chips. This is as built and as chosen.
+
 ### Frames
 
 - **Double frame** on every parchment and stone block: 1px border plus a 1px inset outline in `--frame` (parchment) or `--stone-frame` (stone).
@@ -94,10 +96,10 @@ A later editor must not reintroduce any item below without new evidence. New evi
 
 | Rejected | Reason |
 |---|---|
-| **A — Daylight** | Generic. Nothing says tabletop RPG. Narration and mechanics share one voice. It was the "change least" bound, and the operator did not pick it. |
-| **C — Folio** | Skeuomorphic and dense chrome. Serif everywhere. Too close to D&D Beyond. It was the "too far" bound. |
+| **A — Daylight** | Stated risk of the option (from its round index); the operator gave no reason. Stated risk: generic; narration and mechanics share one voice. |
+| **C — Folio** | Stated risk of the option (from its round index); the operator gave no reason. Stated risk: skeuomorphic, dense chrome, reads as a D&D Beyond imitation. |
 
-Do not reintroduce a single-voice type system or a whole-app sourcebook skin.
+Reintroducing a single-voice type system or a whole-app sourcebook skin needs a new operator look. The rejection was a choice of B, not a measured failure.
 
 ### Round 2
 
@@ -126,7 +128,7 @@ Do not reintroduce near-black rules or caps on every block. Do not set texture s
 |---|---|
 | Fibre on every block (B4b used everywhere) | Busy in tight areas. Fibre is for long blocks only. |
 | Round-4 colour saturation | The operator asked to tone it down a touch. Round 5 lowered saturation and strength about 20%. |
-| Page tiles that repeat with a visible seam (B4c) | The operator found the repeat jarring. The round-5 page is one 2048px fixed tile with whole noise cycles. |
+| Page tile that repeats (B4c) | The operator said it "repeats jaringly". The round-5 page is one 2048px fixed tile with whole noise cycles. |
 | Warm-tan "stone" | The operator asked for a pale grey-blue slate. `--stone` now means slate. `--parchment` means the warm material. |
 
 Do not put fibre in a tight block. Do not use a page tile that is not a whole number of noise cycles.
@@ -135,10 +137,10 @@ Do not put fibre in a tight block. Do not use a page tile that is not a whole nu
 
 | Rejected | Reason |
 |---|---|
-| **B5a — Stone for state** | Stat blocks sit on parchment and blend into narration. |
-| **B5c — Stone for books** | Stone for every book source card, so long prose source cards sit on cold slate. The operator chose B5b instead. |
+| **B5a — Stone for state** | Stated risk of the option (from its round index); the operator gave no reason. Stated risk: stat blocks on parchment sit close to narration and may blur together. |
+| **B5c — Stone for books** | Stated risk of the option (from its round index); the operator gave no reason. Stated risk: long prose source cards on slate may read cold. |
 
-Do not move stat blocks back to parchment. Do not put prose and table source cards on stone.
+Moving stat blocks back to parchment, or putting prose and table source cards on stone, needs a new operator look. The rejection was a choice of B5b, not a measured failure.
 
 ## 5. Modifications requested on top of B5b
 
@@ -173,7 +175,12 @@ The operator ruled OQ1-OQ3 on 2026-12-09, by question card.
 
 ### Rules derived from the rounds
 
-1. Every text colour passes 4.5:1 on each texture's measured floor (`floor-parchment`, `floor-stone`, `floor-page` in `round-5/palettes.json`). Re-measure the floors if a texture changes.
+1. Contrast on textures:
+   - Light themes: every text colour passes 4.5:1 on each texture's darkest point (`floor-parchment`, `floor-stone`, `floor-page` in `round-5/palettes.json`).
+   - Dark themes: every text colour also passes on each texture's lightest point (`ceil-parchment`, `ceil-stone`, `ceil-page`), because light text is worst there.
+   - Measure both at full resolution, from PNG and never JPEG, with text hidden.
+   - Re-measure when a texture changes.
+   - History: full-resolution measurement found the light stone texture at `#c2c8ce`, under its floor. Its strength was weakened from .8 to .62. It now measures `#c7ccd2` (`round-5/b5b-full/measurements.json`).
 2. Paper rows never get texture.
 3. End caps appear only on room blocks and stat blocks.
 4. Status is never colour alone. Every status carries a word. Every entity link carries a glyph.
@@ -185,6 +192,12 @@ OQ1-OQ3 are ruled (see "Rulings" in section 5). These questions stay open. Each 
 1. Inline SVG noise, or pre-rendered bundled texture images. What does rendering cost on long streams.
 2. Texture under forced-colors and high-contrast mode. It should drop.
 3. Windows wider than 2048px, where the fixed page tile can repeat.
-4. Where stone appears at 390px, because the party and turn-order panels are hidden there.
+4. Stone at 390px. The party and turn-order panels are hidden there. Only the status strip and mini-strip carry stone, with chips and stat blocks inline. Whether that is enough stone at 390px is open.
 5. How to bind an entity link to its possessive ("Snag's") so a line break cannot split them. Round 1 noted this.
 6. The SRD Cover table data bug. In `packages/srd` `rule.json`, the Three-Quarters row is split in two. This is a separate defect, not a design question.
+7. **Which OFL serif.** The operator ruled "bundle one" but did not choose which. Every approved mockup rendered a system serif. The spec must include an operator checkpoint that shows 2-3 candidates in B5b before any font ships.
+8. **Page numbers.** Mockup breadcrumbs show "p. 15" and "p. 290". The app's citation model has a book and section breadcrumb and no page number (research.md section 1). The spec must not invent page numbers. Treat them as a mockup artifact unless the ingest adds them.
+9. **Cross-engine rendering.** Every render so far is Chromium (Brave). Check the SVG noise and the fixed page background in WebKit and Gecko. Bundled raster textures are the fallback.
+10. **Scripted measurement.** Texture floors and ceilings are hand-measured constants. The spec should make the measurement a script, so that "AA checked by script" stays true.
+11. **Stacked source cards.** At 1280px in state 7, the parchment table card and the stone stat-block card abut with no gap between the two materials.
+12. **Superseded decisions to amend.** `docs/design/chat-ui/decision.md` holds the Daylight palette and the "no webfonts" line. The current constitution (3.0.0, `.specify/memory/constitution.md`) has no font rule. The webfont line lives in the chat-ui decision.
