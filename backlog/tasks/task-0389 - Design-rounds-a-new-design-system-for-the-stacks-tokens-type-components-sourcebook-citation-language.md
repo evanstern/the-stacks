@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T07:23:00Z'
+updated_date: '2026-12-09T07:38:00Z'
 labels:
   - design
   - ui
@@ -44,4 +44,8 @@ Long-running design-rounds worktree: .worktrees/task-0389, branch task-0389-desi
 Phase 2 binding constraints (checked by every round): no modals (slide-out panel only); WCAG AA in light and dark, computed (round-1/contrast-check.py); status never colour alone; 1280px and 390px; screen-reader parity with the stream; no CDN and no webfont, system-ui stacks (chat-ui decision; bundled fonts is OQ1); every ruling shows a why (rule, DC, primitive); library citations carry book, section and quote span; no proprietary content, D&D Beyond is vocabulary only; real copy from the greyhollow-ford-duo seed and packages/srd. Round 1 reopens the ratified Daylight palette; option A keeps it as the change-least bound. Finding: packages/srd rule.json Cover table splits the Three-Quarters row in two. Branch is local only: this session has no GitHub connector and the project forbids git push.
 
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Round 1 (654d885c, docs/design/design-system/round-1/index.html). Axis: how much book shows through the table; one skeleton, three stylesheets, 9 states, real seed and SRD copy, light/dark, 1280/390, font-floor toggle. A Daylight = keep today's palette and sans, add entity links and citation marker (risk: generic, narration and mechanics share one voice). B Ledger = type encodes provenance: serif story, sans people/UI, mono engine numbers; book furniture only where a book is quoted (risk: three families, OS-dependent serif). C Folio = whole app as sourcebook: parchment, serif everywhere, small-caps over stepped red rules, read-aloud narration boxes (risk: skeuomorphic, dense, DDB-adjacent). Asked of the operator: pick a direction (or a hybrid) and rule OQ1 bundled fonts, OQ2 entity colour coding, OQ3 per-book theming. Noted: C's 66ch measure can split an entity link from its possessive; bind them in the real build.
 <!-- SECTION:NOTES:END -->
