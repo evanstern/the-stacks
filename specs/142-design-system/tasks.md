@@ -85,32 +85,32 @@ and would override the material ("Cascade" in `contracts/materials.md`).
 
 Run this phase before Phase 8. Phases 5 to 7 may run beside it.
 
-- [ ] T011 [sonnet] [US5] Write `apps/web/scripts/texture-harness.mjs` with the `grounds`, `stream`
+- [x] T011 [sonnet] [US5] Write `apps/web/scripts/texture-harness.mjs` with the `grounds`, `stream`
       and `wide` modes in `contracts/texture-gates.md`. Read tokens from `app.css` with the token
       test's regexes. Inline `textures.css` and `materials.css`. Use copy from the
       `greyhollow-ford-duo` seed. **Done:** each mode's HTML opens in Brave and shows the expected
       blocks.
-- [ ] T012 [sonnet] [US5] Write `apps/web/scripts/measure-textures.mjs` per Gate 1. Run it after
+- [x] T012 [sonnet] [US5] Write `apps/web/scripts/measure-textures.mjs` per Gate 1. Run it after
       T001's go. Commit `apps/web/app/styles/texture-measurements.json` and the shots under
       `docs/design/design-system/build/measure/`. **Done:** the file holds 48 samples, both `wide`
       entries, `webkitFixedAt390` and the accessibility drop values.
-- [ ] T013 [sonnet] [US5] Extend `apps/web/test/textures.test.mjs` with the Gate 1 check: hash
+- [x] T013 [sonnet] [US5] Extend `apps/web/test/textures.test.mjs` with the Gate 1 check: hash
       freshness, 48 samples present, light floors, dark ceilings, wide coverage and the
       accessibility drop. Compare by luminance. **Done:** the test passes on the committed file. A
       one-byte edit to `materials.css` makes it fail with the re-measure message.
-- [ ] T014 [P] [sonnet] [US5] Write `apps/web/scripts/perf-textures.mjs` per Gate 3. Run it. Commit
+- [x] T014 [P] [sonnet] [US5] Write `apps/web/scripts/perf-textures.mjs` per Gate 3. Run it. Commit
       `docs/design/design-system/build/perf.json`. **Done:** the file holds every engine × viewport ×
       ratio result, the wide run and the machine description.
-- [ ] T015 [sonnet] [US5] Run Gate 2. Commit the shots under
+- [x] T015 [sonnet] [US5] Run Gate 2. Commit the shots under
       `docs/design/design-system/build/cross-engine/` and the report
       `docs/design/design-system/build/cross-engine.md`. **Done:** the report shows pass or fail for
       WebKit and Firefox against Chromium, for every ground and theme.
-- [ ] T016 [sonnet] [US5] **Conditional: run only if T014 or T015 fails.** Write
+- [x] T016 [sonnet] [US5] **Conditional: run only if T014 or T015 fails.** Write
       `apps/web/scripts/rasterize-textures.mjs` (research R16). Write the WebP tiles to
       `apps/web/public/textures/`. Switch `textures.css` to `image-set()` URLs on the app's own
       origin. Re-run T012 and T014. **Done:** total tile bytes ≤ 600 KB. Gates 1 and 3 pass in every
       engine. If T014 and T015 pass, mark this task "not needed" with the reason.
-- [ ] T017 [orchestrator] [US5] Read `cross-engine.md` and `perf.json`. Record on the card: SVG kept
+- [x] T017 [orchestrator] [US5] Read `cross-engine.md` and `perf.json`. Record on the card: SVG kept
       or raster fallback shipped, with the numbers. Record any texture strength change made under
       Gate 1's failure rule. **Done:** a card note names the outcome.
 
