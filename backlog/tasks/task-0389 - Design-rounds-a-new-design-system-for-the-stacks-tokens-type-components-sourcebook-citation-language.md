@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T15:53:00Z'
+updated_date: '2026-12-09T16:37:00Z'
 labels:
   - design
   - ui
@@ -64,4 +64,6 @@ Round 4 (c080253c, http://localhost:8389/design-system/round-4/index.html). Feed
 
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Round 5 (57177464, http://localhost:8389/design-system/round-5/index.html; swatch.html shows the materials). Round-4 feedback: keep B4c's mottled page but lose the jarring repeat; fibre for long blocks, mottle for tight ones; tone colours down a touch; make stone a pale grey-blue slate. Round 5: parchment #f5f0e6 (texture desaturated, ~20% weaker), fibre on long blocks and plain mottle on tight ones; new slate stone #e6e9eb with blue-grey mottle; page mottle is one 2048px tile, fixed to the window. Build 1 showed a seam at the 1013px tile. Fix: whole noise cycles per tile; seam step now 0.07 levels. Axis: what goes on stone. B5a stone for live state (party, turn order, strips). B5b adds stat blocks and citation chips. B5c is stone for every book source card. Contrast check fails 0. Measured light floors are at or above the check floors. Asked: pick a variant; OQ1-OQ3 still open.
+
+Round 5 selection (operator, 2026-12-09): "B5b — Mechanics". B5a and B5c not chosen. Decision record being written at docs/design/design-system/decision.md; OQ1-OQ3 still open and needed before the spec.
 <!-- SECTION:NOTES:END -->
