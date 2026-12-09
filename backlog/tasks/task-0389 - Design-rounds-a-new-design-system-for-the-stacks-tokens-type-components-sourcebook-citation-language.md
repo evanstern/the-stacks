@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T19:03:00Z'
+updated_date: '2026-12-09T21:27:00Z'
 labels:
   - design
   - ui
@@ -131,4 +131,10 @@ Phase 5 landed (T021 3da41375, T022 db6fd3a6, T023 ecef676c, T024 27a241da, T025
 spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundational — tokens, materials, type tokens: 5/5 · US5 — texture gates, cross-engine, performance: 0/7 · US3 — serif checkpoint: 0/3 · US1 — the stream in B5b materials: 5/5 · US2 — book surfaces: 3/3 · US4 — entity links and possessives: 3/3 · Specimen route and state shots (Gate 4): 0/2 · US3 — the serif ships: 0/3 · Final visual review: 0/1 · Records and the Design System artifact: 0/4 · Close: 0/2
 
 T030 + T031 landed 6c319551; ci:check green on the tree.
+
+Operator rulings 2026-12-09 (T016 / R16):
+1. Ship raster tiles in the probe's M2 config: opaque tiles flattened onto their ground colour; the 180px and 300px grain layers stay 1x alpha; the 1024 and 2048 layers render at 1/2 size, one file for both DPRs; dark stone encoded lossless; cwebp -q 70 -m 6. Total 280,068 B (budget 600 KB). The vignette now composites over the opaque tile. The tiles bake in the ground tokens, so their freshness hash must include them. The operator accepted softer grain at dpr2 and faint block patches on the dark page; T037 shows both. This amends R16 (native size, 1x and 2x) and texture-gates.md.
+2. Dark stone ceiling in Firefox: halve stone's noise colour SD (.02,.03,.05 -> .01,.015,.025). The probe passed this in all three engines. Raising ceil-stone was declined.
+3. Keep dark fibre 1.2 and dark page .55->.4. Original strengths leave the page with no margin unless it is lossless (M4, 544 KB), which was not chosen.
+Probe: ~/.cache/stacks-sweep/t0389/probe/. Operator go on the hosted-dev deploy of b1645490 (same two commands, announced).
 <!-- SECTION:NOTES:END -->
