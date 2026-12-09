@@ -166,6 +166,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     );
     process.exit(2);
   }
-  writeFileSync(out, buildHarness({ mode, theme }));
+  // A file:// page cannot reach /textures/, so point the tiles at the public dir.
+  const publicDir = fileURLToPath(new URL("../public", import.meta.url));
+  writeFileSync(
+    out,
+    buildHarness({ mode, theme }).replaceAll(
+      'url("/textures/',
+      `url("file://${publicDir}/textures/`,
+    ),
+  );
   console.log(`wrote ${out}`);
 }

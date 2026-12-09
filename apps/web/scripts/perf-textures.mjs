@@ -5,12 +5,11 @@
 // the median of 3 runs. The control repeats the run with contrast: 'more'
 // emulated, which drops the textures.
 
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { ENGINES, machine } from "./texture-browser.mjs";
 import { buildHarness } from "./texture-harness.mjs";
+import { servePage } from "./texture-server.mjs";
 import { PATHS } from "./texture-source.mjs";
 
 const OUT = fileURLToPath(new URL("perf.json", PATHS.buildDir));
@@ -18,10 +17,8 @@ const SPEED = 3000; // px/s
 const RUNS = 3;
 const BAR = { p95: 20, max: 50, p95Delta: 4, loadDelta: 150 };
 
-const dir = mkdtempSync(join(tmpdir(), "texture-perf-"));
-const file = join(dir, "stream.html");
-writeFileSync(file, buildHarness({ mode: "stream", theme: "light" }));
-const url = pathToFileURL(file).href;
+// The stream page and its /textures/*.webp tiles load over loopback HTTP.
+const url = await servePage(buildHarness({ mode: "stream", theme: "light" }));
 
 const pct = (sorted, q) => sorted[Math.floor(q * (sorted.length - 1))];
 const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
@@ -130,44 +127,40 @@ const result = {
   wide: {},
 };
 
-try {
-  for (const [name, type] of Object.entries(ENGINES)) {
-    const browser = await type.launch();
-    result.engineVersions[name] = browser.version();
-    result.engines[name] = {};
-    const points = [
-      [[1280, 900], 1],
-      [[1280, 900], 2],
-      [[390, 844], 1],
-      [[390, 844], 2],
-    ];
-    for (const [vp, dpr] of points) {
-      const textured = await point(browser, vp, dpr, false);
-      const control = await point(browser, vp, dpr, true);
-      const verdict = judge(textured, control);
-      result.engines[name][`${vp[0]}x${vp[1]}@${dpr}`] = {
-        textured,
-        control,
-        ...verdict,
-      };
-      console.log(
-        `${name} ${vp.join("x")}@${dpr}: tex p95 ${textured.p95} max ${textured.max} load ${textured.loadMs} | ctl p95 ${control.p95} max ${control.max} load ${control.loadMs} | ${verdict.pass ? "PASS" : "FAIL"}`,
-      );
-    }
-    if (name === "chromium") {
-      const vp = [2560, 1440];
-      const textured = await point(browser, vp, 1, false);
-      const control = await point(browser, vp, 1, true);
-      const verdict = judge(textured, control);
-      result.wide["2560x1440@1"] = { textured, control, ...verdict };
-      console.log(
-        `chromium wide 2560x1440: tex p95 ${textured.p95} max ${textured.max} | ctl p95 ${control.p95} max ${control.max} | ${verdict.pass ? "PASS" : "FAIL"}`,
-      );
-    }
-    await browser.close();
+for (const [name, type] of Object.entries(ENGINES)) {
+  const browser = await type.launch();
+  result.engineVersions[name] = browser.version();
+  result.engines[name] = {};
+  const points = [
+    [[1280, 900], 1],
+    [[1280, 900], 2],
+    [[390, 844], 1],
+    [[390, 844], 2],
+  ];
+  for (const [vp, dpr] of points) {
+    const textured = await point(browser, vp, dpr, false);
+    const control = await point(browser, vp, dpr, true);
+    const verdict = judge(textured, control);
+    result.engines[name][`${vp[0]}x${vp[1]}@${dpr}`] = {
+      textured,
+      control,
+      ...verdict,
+    };
+    console.log(
+      `${name} ${vp.join("x")}@${dpr}: tex p95 ${textured.p95} max ${textured.max} load ${textured.loadMs} | ctl p95 ${control.p95} max ${control.max} load ${control.loadMs} | ${verdict.pass ? "PASS" : "FAIL"}`,
+    );
   }
-} finally {
-  rmSync(dir, { recursive: true, force: true });
+  if (name === "chromium") {
+    const vp = [2560, 1440];
+    const textured = await point(browser, vp, 1, false);
+    const control = await point(browser, vp, 1, true);
+    const verdict = judge(textured, control);
+    result.wide["2560x1440@1"] = { textured, control, ...verdict };
+    console.log(
+      `chromium wide 2560x1440: tex p95 ${textured.p95} max ${textured.max} | ctl p95 ${control.p95} max ${control.max} | ${verdict.pass ? "PASS" : "FAIL"}`,
+    );
+  }
+  await browser.close();
 }
 
 result.pass =

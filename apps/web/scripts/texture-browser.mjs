@@ -8,6 +8,7 @@ import {
   GROUNDS_CLIP,
 } from "./texture-harness.mjs";
 import { decodePng, regionStats } from "./texture-image.mjs";
+import { servePage } from "./texture-server.mjs";
 
 export const ENGINES = { chromium, webkit, firefox };
 export const THEMES = ["light", "dark"];
@@ -18,9 +19,10 @@ export function machine() {
   return `${os.type()} ${os.release()} ${os.arch()}, ${cpus[0]?.model ?? "unknown cpu"}, ${cpus.length} cores`;
 }
 
-// Load harness HTML and wait until the data-URI SVG backgrounds have painted.
+// Load harness HTML over HTTP (the tiles are /textures/*.webp files) and wait
+// until the backgrounds have painted.
 export async function load(page, opts) {
-  await page.setContent(buildHarness(opts), { waitUntil: "load" });
+  await page.goto(await servePage(buildHarness(opts)), { waitUntil: "load" });
   await page.evaluate(
     () =>
       new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
