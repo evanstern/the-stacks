@@ -9,6 +9,11 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import {
+  floors,
+  luminanceOfHex,
+  sourceSha256,
+} from "../scripts/texture-source.mjs";
 
 const GEN = new URL("../scripts/texture-gen.mjs", import.meta.url).pathname;
 const CSS = new URL("../app/styles/textures.css", import.meta.url).pathname;
@@ -124,4 +129,144 @@ test("a ground token change renames the tiles baked on it", async () => {
       `${theme} --${token} is not baked into a tile name`,
     );
   }
+});
+
+// ---- Gate 1 (spec 142, T013): the committed measurement, checked without a
+// browser. Re-measure with `pnpm --filter @the-stacks/web textures:measure`.
+
+const measured = JSON.parse(
+  readFileSync(
+    new URL("../app/styles/texture-measurements.json", import.meta.url),
+    "utf8",
+  ),
+);
+const LIMITS = floors();
+const GROUNDS = ["parchment-fibre", "parchment-mottle", "stone", "page"];
+const ENGINE_NAMES = ["chromium", "webkit", "firefox"];
+
+test("Gate 1: measurements are fresh for the current tokens, textures and materials", () => {
+  assert.equal(
+    measured.sourceSha256,
+    sourceSha256(),
+    "Textures changed. Run `pnpm --filter @the-stacks/web textures:measure`.",
+  );
+});
+
+test("Gate 1: all 3 engines x 2 ratios x 2 themes x 4 grounds are present (48 samples)", () => {
+  let count = 0;
+  for (const engine of ENGINE_NAMES) {
+    for (const dpr of ["dpr1", "dpr2"]) {
+      for (const theme of ["light", "dark"]) {
+        for (const ground of GROUNDS) {
+          const s = measured.engines?.[engine]?.[dpr]?.[theme]?.[ground];
+          assert.ok(s, `missing sample ${engine}/${dpr}/${theme}/${ground}`);
+          assert.ok(
+            s.n > 0,
+            `empty sample ${engine}/${dpr}/${theme}/${ground}`,
+          );
+          count++;
+        }
+      }
+    }
+  }
+  assert.equal(count, 48);
+});
+
+test("Gate 1: light floors hold (p0.5 luminance at or above the declared floor)", () => {
+  const fails = [];
+  for (const [engine, byDpr] of Object.entries(measured.engines)) {
+    for (const [dpr, themes] of Object.entries(byDpr)) {
+      for (const ground of GROUNDS) {
+        const s = themes.light[ground];
+        const floor = LIMITS.light[ground];
+        if (luminanceOfHex(s["p0.5"]) < luminanceOfHex(floor)) {
+          fails.push(
+            `${engine}/${dpr}/light/${ground}: p0.5 ${s["p0.5"]} below floor ${floor}`,
+          );
+        }
+      }
+    }
+  }
+  assert.deepEqual(fails, []);
+});
+
+test("Gate 1: dark ceilings hold (p99.5 luminance at or below the declared ceiling)", () => {
+  const fails = [];
+  for (const [engine, byDpr] of Object.entries(measured.engines)) {
+    for (const [dpr, themes] of Object.entries(byDpr)) {
+      for (const ground of GROUNDS) {
+        const s = themes.dark[ground];
+        const ceil = LIMITS.dark[ground];
+        if (luminanceOfHex(s["p99.5"]) > luminanceOfHex(ceil)) {
+          fails.push(
+            `${engine}/${dpr}/dark/${ground}: p99.5 ${s["p99.5"]} above ceiling ${ceil}`,
+          );
+        }
+      }
+    }
+  }
+  assert.deepEqual(fails, []);
+});
+
+test("Gate 1: both wide windows are covered by one tile and meet the page limits", () => {
+  for (const size of ["2560x1440", "3840x2160"]) {
+    const w = measured.wide?.[size];
+    assert.ok(w, `missing wide entry ${size}`);
+    assert.equal(w.tileCoversViewport, true, `${size}: tile does not cover`);
+    assert.ok(
+      luminanceOfHex(w.light["p0.5"]) >= luminanceOfHex(LIMITS.light.page),
+      `${size} light p0.5 ${w.light["p0.5"]} below floor-page`,
+    );
+    assert.ok(
+      luminanceOfHex(w.dark["p99.5"]) <= luminanceOfHex(LIMITS.dark.page),
+      `${size} dark p99.5 ${w.dark["p99.5"]} above ceil-page`,
+    );
+  }
+});
+
+test("Gate 1: the accessibility drop leaves no texture (every number under 0.5)", () => {
+  for (const [engine, byQuery] of Object.entries(measured.accessibilityDrop)) {
+    for (const [query, grounds] of Object.entries(byQuery)) {
+      if (grounds === "unsupported") {
+        assert.notEqual(engine, "chromium", "chromium must report numbers");
+        continue;
+      }
+      for (const [ground, v] of Object.entries(grounds)) {
+        assert.ok(
+          typeof v === "number" && v < 0.5,
+          `${engine}/${query}/${ground}: ${v}`,
+        );
+      }
+    }
+  }
+  for (const query of ["forced-colors", "contrast-more"]) {
+    assert.equal(
+      typeof measured.accessibilityDrop.chromium?.[query],
+      "object",
+      `chromium has no numbers for ${query}`,
+    );
+  }
+});
+
+test("materials.css drops textures for forced colours and more contrast on every material class and body", () => {
+  const src = readFileSync(
+    new URL("../app/styles/materials.css", import.meta.url),
+    "utf8",
+  );
+  const m = src.match(
+    /@media\s*\(forced-colors:\s*active\),\s*\(prefers-contrast:\s*more\)\s*\{([^{}]*)\{([^}]*)\}/,
+  );
+  assert.ok(m, "accessibility drop block missing from materials.css");
+  const selectors = m[1].split(",").map((s) => s.trim());
+  for (const cls of [
+    ".parchment-fibre",
+    ".parchment-mottle",
+    ".stone",
+    ".stone-chip",
+    ".end-caps",
+    "body",
+  ]) {
+    assert.ok(selectors.includes(cls), `drop block omits ${cls}`);
+  }
+  assert.match(m[2], /background-image:\s*none/);
 });
