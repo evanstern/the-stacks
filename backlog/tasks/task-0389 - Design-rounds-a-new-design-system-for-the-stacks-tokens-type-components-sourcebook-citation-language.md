@@ -160,4 +160,7 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 T019 landed bd622ce4: serif/index.html lists Source Serif 4 (71 KB), Literata (102 KB) and Crimson Pro (79 KB), each OFL-1.1 and verified at upstream. No other-origin requests. Awaiting the operator pick (T020).
 
 T020: operator picked Literata (2026-12-09, question card). Recorded as OQ4 in decision.md §5 Rulings.
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Phases 9 and 8 are in one dispatch: T034 ships Literata, then T035, T032, T033 and T036. T035 and T036 are tagged haiku but folded into the sonnet dispatch, since they depend on T034 and T033 in the same run.
 <!-- SECTION:NOTES:END -->
