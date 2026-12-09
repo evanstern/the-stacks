@@ -35,7 +35,7 @@ Spec: specs/142-design-system
 - [ ] #8 Spec phase: US5 — texture gates, cross-engine, performance
 - [ ] #9 Spec phase: US3 — serif checkpoint
 - [x] #10 Spec phase: US1 — the stream in B5b materials
-- [ ] #11 Spec phase: US2 — book surfaces
+- [x] #11 Spec phase: US2 — book surfaces
 - [ ] #12 Spec phase: US4 — entity links and possessives
 - [ ] #13 Spec phase: Specimen route and state shots (Gate 4)
 - [ ] #14 Spec phase: US3 — the serif ships
