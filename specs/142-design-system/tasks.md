@@ -270,7 +270,7 @@ Needs T020.
 - [ ] T039 [P] [haiku] In `docs/design/design-system/decision.md` §7, append to each open item a
       pointer to its resolution: the spec 142 requirement, research entry or card. Do not change any
       ruling. **Done:** each of the 12 items has a pointer.
-- [ ] T040 [orchestrator] Create follow-up cards with the `backlog` CLI, each with an ordered place
+- [x] T040 [orchestrator] Create follow-up cards with the `backlog` CLI, each with an ordered place
       or a revisit trigger (constitution XIII):
       - the SRD Cover table bug: the Three-Quarters row split in two in `packages/srd` `rule.json`;
       - entity links for spells, conditions, actions, rules and items (research R11);
