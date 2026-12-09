@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T23:21:00Z'
+updated_date: '2026-12-09T23:22:00Z'
 labels:
   - design
   - ui
@@ -167,4 +167,6 @@ Phases 9 and 8 are in one dispatch: T034 ships Literata, then T035, T032, T033 a
 T037: operator signed off the built look (2026-12-09). OQ-A: accept, amend the 1.5:1 rule; dark materials separate by frame, shadow and caps (p50 parchment 1.39:1, stone 1.21:1). OQ-B: stone at 390px is enough as built. OQ-C: person nouns stay plain. Recorded in decision.md §5. No change was requested, so no follow-up cards.
 
 T040 follow-up cards: TASK-0390 SRD Cover table row split (bug, next data-fix sweep); TASK-0391 entity links for the other five kinds (trigger: stream names them); TASK-0392 structured table and stat-block passages (trigger: ingest keeps structure); TASK-0393 roll-row why grid with a rule chip (trigger: engine attaches a rule citation).
+
+T041: Design System artifact updated to version 1796858535-4679 (https://claude.ai/artifact/NZP2fCE3fPZPK2hz5mRWQA). Changes: Literata in the type tokens and README; textures described as raster WebP tiles with the seam gate; OQ-A rule amended; a regenerate/measure/check section. The font binaries are not in the artifact, so its previews render the serif fallback. Card AC #4 was already ticked at first publish.
 <!-- SECTION:NOTES:END -->
