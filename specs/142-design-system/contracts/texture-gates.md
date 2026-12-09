@@ -49,18 +49,20 @@ It has three modes:
 4. Compute WCAG relative luminance for each pixel. Sort the pixels by it.
 5. Take the pixels at the 0.5th, 50th and 99.5th percentiles (index `floor(q × (n − 1))`).
 6. Record each as a hex colour, with `n`.
-7. Render `wide` mode at 2560×1440 and 3840×2160 in Chromium. Record the page's computed
-   `background-size` and whether one tile covers the viewport.
+7. Render `wide` mode at 2560×1440 and 3840×2160 in Chromium, light and dark. Record the page's
+   computed `background-size`, whether one tile covers the viewport, and the page's p0.5, p50 and
+   p99.5.
 8. In WebKit at 390×844, scroll a 3000px-tall page by 1000px. Record whether the page texture
    pixels at a fixed viewport point are unchanged (`fixed` holds) or moved.
-9. Emulate `forcedColors: 'active'`, then `contrast: 'more'`. Record the luminance standard
-   deviation inside each block.
+9. Emulate `forcedColors: 'active'`, then `contrast: 'more'`, in each engine that supports the
+   emulation. Record the luminance standard deviation inside each block. Record an engine that
+   does not support an emulation as `"unsupported"`, not as a number.
 
 ### Output (`texture-measurements.json`)
 
 ```json
 {
-  "sourceSha256": "<sha256 of textures.css bytes followed by materials.css bytes>",
+  "sourceSha256": "<sha256 of: the three app.css token blocks as the token test extracts them, then textures.css, then materials.css>",
   "measuredAt": "<ISO date>",
   "machine": "<os and cpu, no user names>",
   "engines": {
@@ -75,7 +77,8 @@ It has three modes:
     "webkit": {},
     "firefox": {}
   },
-  "wide": { "2560x1440": { "backgroundSize": "", "tileCoversViewport": true },
+  "wide": { "2560x1440": { "backgroundSize": "", "tileCoversViewport": true,
+                          "light": { "p0.5": "", "p50": "", "p99.5": "" }, "dark": {} },
             "3840x2160": {} },
   "webkitFixedAt390": true,
   "accessibilityDrop": { "<engine>": { "forced-colors": { "<ground>": 0.0 }, "contrast-more": {} } }
@@ -84,7 +87,8 @@ It has three modes:
 
 ### Check (`apps/web/test/textures.test.mjs`, browser-free, in `pnpm test`)
 
-- `sourceSha256` MUST equal the hash of the current `textures.css` and `materials.css`. On a
+- `sourceSha256` MUST equal the hash of the current `app.css` token blocks, `textures.css` and
+  `materials.css`. A palette edit changes the grounds, so it must force a re-measure. On a
   mismatch, fail with: "Textures changed. Run `pnpm --filter @the-stacks/web textures:measure`."
 - All 3 engines × 2 ratios × 2 themes × 4 grounds MUST be present (48 samples).
 - **Light floors.** For each sample, the luminance of `p0.5` MUST be at or above the luminance of
@@ -92,8 +96,12 @@ It has three modes:
   `floor-page` for the page (`palettes.json`, `B5.light`).
 - **Dark ceilings.** The luminance of `p99.5` MUST be at or below the luminance of `ceil-parchment`,
   `ceil-stone` or `ceil-page` (`B5.dark`).
-- Both `wide` entries MUST have `tileCoversViewport: true`.
-- Every `accessibilityDrop` value MUST be under 0.5.
+- Both `wide` entries MUST have `tileCoversViewport: true`. Their light p0.5 and dark p99.5 MUST
+  meet `floor-page` and `ceil-page` by the same rules.
+- Every numeric `accessibilityDrop` value MUST be under 0.5. Chromium MUST report numbers for both
+  emulations. Another engine may report `"unsupported"`.
+- Independently of the browser, `materials.css` MUST contain the accessibility drop block, and its
+  selector list MUST name every material class and `body`.
 
 ### When a check fails
 
@@ -135,6 +143,10 @@ Run `stream` mode in each engine, headless, at 1280×900 and at 390×844, at rat
 - textured p95 minus control p95 ≤ 4 ms;
 - textured load time minus control load time ≤ 150 ms.
 
+If the control run also misses an absolute bar (p95 ≤ 20 ms or max ≤ 50 ms), the textures are not
+the cause. Apply only the two delta rules for that engine, viewport and ratio, and record
+`"absoluteBarWaived": "control also misses"` in `perf.json`.
+
 Also run `wide` mode at 2560×1440 in Chromium with the stream inside it. The same bar applies.
 
 Record every number in `perf.json`, with the machine description. A fail triggers the raster
@@ -146,8 +158,15 @@ Run against a worktree stack (`pnpm env:up`, then the dev server).
 
 - Sign in as the seeded operator. Use the project's seed or example-config credentials. Never type
   a real password.
-- Shoot `/design`, `/play/fixtures/<name>` and `/books` at 1280×900 and 390×844, light and dark.
-  Shoot `/design` at 2560×1440 light.
+- Shoot `/design`, `/play/fixtures/<name>`, `/ask` (empty state) and `/books` at 1280×900 and
+  390×844, light and dark. Shoot `/design` at 2560×1440 light.
+- For each element with a material class, record its computed `background-image` and
+  `background-color`. `background-image` MUST NOT be `none`, except on `.stone-chip`.
+  `background-color` MUST equal the computed value of its ground token (`--parchment` or
+  `--stone`).
+- Record the computed `background-image` of `body`. Sample a 200×200 CSS px region of the main area
+  that holds no block. Its luminance standard deviation MUST be above 0.5, so the page texture
+  shows.
 - For each pair of DOM-adjacent elements that both carry a material class, record the gap between
   their border boxes. Every gap MUST be at least 10px.
 - At 390×844 on `/play/fixtures/<name>`, at least one `.stone` element MUST be in the viewport.

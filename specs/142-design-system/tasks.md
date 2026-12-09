@@ -37,9 +37,10 @@
       shape and `--check` to exit 1 when `textures.css` is stale. **Done:**
       `node apps/web/scripts/texture-gen.mjs --check` exits 0.
 - [ ] T004 [P] [haiku] Edit `docs/design/design-system/round-5/texture-gen.py`. Rename its `mottle`
-      key to `stone-mottle`. Add `parchment-mottle` as `mottle(PL, .75)` (light) and
-      `mottle(PD, 1.5)` (dark). Do not change any other value. **Done:**
-      `python3 -I texture-gen.py <scratch>/t.json` writes a file equal to `textures.json`.
+      key to `stone-mottle`, and update the swatch mode's references to that key. Add
+      `parchment-mottle` as `mottle(PL, .75)` (light) and `mottle(PD, 1.5)` (dark). Do not change any
+      other value. **Done:** `python3 -I texture-gen.py <scratch>/t.json` writes a file equal to
+      `textures.json`. `python3 -I texture-gen.py <scratch>/s.html` still writes the swatch page.
 - [ ] T005 [haiku] Create `apps/web/test/textures.test.mjs` (node:test). Assert that the generator's
       `--json` output equals `docs/design/design-system/round-5/textures.json` for all 8 values. Assert
       that `textures.css` equals the generator's output. **Done:** the test passes. Changing one
@@ -52,18 +53,21 @@ No story work starts before this phase is done.
 - [ ] T006 [sonnet] Rewrite the three token blocks of `apps/web/app/app.css` per
       `contracts/tokens.md`. Remove every Daylight value and the Daylight comment. Add the
       `--color-*` aliases in `@theme inline` for each new colour token. Import
-      `./styles/textures.css` and `./styles/materials.css` after the token blocks. **Done:** the app
-      builds. Every token in the contract is present in all three blocks.
+      `./styles/textures.css` and `./styles/materials.css` directly after `@import "tailwindcss";`
+      (CSS requires every `@import` before other rules). **Done:** the app builds. Every token in the
+      contract is present in all three blocks.
 - [ ] T007 [P] [sonnet] Create `apps/web/test/tokens.test.mjs`. For each row of
       `contracts/tokens.md`, assert that the `app.css` value equals its source (`palettes.json`
       key, or the reference `<style>` value). Move the dark-blocks byte-identical assertion here from
-      `contrast.test.mjs`. **Done:** the test passes. Changing one token value makes it fail.
+      `contrast.test.mjs`. Extend the existing hex-only parser to read `rgba(...)` values, which
+      `--shadow` and the vignettes use. **Done:** the test passes. Changing one token value makes it
+      fail.
 - [ ] T008 [P] [sonnet] Rewrite `apps/web/test/contrast.test.mjs` per "Contrast pairs" in
       `contracts/tokens.md`. Port the rules of `round-5/contrast-check.py` and add the extra pairs.
       Read palette pairs from `palettes.json` and extra pairs from `app.css`. **Done:** the test
       reports every failing pair by name and ratio, and passes with zero failures.
-- [ ] T009 [P] [sonnet] Create `apps/web/app/styles/materials.css` per `contracts/materials.md`:
-      the six classes, the page recipe on `body` (with `background-size: max(2048px, 100vw, 100vh)`),
+- [ ] T009 [P] [sonnet] Create `apps/web/app/styles/materials.css` per `contracts/materials.md`.
+      Wrap every rule in `@layer components` ("Cascade" in the contract). Include the six classes, the page recipe on `body` (with `background-size: max(2048px, 100vw, 100vh)`),
       and the accessibility drop block. Remove `bg-background` from the `body` rule in `app.css`, so
       the page recipe owns it. **Done:** a page with one block per class matches
       `round-5/b5b-mechanics.html` by eye in Brave, light and dark. `ci:check` is green.
@@ -72,6 +76,10 @@ No story work starts before this phase is done.
       resolves to `--font-serif`.
 
 **Checkpoint:** the app runs with B5 colours on paper. No component carries a material yet.
+
+**Rule for T021-T024 and T026.** When a surface gains a material class, remove its `bg-*`,
+`border*`, `rounded-*`, `shadow-*` and padding utilities. Utilities sit above `@layer components`
+and would override the material ("Cascade" in `contracts/materials.md`).
 
 ## Phase 3: US5 — texture gates, cross-engine, performance
 
@@ -156,9 +164,12 @@ This phase runs beside Phases 5 to 8. Only T034 waits for it.
       and "Attack". **Done:** `test/play/noun-text.test.tsx` asserts the classes and the unchanged
       facts, and passes.
 - [ ] T025 [haiku] [US1] Create `apps/web/test/paper-surfaces.test.mjs`. For every file the
-      materials contract lists as paper, assert that it contains none of the class names
-      `parchment-fibre`, `parchment-mottle`, `stone`, `stone-chip` and `end-caps`, and no
-      `--tex-` reference. **Done:** the test passes. Adding `stone` to `roll-row.tsx` makes it fail.
+      materials contract lists as paper only (every row for that file is paper), assert that it
+      contains none of the class tokens `parchment-fibre`, `parchment-mottle`, `stone`, `stone-chip`
+      and `end-caps`, matched as whole class tokens (so `stone` does not match `milestone`), and no
+      `--tex-` reference. Skip files with both paper and material rows (`transcript.tsx`,
+      `ask.tsx`); T022 and T027 cover those with per-row render assertions. **Done:** the test
+      passes. Adding `stone` to `roll-row.tsx` makes it fail.
 
 **Checkpoint:** `/play/fixtures/<name>` shows B5b materials at 1280px and 390px.
 
@@ -179,7 +190,8 @@ This phase runs beside Phases 5 to 8. Only T034 waits for it.
 - [ ] T028 [P] [sonnet] [US2] Make page and section headings `.section-heading` in
       `apps/web/app/routes/books.tsx`, `apps/web/app/components/sources.tsx`,
       `apps/web/app/routes/settings.tsx` and `apps/web/app/routes/about.tsx`. Keep every surface
-      paper. Keep every status pill's word. **Done:** `test/books.test.mjs` and
+      paper. In `apps/web/app/components/ui/sheet.tsx`, change the panel's `bg-background` to
+      `bg-card`, so slide-out panels are paper and not flat page. Keep every status pill's word. **Done:** `test/books.test.mjs` and
       `test/settings-invite.test.tsx` pass. `test/paper-surfaces.test.mjs` passes.
 
 ## Phase 7: US4 — entity links and possessives
@@ -215,7 +227,9 @@ Needs Phase 3 done.
 - [ ] T033 [sonnet] Write `apps/web/scripts/render-states.mjs` per Gate 4. Run it on a worktree
       stack (`pnpm env:up`). Fix any gap under 10px in the container that stacks the blocks. Commit
       the shots and `docs/design/design-system/build/states.json`. Run `pnpm env:down` after.
-      **Done:** every gap ≥ 10px, stone in view at 390px, zero cross-origin requests.
+      **Done:** `states.json` shows every gap ≥ 10px, every material block with its ground colour and
+      a texture (chips excepted), a textured page region, stone in view at 390px, and zero
+      cross-origin requests.
 
 ## Phase 9: US3 — the serif ships
 

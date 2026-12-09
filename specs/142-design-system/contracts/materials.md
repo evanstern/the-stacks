@@ -16,6 +16,16 @@ wins and the difference is listed under "Deviations".
 | `.end-caps` (with a material class) | as its material | as its material | as its material | top and bottom 2px rules in `--cap` (parchment) or `--stone-cap` (stone), plus 5px diamonds at each end | `--lift` | 0 |
 | `.section-heading` | inherits | none | none | 2px `--rubric` bottom rule | none | none |
 
+### Cascade
+
+- Import `textures.css` and `materials.css` at the top of `app.css`, directly after
+  `@import "tailwindcss";`. CSS requires every `@import` before other rules.
+- Wrap every rule in `materials.css` in `@layer components`.
+- Tailwind utilities sit above that layer. A surface that gains a material class MUST drop its
+  `bg-*`, `border*`, `rounded-*`, `shadow-*` and padding utilities, or they override the material.
+- Gate 4 checks the computed `background-image` and `background-color` of every material block, so
+  a leftover utility fails there even when a class-presence test passes.
+
 ### Recipes
 
 - **Material background.** `background: var(<texture>), radial-gradient(ellipse at 50% 40%,
@@ -97,7 +107,7 @@ classes; their values change through the tokens.
 | Sources button and panel body | `apps/web/app/components/sources.tsx` | paper | no | existing |
 | Shell, sidebar, bottom tab bar | `apps/web/app/shell/shell.tsx` | paper | no | existing |
 | Settings, sign-in, invite redeem, About | `routes/settings.tsx`, `sign-in.tsx`, `invite-section.tsx`, `routes/about.tsx` | paper | no | existing |
-| Panel (Sheet) | `apps/web/app/components/panel.tsx` | paper | no | `test/no-dialog.test.mjs` |
+| Panel (Sheet) | `apps/web/app/components/panel.tsx`, `apps/web/app/components/ui/sheet.tsx` (change `bg-background` to `bg-card`) | paper | no | `test/no-dialog.test.mjs` |
 | Page | `apps/web/app/app.css` (`body`) | page | no | `test/textures.test.mjs` |
 
 ### Tight parchment

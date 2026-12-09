@@ -190,7 +190,7 @@ without re-measuring and confirm `ci:check` fails on the stale hash.
 **Acceptance Scenarios**:
 
 1. **Given** the committed measurement file, **When** `pnpm ci:check` runs, **Then** it fails if
-   the file's source hash differs from the current texture and material CSS.
+   the file's source hash differs from the current token blocks, texture CSS and material CSS.
 2. **Given** the measurement file, **When** `pnpm ci:check` runs, **Then** it fails if any light
    p0.5 is darker than its declared floor, or any dark p99.5 is lighter than its declared ceiling,
    in any engine at any device pixel ratio.
@@ -359,15 +359,17 @@ without re-measuring and confirm `ci:check` fails on the stale hash.
   (48 samples). Every light p0.5 is at or above its declared floor's luminance. Every dark p99.5 is
   at or below its declared ceiling's luminance.
 - **SC-004**: Under `forced-colors: active` and `prefers-contrast: more`, the standard deviation of
-  luminance inside every material block is under 0.5 levels of 255 in all 3 engines.
+  luminance inside every material block is under 0.5 levels of 255 in every engine whose emulation
+  Playwright supports (at least Chromium). `materials.css` drops textures for every material class
+  and `body` in one media block.
 - **SC-005**: The 300-row harness meets the performance bar in `contracts/texture-gates.md` in all
   3 engines, at 1280×900 and 390×844, at device pixel ratios 1 and 2.
 - **SC-006**: At 2560×1440 and 3840×2160 the page shows no tile boundary inside the viewport.
 - **SC-007**: On `/design` and `/play/fixtures/<name>`, every gap between adjacent material blocks
   is at least 10px at 1280px and 390px.
 - **SC-008**: No rendered breadcrumb or source card matches `/\bp(g)?\.\s?\d+/`.
-- **SC-009**: The app requests zero cross-origin resources on `/play`, `/ask`, `/books` and
-  `/design` (checked by the state-render script).
+- **SC-009**: The app requests zero cross-origin resources on `/play/fixtures/<name>`, `/ask`,
+  `/books` and `/design` (checked by the state-render script).
 - **SC-010**: The operator signs off the final visual review against `round-5/b5b-full/`, with
   OQ-A and OQ-B ruled and recorded in the decision record.
 
@@ -386,6 +388,23 @@ without re-measuring and confirm `ci:check` fails on the stale hash.
 - Any new font for sans or mono.
 - Retuning colours or textures for taste. A texture strength change is allowed only to restore a
   failed floor or ceiling (contracts/texture-gates.md).
+
+## Choices this spec makes
+
+The decision record does not settle these. The spec settles them; T037 shows the visible ones to the
+operator.
+
+- The operator-only `/design` specimen route, and `playwright` as a devDependency (plan.md,
+  Complexity Tracking).
+- `--rubric` as the app name for the decision record's `--accent` (research R2).
+- The page tile scales up past 2048px (`background-size: max(2048px, 100vw, 100vh)`). The operator
+  has not seen a scaled tile (research R7).
+- Every noun expansion (monster, character, NPC) is a stone stat block with end caps. The mockup
+  shows only a monster's. Character and NPC facts are words (role, appearance), not numbers.
+- Thresholds: serif ≤ 200 KB, raster fallback ≤ 600 KB, 10px between material blocks, tight
+  parchment under 40ch or three lines, and the performance bar numbers in
+  `contracts/texture-gates.md`.
+- The seven-family serif longlist (research R17). It is a starting point, not a pick.
 
 ## Open questions for the operator
 
