@@ -75,3 +75,31 @@ Homebrewery PHB theme https://github.com/naturalcrit/homebrewery/blob/master/the
 Takeaways for an original take: own serif/sans pairing (never Mrs Eaves, Scala, Bookmania, Tiamat);
 one game-data red distinct from link colour; entity-type hues each with a glyph; parchment as a
 tint, never a texture; 65–75ch measure; dark mode designed, not inverted.
+
+## 5. D&D Beyond parchment, measured live (2026-12-09, after round 2)
+
+The operator found round 2's flat tints did not read as parchment and asked for something closer
+to D&D Beyond. Measured with computed styles on the 2024 Basic Rules pages
+(https://www.dndbeyond.com/sources/dnd/br-2024/playing-the-game and …/creature-stat-blocks) and
+the compendium CSS:
+
+- **Parchment is mostly texture, not colour.** The site body is `#f9f9f9` plus a repeating
+  `background_texture.png` and per-book edge art (`compendium-phb-2k.png`). Read-aloud, rules-text
+  and quote boxes in older books are `border-image` PNGs with `fill`, so the image paints both the
+  frame and the mottled interior. Older stat blocks are `#fefcef` plus `mm_statbg_sm.jpg`.
+- **The text column itself stays near-white.** Parchment appears as *objects on the page*, not as
+  the page.
+- **2024 rules sidebar:** solid warm tan `#ebd6c1`, heavy dark top and bottom rules with ornament
+  end caps, lifted by `filter: drop-shadow(0 5px 8px #ccc)`.
+- **2024 stat block:** warm stone `#f6f3ee`, `1px #a7a3a0` border plus an inset outline at
+  `-4px` (a double frame), `8px` radius, `box-shadow: 0 5px 8px #aaa`. Section headers carry a
+  `2px #7a3c2f` oxblood underline. Ability table cells are tinted `#ede6d9` / `#ded4cc` /
+  `#d8dad1` / `#d0caca`.
+
+What round 2 lacked, in order of effect: **lift** (the drop shadow; Ledger had banned shadows),
+**the frame** (double rule or heavy top and bottom rules), **a warmer, pinker tan** for sidebars,
+**tinted table cells**, and **grain**.
+
+Grain without an image file: an inline SVG `feTurbulence` noise as a `data:` URI background at low
+opacity is self-contained (no network, no asset, no CDN), so it stays inside constitution XII and
+the no-external-resources rule. Colours here are measured for reference; our tokens stay our own.
