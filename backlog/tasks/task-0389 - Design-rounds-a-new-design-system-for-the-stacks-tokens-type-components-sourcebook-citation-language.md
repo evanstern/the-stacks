@@ -109,4 +109,8 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Design System artifact published (version 1796836837-bf25, https://claude.ai/artifact/NZP2fCE3fPZPK2hz5mRWQA). Contents: tokens.json (53 tokens, light and dark, app names per spec 142 contracts/tokens.md), a brand-book README, 13 components with previews (Parchment, Stone, RoomBlock, Narration, StatBlock, SourceCard, CitationChip, EntityLink, PartyPanel, StatusStrip, RollRow, TalkRow, Composer), bundle.css with textures, and a cover. Serif marked pending T020; OQ-A noted as open. T041 still refreshes it after T020 and T037.
 
 spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundational — tokens, materials, type tokens: 5/5 · US5 — texture gates, cross-engine, performance: 0/7 · US3 — serif checkpoint: 0/3 · US1 — the stream in B5b materials: 0/5 · US2 — book surfaces: 0/3 · US4 — entity links and possessives: 0/3 · Specimen route and state shots (Gate 4): 0/2 · US3 — the serif ships: 0/3 · Final visual review: 0/1 · Records and the Design System artifact: 0/4 · Close: 0/2
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Phase 2 done: T006 309cb8e8, T010 a8c73933 (folded into the T006 dispatch because both edit app.css), T009 437c1e1e, T007 93d71a43, T008 c253e358 (437 contrast pairs, 0 failures). ci:check green.
 <!-- SECTION:NOTES:END -->
