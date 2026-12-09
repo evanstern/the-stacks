@@ -208,6 +208,9 @@
 @custom-variant narrow (@media (width <= 700px));
 
 @theme {
+  --font-serif:
+    ui-serif, "Iowan Old Style", Charter, "Bitstream Charter", Cambria, Georgia,
+    serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
