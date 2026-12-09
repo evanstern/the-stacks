@@ -19,6 +19,8 @@ ordinal: 371000
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
 Design a new, coherent design system for the-stacks before further UI build-out. The direction is not knowable until the operator has seen options, so this runs as pdlc:design-rounds. Inputs: the existing app surfaces (Ask, Library, Table/MUD stream, margin, composer, citations), vision.md goals (AI DM, assisted DM, multiplayer, codex, maps), research on VTTs (Foundry, Roll20, Owlbear, DDB Game Log) and MUD clients, and D&D Beyond's sourcebook reader as the look-and-feel reference for books and citations (vocabulary only, never its brand or assets). Deliverables: round option files under docs/design/design-system/, a decision record, the published Design System artifact (https://claude.ai/artifact/NZP2fCE3fPZPK2hz5mRWQA), then a spec written against the chosen direction.
+
+Spec: specs/142-design-system
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
