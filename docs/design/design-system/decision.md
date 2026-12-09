@@ -115,7 +115,7 @@ Do not reintroduce flat tints as the parchment treatment. Do not ship a dark sur
 | Rejected | Reason |
 |---|---|
 | Heavy near-black sidebar rules and caps on every block | Too loud. The operator liked caps but asked to turn them down and use them in select places. |
-| **B3b/B3c tan sidebar split** (tan for the world, stone for books) | Two parchment tones added noise without a rule a reader could learn. B3a's single material was kept. |
+| **B3b/B3c tan sidebar split** (tan for the world, stone for books) | The operator said "Stone's borders and parchment colors are about right" and chose to develop B3a Stone. The tan material was dropped in favour of Stone's colours. The record gives no reason against the tan split itself. |
 | Grain at alpha .05 | Measured invisible (SD 0.76 of 255). The operator saw it as drab and flat. |
 
 Do not reintroduce near-black rules or caps on every block. Do not set texture strength by eye on a single screen. Measure it.
@@ -146,6 +146,16 @@ None. B5b is chosen as built.
 
 The back link in the mockup reads "← Round 1". That text is a mockup artifact, not a design choice. Do not carry it into the app.
 
+### Rulings
+
+The operator ruled OQ1-OQ3 on 2026-12-09, by question card.
+
+| Id | Ruling |
+|---|---|
+| OQ1 fonts | Bundle one open-licence (OFL) serif, self-hosted from the app's own container, for narration and book text. There is still no CDN. The sans and mono stay system stacks. This amends "no CDN and no webfont" to "no CDN; one bundled OFL serif". |
+| OQ2 entity hues | Keep the six hues (spell, condition, action, rule, item, monster), each with its glyph. Every hue passes 4.5:1 on paper, parchment, stone and their texture floors. The glyph keeps colour from being the only cue. |
+| OQ3 book themes | One house style for all books. The spec defines no per-book theming hooks. A later card may add them if a real imported book needs it. |
+
 ## 6. Binding constraints
 
 ### Phase 2 constraints (from the card, still binding)
@@ -155,7 +165,7 @@ The back link in the mockup reads "← Round 1". That text is a mockup artifact,
 - Status is never colour alone.
 - Support 1280px and 390px.
 - Screen-reader parity with the stream.
-- No CDN and no webfont. Use system-ui stacks (chat-ui decision). Bundled fonts is OQ1.
+- No CDN. One bundled OFL serif, self-hosted from the app's own container, for narration and book text (OQ1 ruling; amends the chat-ui "no CDN and no webfont" constraint). The sans and mono stay system stacks.
 - Every ruling shows a why (rule, DC, primitive).
 - Library citations carry book, section and quote span.
 - No proprietary content. D&D Beyond is vocabulary only.
@@ -168,17 +178,9 @@ The back link in the mockup reads "← Round 1". That text is a mockup artifact,
 3. End caps appear only on room blocks and stat blocks.
 4. Status is never colour alone. Every status carries a word. Every entity link carries a glyph.
 
-## 7. Open questions for the spec
+## 7. Open implementation questions for the spec
 
-These were asked in round 1 and never ruled. B5b does not settle them.
-
-| Id | Question |
-|---|---|
-| OQ1 | Bundled OFL fonts, or system stacks. |
-| OQ2 | Entity colour coding (six hues plus glyphs: spell, condition, action, rule, item, monster), or one link colour plus a glyph. |
-| OQ3 | Per-book theming hooks, or one house style. |
-
-Implementation questions. Each is stated without an answer.
+OQ1-OQ3 are ruled (see "Rulings" in section 5). These questions stay open. Each is stated without an answer.
 
 1. Inline SVG noise, or pre-rendered bundled texture images. What does rendering cost on long streams.
 2. Texture under forced-colors and high-contrast mode. It should drop.
