@@ -65,3 +65,25 @@ test("Initiative list only with a non-empty order", () => {
   expect(html).toContain('aria-label="Initiative"');
   expect(html).toContain('aria-current="step"');
 });
+
+test("party rows and the Initiative section are stone blocks; vitals in tabular mono", () => {
+  const html = renderToStaticMarkup(
+    <PartyPanel
+      rows={[row({})]}
+      order={[
+        {
+          combatantId: "x",
+          label: "Ana",
+          isActive: true,
+          isNext: false,
+          isViewer: true,
+        },
+      ]}
+    />,
+  );
+  expect(html).toMatch(/<li[^>]*class="stone /);
+  expect(html).toMatch(/<section class="stone"/);
+  expect(html).toContain("section-heading");
+  expect(html).toContain("font-mono tabular-nums");
+  expect(html).not.toMatch(/bg-card|border-border bg/);
+});

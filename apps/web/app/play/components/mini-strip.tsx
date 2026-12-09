@@ -25,7 +25,7 @@ export function MiniStrip({
   return (
     <p
       data-strip="mini"
-      className="hidden border-t border-border bg-card px-3 py-1 text-xs text-muted-foreground narrow:block"
+      className="stone hidden font-mono tabular-nums text-xs text-muted-foreground narrow:block"
     >
       {text}
     </p>

@@ -16,13 +16,13 @@ export function PartyPanel({
     return <p className="text-sm text-muted-foreground">No party yet.</p>;
   }
   return (
-    <div className="flex flex-col gap-4">
-      <ul aria-label="Party" className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2.5">
+      <ul aria-label="Party" className="flex flex-col gap-2.5">
         {rows.map((row) => (
           <li
             key={row.characterId}
             data-own={row.isOwn || undefined}
-            className="rounded-md border border-border bg-card p-3 text-sm"
+            className="stone text-sm"
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold">{row.name}</span>
@@ -35,14 +35,18 @@ export function PartyPanel({
                 {row.controller}
               </span>
             </div>
-            <p className="mt-1 text-muted-foreground">{vitals(row)}</p>
+            <p className="mt-1 font-mono tabular-nums text-muted-foreground">
+              {vitals(row)}
+            </p>
           </li>
         ))}
       </ul>
       {order.length > 0 && (
-        <section>
-          <h3 className="mb-1 text-sm font-semibold">Initiative</h3>
-          <TurnOrder order={order} label="Initiative" />
+        <section className="stone">
+          <h3 className="section-heading mb-1 text-sm font-semibold">
+            Initiative
+          </h3>
+          <TurnOrder order={order} label="Initiative" embedded />
         </section>
       )}
     </div>

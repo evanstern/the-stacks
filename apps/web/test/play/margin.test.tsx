@@ -129,3 +129,20 @@ test("Margin: life state as words, zone chips draft a move", () => {
   expect(html).toContain("saves 0/3, fails 1/3");
   expect(html).toContain('data-zone="z-hall"');
 });
+
+test("Margin: one stone block per section with a section heading and 10px gap", () => {
+  const html = renderToStaticMarkup(
+    <Margin party={party} mode={turn} conditions={[]} />,
+  );
+  expect(html.match(/<section class="stone"/g)).toHaveLength(3);
+  expect(html.match(/section-heading/g)).toHaveLength(3);
+  expect(html).toContain("gap-2.5");
+  expect(html).not.toMatch(/<aside[^>]*(bg-card|border-l)/);
+  expect(html).toContain("tabular-nums");
+});
+
+test("mini-strip is a stone block", () => {
+  const html = renderToStaticMarkup(<MiniStrip party={party} mode={turn} />);
+  expect(html).toMatch(/class="stone /);
+  expect(html).not.toMatch(/bg-card|border-t/);
+});

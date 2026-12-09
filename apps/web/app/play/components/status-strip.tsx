@@ -26,10 +26,7 @@ export function StatusStrip({
       ]
     : [turn];
   return (
-    <p
-      data-strip="status"
-      className="border-t border-border bg-card px-3 py-1 text-xs"
-    >
+    <p data-strip="status" className="stone font-mono tabular-nums text-xs">
       {parts.join(" · ")}
     </p>
   );

@@ -46,3 +46,12 @@ test("no character shows only the turn", () => {
   expect(html).toContain(">Turn: free play<");
   expect(html).not.toContain("HP");
 });
+
+test("the strip is a stone block with engine numbers in tabular mono", () => {
+  const html = renderToStaticMarkup(
+    <StatusStrip own={own} conditions={[]} mode={{ mode: "free" }} />,
+  );
+  expect(html).toMatch(/class="stone /);
+  expect(html).toContain("font-mono tabular-nums");
+  expect(html).not.toMatch(/bg-card|border-t/);
+});
