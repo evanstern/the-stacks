@@ -132,7 +132,7 @@ This phase runs beside Phases 5 to 8. Only T034 waits for it.
       Verify each licence at its upstream licence file. Drop any candidate that is not OFL-1.1 or
       exceeds 200 KB. **Done:** `index.html` lists 2-3 candidates, each with a verified licence.
       No page requests another origin.
-- [ ] T020 [orchestrator] [OPERATOR] Show the operator `serif/index.html` (served at
+- [x] T020 [orchestrator] [OPERATOR] Show the operator `serif/index.html` (served at
       `http://localhost:8389/design-system/serif/index.html`). The operator picks one family. Record
       the pick as ruling OQ4 in `docs/design/design-system/decision.md` §5 "Rulings", with the date
       and the operator's words. **Done:** the decision record names the family. No font file ships
