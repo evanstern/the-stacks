@@ -140,30 +140,30 @@ This phase runs beside Phases 5 to 8. Only T034 waits for it.
 
 ## Phase 5: US1 — the stream in B5b materials
 
-- [ ] T021 [P] [sonnet] [US1] Edit `apps/web/app/play/components/room-block.tsx`. Apply
+- [x] T021 [P] [sonnet] [US1] Edit `apps/web/app/play/components/room-block.tsx`. Apply
       `.parchment-fibre .end-caps`. Make the heading a `.section-heading`. Set the description in
       `font-serif` and the ways and party line in `font-sans`. **Done:**
       `test/play/room-block.test.tsx` asserts the classes and passes.
-- [ ] T022 [P] [sonnet] [US1] Edit `apps/web/app/play/components/transcript.tsx`. Make each
+- [x] T022 [P] [sonnet] [US1] Edit `apps/web/app/play/components/transcript.tsx`. Make each
       `narration` and `narration-stream` row one `.parchment-fibre` block, with a sans speaker
       label and serif prose and dialogue. Make each `talk` row of kind `npc_say` a
       `.parchment-fibre` block (research R14). Set in-character player talk in italic serif on
       paper. Keep every other row paper. Keep `max-width: 68ch` on parchment rows. Give the
       transcript list a gap of at least 10px. **Done:** `test/play/transcript-stream.test.tsx` and
       `test/play/npc-say.test.tsx` assert the classes and pass.
-- [ ] T023 [P] [sonnet] [US1] Apply `.stone` to `party-panel.tsx`, `turn-order.tsx`,
+- [x] T023 [P] [sonnet] [US1] Apply `.stone` to `party-panel.tsx`, `turn-order.tsx`,
       `status-strip.tsx`, `mini-strip.tsx` and each section of `margin.tsx` (one block per section,
       10px gap) in `apps/web/app/play/components/`. Make section headings `.section-heading`. Set
       engine numbers (HP, AC, initiative) in `font-mono tabular-nums`. Keep every status word.
       **Done:** `test/play/party-panel.test.tsx`, `turn-order.test.tsx`, `status-strip.test.tsx`
       and `margin.test.tsx` assert the class and pass. Add a mini-strip assertion to
       `margin.test.tsx` or a new `test/play/mini-strip.test.tsx`.
-- [ ] T024 [sonnet] [US1] Edit `apps/web/app/play/components/noun-text.tsx`. Render the expansion as
+- [x] T024 [sonnet] [US1] Edit `apps/web/app/play/components/noun-text.tsx`. Render the expansion as
       a block-level `.stone .end-caps` element after the noun, max width 520px, in `font-sans`.
       Show the entry's facts as they are today, one per line. Add no field (CR-003). Keep "Talk to"
       and "Attack". **Done:** `test/play/noun-text.test.tsx` asserts the classes and the unchanged
       facts, and passes.
-- [ ] T025 [haiku] [US1] Create `apps/web/test/paper-surfaces.test.mjs`. For every file the
+- [x] T025 [haiku] [US1] Create `apps/web/test/paper-surfaces.test.mjs`. For every file the
       materials contract lists as paper only (every row for that file is paper), assert that it
       contains none of the class tokens `parchment-fibre`, `parchment-mottle`, `stone`, `stone-chip`
       and `end-caps`, matched as whole class tokens (so `stone` does not match `milestone`), and no
@@ -175,7 +175,7 @@ This phase runs beside Phases 5 to 8. Only T034 waits for it.
 
 ## Phase 6: US2 — book surfaces
 
-- [ ] T026 [sonnet] [US2] Edit `apps/web/app/routes/ask.tsx`. Render the source pane's passage as a
+- [x] T026 [sonnet] [US2] Edit `apps/web/app/routes/ask.tsx`. Render the source pane's passage as a
       source card: `.stone .end-caps` for kind `statBlock`, `.parchment-fibre` for every other kind.
       Add the breadcrumb band from `citation.book` and `citation.section` only, joined by ` › `
       (research R10). Show the kind label as a small chip. Set prose in `font-serif`; keep
@@ -183,11 +183,11 @@ This phase runs beside Phases 5 to 8. Only T034 waits for it.
       `.stone-chip` with the numeral in `font-mono` and `--rubric`. Set answer text in
       `font-serif`. Export the source card and the marker so tests can render them. **Done:**
       `/ask` renders without error at 1280px and 390px.
-- [ ] T027 [sonnet] [US2] Create `apps/web/test/ask-surfaces.test.tsx` (vitest). Assert the
+- [x] T027 [sonnet] [US2] Create `apps/web/test/ask-surfaces.test.tsx` (vitest). Assert the
       material per passage kind, the chip class on markers, and the breadcrumb text. Assert that no
       rendered source card matches `/\bp(g)?\.\s?\d+/`, using fixture citations whose section names
       contain digits. **Done:** the test passes.
-- [ ] T028 [P] [sonnet] [US2] Make page and section headings `.section-heading` in
+- [x] T028 [P] [sonnet] [US2] Make page and section headings `.section-heading` in
       `apps/web/app/routes/books.tsx`, `apps/web/app/components/sources.tsx`,
       `apps/web/app/routes/settings.tsx` and `apps/web/app/routes/about.tsx`. Keep every surface
       paper. In `apps/web/app/components/ui/sheet.tsx`, change the panel's `bg-background` to
@@ -196,17 +196,17 @@ This phase runs beside Phases 5 to 8. Only T034 waits for it.
 
 ## Phase 7: US4 — entity links and possessives
 
-- [ ] T029 [sonnet] [US4] Create `apps/web/app/components/entity-link.tsx`. Props: `kind` (one of
+- [x] T029 [sonnet] [US4] Create `apps/web/app/components/entity-link.tsx`. Props: `kind` (one of
       the six), `name`, and the button props `NounText` passes today. Render the glyph (✦ ◐ ➤ § ⚒ ☠)
       with `aria-hidden`, the name in `text-[var(--entity-<kind>)]` with a dotted underline, and a
       visually hidden kind word after the name. **Done:** the component renders all six kinds.
-- [ ] T030 [sonnet] [US4] Edit `apps/web/app/play/components/noun-text.tsx` and
+- [x] T030 [sonnet] [US4] Edit `apps/web/app/play/components/noun-text.tsx` and
       `apps/web/app/play/glossary.ts` only if a helper is needed. Render `monster` entries as
       `EntityLink` kind `monster`. Render `character` and `npc` entries as person nouns (dotted
       underline, inherited colour, no glyph). Wrap the noun and a following `'s`, `’s`, or `'`
       after a final `s` in one `whitespace-nowrap` span, with the suffix outside the button
       (FR-027). **Done:** narration "Snag's" renders as one no-wrap unit.
-- [ ] T031 [sonnet] [US4] Create `apps/web/test/play/entity-link.test.tsx`: glyph per kind,
+- [x] T031 [sonnet] [US4] Create `apps/web/test/play/entity-link.test.tsx`: glyph per kind,
       `aria-hidden` on the glyph, the hue token per kind, the hidden kind word. Extend
       `apps/web/test/play/noun-text.test.tsx`: "Snag's", "Snag’s" and "Bors'" each sit in one
       no-wrap unit, and the button's accessible name excludes the suffix. **Done:** both tests pass.
