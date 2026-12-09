@@ -18,16 +18,16 @@
 
 ## Phase 1: Setup — tooling and the texture generator
 
-- [ ] T001 [orchestrator] [OPERATOR] Ask the operator's go to download Playwright's browser builds
+- [x] T001 [orchestrator] [OPERATOR] Ask the operator's go to download Playwright's browser builds
       (`chromium`, `webkit`, `firefox`) with `pnpm --filter @the-stacks/web exec playwright install
       chromium webkit firefox`. Name the source (Playwright's download host) and the approximate
       size. Record the answer on the card. **Done:** the go is in the card notes.
-- [ ] T002 [haiku] Add `playwright` as a devDependency of `apps/web/package.json`. Add the scripts
+- [x] T002 [haiku] Add `playwright` as a devDependency of `apps/web/package.json`. Add the scripts
       `textures:gen`, `textures:measure`, `textures:perf` and `design:states` named in
       `contracts/texture-gates.md`. Add Playwright's output folders to `.gitignore`. Update
       `pnpm-lock.yaml`. **Done:** `pnpm install --frozen-lockfile` passes. `ci:check` is green
       without browsers installed.
-- [ ] T003 [sonnet] Write `apps/web/scripts/texture-gen.mjs`, a Node port of
+- [x] T003 [sonnet] Write `apps/web/scripts/texture-gen.mjs`, a Node port of
       `docs/design/design-system/round-5/texture-gen.py`. Emit all four keys per theme: `fibre`,
       `parchment-mottle` (`mottle(PL, .75)` light, `mottle(PD, 1.5)` dark), `stone-mottle` and
       `page` (research R1). Reproduce Python's `urllib.parse.quote` with
@@ -36,12 +36,12 @@
       `app.css` (dark blocks byte-identical). Add `--json <path>` to write the `textures.json`
       shape and `--check` to exit 1 when `textures.css` is stale. **Done:**
       `node apps/web/scripts/texture-gen.mjs --check` exits 0.
-- [ ] T004 [P] [haiku] Edit `docs/design/design-system/round-5/texture-gen.py`. Rename its `mottle`
+- [x] T004 [P] [haiku] Edit `docs/design/design-system/round-5/texture-gen.py`. Rename its `mottle`
       key to `stone-mottle`, and update the swatch mode's references to that key. Add
       `parchment-mottle` as `mottle(PL, .75)` (light) and `mottle(PD, 1.5)` (dark). Do not change any
       other value. **Done:** `python3 -I texture-gen.py <scratch>/t.json` writes a file equal to
       `textures.json`. `python3 -I texture-gen.py <scratch>/s.html` still writes the swatch page.
-- [ ] T005 [haiku] Create `apps/web/test/textures.test.mjs` (node:test). Assert that the generator's
+- [x] T005 [haiku] Create `apps/web/test/textures.test.mjs` (node:test). Assert that the generator's
       `--json` output equals `docs/design/design-system/round-5/textures.json` for all 8 values. Assert
       that `textures.css` equals the generator's output. **Done:** the test passes. Changing one
       strength in `texture-gen.mjs` makes it fail.
