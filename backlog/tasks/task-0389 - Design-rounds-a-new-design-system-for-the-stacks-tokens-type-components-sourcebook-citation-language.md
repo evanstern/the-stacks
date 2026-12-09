@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T07:22:00Z'
+updated_date: '2026-12-09T07:23:00Z'
 labels:
   - design
   - ui
@@ -42,4 +42,6 @@ Design a new, coherent design system for the-stacks before further UI build-out.
 Long-running design-rounds worktree: .worktrees/task-0389, branch task-0389-design-system (cut from origin/main 8c3e34cb). Resume here; do not start over. Spec number deliberately unclaimed until the decision exists (design-rounds Phase 5). Design System artifact: https://claude.ai/artifact/NZP2fCE3fPZPK2hz5mRWQA (slug ae9549c1-2b50-4e12-ad3e-bc8c81de2093).
 
 Phase 2 binding constraints (checked by every round): no modals (slide-out panel only); WCAG AA in light and dark, computed (round-1/contrast-check.py); status never colour alone; 1280px and 390px; screen-reader parity with the stream; no CDN and no webfont, system-ui stacks (chat-ui decision; bundled fonts is OQ1); every ruling shows a why (rule, DC, primitive); library citations carry book, section and quote span; no proprietary content, D&D Beyond is vocabulary only; real copy from the greyhollow-ford-duo seed and packages/srd. Round 1 reopens the ratified Daylight palette; option A keeps it as the change-least bound. Finding: packages/srd rule.json Cover table splits the Three-Quarters row in two. Branch is local only: this session has no GitHub connector and the project forbids git push.
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 <!-- SECTION:NOTES:END -->
