@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T21:29:00Z'
+updated_date: '2026-12-09T22:00:00Z'
 labels:
   - design
   - ui
@@ -139,4 +139,6 @@ Operator rulings 2026-12-09 (T016 / R16):
 Probe: ~/.cache/stacks-sweep/t0389/probe/. Operator go on the hosted-dev deploy of b1645490 (same two commands, announced).
 
 Hosted-dev redeployed at b1645490 (Phases 1, 2 and 5-7). deploy-dev exit 0; /health ok, commit b1645490.
+
+T016 implemented in M2 config (3a5b29fa, 228e0baa; re-measure 1b3ed48d; T013 4039e846; perf 0654ed31; cross-engine 5fdaefe8; R16 and contracts amended 2c7c5c2d). Total 302,054 B. Gates 1, 2 and 3 pass in Chromium, WebKit and Firefox, and Firefox dark stone passes after halving the noise colour. WebKit 390@2 absolute bar waived because the control also misses; deltas pass. Defect found: the tiles do not wrap seamlessly, with a 2-5 level step at each 1024 boundary, visible as a grid in materials wider than 1024px. It comes from the SVG filter region, not the raster. Orchestrator ruling: source bug, fix it and add a seam gate; no look change. Same agent, same dispatch.
 <!-- SECTION:NOTES:END -->
