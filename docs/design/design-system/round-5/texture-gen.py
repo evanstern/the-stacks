@@ -24,7 +24,7 @@ def page(rgb, s):
 T = {
   'light': dict(page='#faf8f4', parch='#f5f0e6', slate='#e6e9eb', ink='#1f1c18', pframe='#b9ab95', sframe='#a0a9b1',
                 pv='rgba(90,60,25,.09)', sv='rgba(30,45,60,.10)', sh='rgba(60,40,20,.18)',
-                tex=dict(fibre=fibre(PL, .75), mottle=mottle(SL, .8), page=page(PL, .4))),
+                tex=dict(fibre=fibre(PL, .75), mottle=mottle(SL, .62), page=page(PL, .4))),
   'dark': dict(page='#1b1916', parch='#38312a', slate='#2e3235', ink='#ece6db', pframe='#6b5c45', sframe='#5a636b',
                pv='rgba(0,0,0,.28)', sv='rgba(0,0,0,.28)', sh='rgba(0,0,0,.55)',
                tex=dict(fibre=fibre(PD, 1.5), mottle=mottle(SD, 1.5), page=page(PD, .55))),

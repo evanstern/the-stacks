@@ -76,7 +76,10 @@
    "stone-vignette": "rgba(0,0,0,.28)",
    "floor-parchment": "#2e251c",
    "floor-stone": "#212428",
-   "floor-page": "#171612"
+   "floor-page": "#171612",
+   "ceil-parchment": "#473b29",
+   "ceil-stone": "#2e3236",
+   "ceil-page": "#28221a"
   }
  }
 }

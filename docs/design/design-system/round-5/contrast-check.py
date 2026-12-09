@@ -1,4 +1,5 @@
-# Round 5: floor-* are the measured darkest point of the parchment texture (p0.5),
+# Round 5: ceil-* (dark only) are the measured lightest texture points (p99.5),
+# the worst case for light text. floor-* are the measured darkest point of the parchment texture (p0.5),
 # checked as-is. Controls (input, ring) never sit on parchment, so they skip it.
 import sys,json
 def L(h):
@@ -15,14 +16,14 @@ NON=['ring','input']
 fails=0
 for opt,themes in P.items():
   for th,t in themes.items():
-    grounds=[g for g in ('bg','surface','sunk','page','parchment','stone','cell','cell2','stone-cell','stone-cell2','floor-parchment','floor-stone','floor-page') if g in t]
+    grounds=[g for g in ('bg','surface','sunk','page','parchment','stone','cell','cell2','stone-cell','stone-cell2','floor-parchment','floor-stone','floor-page','ceil-parchment','ceil-stone','ceil-page') if g in t]
     for k in TEXT:
       if k not in t: continue
       for g in grounds:
-        v=cr(t[k],t[g]) if g.startswith('floor-') else min(cr(t[k],t[g]),cr(t[k],shade(t[g],0.97 if th=='light' else 1.04)))
+        v=cr(t[k],t[g]) if g.startswith(('floor-','ceil-')) else min(cr(t[k],t[g]),cr(t[k],shade(t[g],0.97 if th=='light' else 1.04)))
         if v<4.5: fails+=1; print(f"FAIL {opt}/{th} {k} {t[k]} on {g} {t[g]}: {v:.2f}")
     for k in NON:
-      for g in [x for x in grounds if not x.startswith('floor-')]:
+      for g in [x for x in grounds if not x.startswith(('floor-','ceil-'))]:
         v=cr(t[k],t[g])
         if v<3: fails+=1; print(f"FAIL {opt}/{th} {k} on {g}: {v:.2f}")
     if 'on-accent' in t:
