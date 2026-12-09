@@ -93,7 +93,7 @@ describe("playtest CLI guards", () => {
     expect(existsSync(dir)).toBe(false);
   });
 
-  it("exits 3 when the ceiling is below the upper-bound estimate", async () => {
+  it("warns and proceeds when the ceiling is below the upper-bound estimate (D34)", async () => {
     const h = harness();
     const dir = join(mkdtempSync(join(tmpdir(), "pt-cli-")), "run");
     const code = await main(
@@ -110,10 +110,11 @@ describe("playtest CLI guards", () => {
       h.io,
       h.deps,
     );
-    expect(code).toBe(3);
-    expect(h.text()).toContain("ceiling below upper-bound estimate");
-    expect(h.calls).toHaveLength(0);
-    expect(existsSync(dir)).toBe(false);
+    expect(code).not.toBe(3);
+    expect(h.out.join("\n")).toContain(
+      "warning: ceiling below upper-bound estimate",
+    );
+    expect(h.calls).toHaveLength(1);
   });
 
   it("estimate exits 0 for a complete config and makes no run", async () => {

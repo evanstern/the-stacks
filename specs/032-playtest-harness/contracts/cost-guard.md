@@ -24,7 +24,7 @@ directory is a CI run), `--auditor provider` (paid), or `--auditor none` (code c
 3. Every used `<provider>/<model>` has an `AI_PRICES` entry → else exit 4 naming each.
 4. Print the estimate (below).
 5. No `--spend-ceiling-usd` → exit 3, "spend not confirmed; re-run with --spend-ceiling-usd <n>".
-6. The upper-bound estimate exceeds the ceiling → exit 3, "ceiling below upper-bound estimate".
+6. The upper-bound estimate exceeds the ceiling → print a warning "ceiling below upper-bound estimate" and proceed; the run-time budget wrapper is the only spend gate (decision-0046, D34).
 
 `estimate` subcommand runs steps 1 to 4 and exits 0. It never calls a model.
 

@@ -3,9 +3,10 @@ id: TASK-0382
 title: >-
   Playtest cost guard: upper bound scales with maxMoves x 2, so a ceiling under
   ~$9.4 caps a real run at 3 moves
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T21:52:04Z'
+updated_date: '2026-12-08T22:42:54Z'
 labels:
   - ws:tooling
   - replan-2026-11
@@ -25,3 +26,9 @@ Found by INF-111/TASK-0378. The guard refuses any ceiling below the upper-bound 
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+INF-113: D34 implemented (cli.ts requireCeiling warns and proceeds; cost-guard.md step 6; cli.test.ts). Reruns A+B at $5.50 each: spend $7.12, cumulative $10.79 of $15. B reached an encounter end; A stalled at maxMoves 12. Log: docs/playtests/2026-12-08-r1-runthrough-automation.md. Dispatch: tier=sonnet pinned=claude-sonnet-5-5 served=claude-sonnet-5-5
+<!-- SECTION:NOTES:END -->

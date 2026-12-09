@@ -28,7 +28,7 @@ sources:
   - apps/server/seeds/greyhollow-ford-reed-camp.json
   - apps/server/dm-scripts/runbook-a-reed-camp.json
 size_budget_exempt: the note sat within 40 chars of the 8000 budget before TASK-0195; the per-runbook scenario section is a short pointer to docs/design/playtest-scenarios.md, and the in-process harness above is one pipeline that does not split without a TASK of its own
-verified_against: 9571c5d09bcb568ed20d1d0a91a0abc2f4903a78
+verified_against: 1acd3597cb3763f8ee888836441d1f24ec134e4d
 ---
 
 # Playtest harness
@@ -82,7 +82,7 @@ another connection exists.
 
 `budget.ts` holds the provider preflight and the ceiling. `providerPreflight` checks in order:
 CI refusal, missing purposes, missing prices (each exit 4), then the estimate, then a missing
-ceiling or a ceiling below the upper-bound estimate (exit 3). `estimate` is a pinned per-purpose
+ceiling (exit 3). A ceiling below the upper-bound estimate only prints a warning and the run proceeds (D34, decision-0046): the run-time ceiling is the only spend gate. `estimate` is a pinned per-purpose
 table of expected and upper-bound calls and token sizes priced from `AI_PRICES`; the printout
 says the ceiling, not the estimate, is what is enforced. At run time `countingSink` totals the
 gateway's usage records and `budgetGateway` makes `chat` yield a `cancelled` error (and `embed`
@@ -159,6 +159,6 @@ plays (TASK-0195, `docs/design/playtest-scenarios.md`). Parts: a seed, an option
 commits one action (character `party` makes it party-scope; `comment` posts a stance, TASK-0349). A strict script needs a fresh stack per rehearsal; `r1-intent-reed-camp` plays typed `/move`, `/attack` and `/end` with no interpret call (spec 139). `watch.mjs` prints per turn `truncated=` and, after the spend line, `attempt-1 failures f/n = p%` and `out-max <purpose>=<tokens>` (TASK-0273). Runbook A ships seed `greyhollow-ford-reed-camp` and script
 `runbook-a-reed-camp`; a script consumes its calls in order, so a companion prompt must be scripted.
 
-Provider-mode runs of the R1 checklists (TASK-0378): scenarios `apps/server/playtests/scenarios/r1-reed-camp.json` (seed `greyhollow-ford-reed-camp-solo`, one human) and `r1-last-stand.json`, `maxMoves` 3 because the cost guard needs the ceiling above its upper bound; `r1-ui-driver.mjs` drives the browser rows on a scripted stack (`STACK_HOST` reaches a remote docker host) and `run-metrics.py <runDir>` prints the TASK-0278 latency and attempt-1 numbers.
+Provider-mode runs of the R1 checklists (TASK-0378): scenarios `apps/server/playtests/scenarios/r1-reed-camp.json` (seed `greyhollow-ford-reed-camp-solo`, one human) and `r1-last-stand.json`, `maxMoves` 12 (the upper-bound estimate is advisory under D34); `r1-ui-driver.mjs` drives the browser rows on a scripted stack (`STACK_HOST` reaches a remote docker host) and `run-metrics.py <runDir>` prints the TASK-0278 latency and attempt-1 numbers.
 
 Spec 100: the `greyhollow-ford-reed-camp` seed now declares a space (start `causeway`, hidden `reed-camp` and `camp-post`) and zone fields ([[seed-npc-presence]]).
