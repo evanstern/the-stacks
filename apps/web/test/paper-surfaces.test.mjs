@@ -31,7 +31,7 @@ function resolve(entry, section) {
 }
 
 /** Map each source file to the list of materials its rows assign. */
-export function contractRows(markdown) {
+function contractRows(markdown) {
   const byFile = new Map();
   let section = null;
   for (const line of markdown.split("\n")) {
