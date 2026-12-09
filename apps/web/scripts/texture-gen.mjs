@@ -57,7 +57,7 @@ function svg(size, freq, oct, rgb, k, c, seed = 3) {
   const [r, g, b] = rgb;
   const s =
     `<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}'>` +
-    `<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='${oct}' seed='${seed}' stitchTiles='stitch'/>` +
+    `<filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='${oct}' seed='${seed}' stitchTiles='stitch'/>` +
     `<feColorMatrix values='0 0 0 0 ${r} 0 0 0 0 ${g} 0 0 0 0 ${b} ${f3(k)} 0 0 0 ${f3(c)}'/></filter>` +
     `<rect width='100%' height='100%' filter='url(#n)'/></svg>`;
   return `url("data:image/svg+xml,${quote(s)}")`;
@@ -130,7 +130,10 @@ const KEYS = ["fibre", "parchment-mottle", "stone-mottle", "page"];
 // baked ground colour included, so a token change renames the file.
 export const TILE_DIR = "/textures";
 export const BIG_SCALE = 2;
-export const WEBP_QUALITY = 70;
+export const WEBP_QUALITY = 70; // grain tiles
+// Opaque big tiles: q70 left a 1-2 level step across the wrap (independent
+// quantisation of the first and last column), a visible seam on light grounds.
+export const OPAQUE_QUALITY = 100;
 // The ground each key's opaque tile is flattened onto.
 export const BAKE_TOKEN = {
   fibre: "parchment",
@@ -166,7 +169,7 @@ const tileName = (spec) =>
         spec.scale,
         spec.bake,
         spec.lossless,
-        WEBP_QUALITY,
+        spec.quality,
       ]),
     )
     .digest("hex")
@@ -182,6 +185,7 @@ export function rasterTokens(key, svgs, { bake, lossless = false }) {
       scale: big ? BIG_SCALE : 1,
       bake: big ? bake : null,
       lossless: big ? lossless : false,
+      quality: big ? OPAQUE_QUALITY : WEBP_QUALITY,
     };
     return { ...s, name: tileName(s) };
   };

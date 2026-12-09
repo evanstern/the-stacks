@@ -21,7 +21,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { buildCss, tiles, WEBP_QUALITY } from "./texture-gen.mjs";
+import { buildCss, tiles } from "./texture-gen.mjs";
 
 export const BUDGET_BYTES = 600 * 1024;
 const OUT = fileURLToPath(new URL("../public/textures/", import.meta.url));
@@ -60,7 +60,7 @@ try {
     execFileSync("cwebp", [
       "-quiet",
       "-q",
-      String(WEBP_QUALITY),
+      String(t.quality),
       "-m",
       "6",
       ...(t.lossless ? ["-lossless"] : []),
@@ -76,6 +76,7 @@ try {
       px,
       bake: t.bake,
       lossless: t.lossless,
+      quality: t.quality,
     };
     keep.add(file);
     total += buf.length;

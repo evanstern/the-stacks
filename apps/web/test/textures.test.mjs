@@ -12,6 +12,7 @@ import { test } from "node:test";
 import {
   floors,
   luminanceOfHex,
+  seamOk,
   sourceSha256,
 } from "../scripts/texture-source.mjs";
 
@@ -269,4 +270,18 @@ test("materials.css drops textures for forced colours and more contrast on every
     assert.ok(selectors.includes(cls), `drop block omits ${cls}`);
   }
   assert.match(m[2], /background-image:\s*none/);
+});
+
+test("Gate 1: no tile has a seam (wrap step at most 1 level or 2x the adjacent step, both axes)", () => {
+  const files = Object.keys(manifest.files).sort();
+  assert.deepEqual(Object.keys(measured.seams ?? {}).sort(), files, REGEN);
+  const fails = [];
+  for (const [file, s] of Object.entries(measured.seams)) {
+    if (!seamOk(s.wrapX, s.adjacentX) || !seamOk(s.wrapY, s.adjacentY)) {
+      fails.push(
+        `${file} ${s.label}: wrapX ${s.wrapX} (adjacent ${s.adjacentX}), wrapY ${s.wrapY} (adjacent ${s.adjacentY})`,
+      );
+    }
+  }
+  assert.deepEqual(fails, []);
 });

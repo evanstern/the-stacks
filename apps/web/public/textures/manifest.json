@@ -1,117 +1,133 @@
 {
-  "totalBytes": 302054,
+  "totalBytes": 380714,
   "files": {
-    "8584f28c4f6e.webp": {
-      "bytes": 25858,
-      "sha256": "03e65b9d42fb23d402121c24d69e8a5114409df93ca2310c11d6c31714e16afa",
+    "c3f68270b0ee.webp": {
+      "bytes": 25774,
+      "sha256": "f28db4814c466045ffda8cfcda4d9d6f2ae7396448d3d6e38a0163233580ccba",
       "px": 180,
       "bake": null,
-      "lossless": false
+      "lossless": false,
+      "quality": 70
     },
-    "845fcadf0aa9.webp": {
-      "bytes": 42916,
-      "sha256": "8d67cbfe5d7482a9712dc12c4a546d31614ab7719a553cb27332fec20a537b3c",
+    "f7132f42b4f6.webp": {
+      "bytes": 42288,
+      "sha256": "f413af3bc3d8a603ae758c61c739dc97803f63c881ac8f06784dd2d34821a1dc",
       "px": 300,
       "bake": null,
-      "lossless": false
+      "lossless": false,
+      "quality": 70
     },
-    "a1cf83a19286.webp": {
-      "bytes": 1946,
-      "sha256": "842615bdb6b2e56441e6dba7dc2e68947f8f9dd7b949868c800ebde03fe13d66",
+    "619cca1a704e.webp": {
+      "bytes": 10048,
+      "sha256": "ca5606959f52242d0f40f1fa4a1bfbd2e4ecff20a544f5c61bde315f987fb336",
       "px": 512,
       "bake": "#f5f0e6",
-      "lossless": false
+      "lossless": false,
+      "quality": 100
     },
-    "97ada5205cc1.webp": {
-      "bytes": 26876,
-      "sha256": "fe85fcc2a247df9fc3ae87dcf9d98b104dcabe525a9af8f5e129e47e4845169c",
+    "fc6180b429dc.webp": {
+      "bytes": 26872,
+      "sha256": "29696e482cf972c791f095e8b634f3688813039095c36777daa82a4f9238c208",
       "px": 180,
       "bake": null,
-      "lossless": false
+      "lossless": false,
+      "quality": 70
     },
-    "4143cced81fb.webp": {
-      "bytes": 2194,
-      "sha256": "d30b3133224ba693e3b3b82fb4f0855b537b02f70d14bc2980ef462b6c41d1c0",
+    "37ecede236ea.webp": {
+      "bytes": 11802,
+      "sha256": "f5be3c1338571e83616eca90df40fe10286bde59c4b96d5a376bb1844d9d45b1",
       "px": 512,
       "bake": "#f5f0e6",
-      "lossless": false
+      "lossless": false,
+      "quality": 100
     },
-    "064c488f0295.webp": {
-      "bytes": 26246,
-      "sha256": "a16f5e1c4b4fccdb3eeea0f67d5014449a425616f0c752f5156c2ae95f714085",
+    "20cf2b091cf1.webp": {
+      "bytes": 26424,
+      "sha256": "96cc97e1971f3d3d18b2935578b1a2b27999332da1d0b17e359315b49ed74ff0",
       "px": 180,
       "bake": null,
-      "lossless": false
+      "lossless": false,
+      "quality": 70
     },
-    "8117ffa8f625.webp": {
-      "bytes": 1954,
-      "sha256": "7967362201d0be02826fff3e09fa6e07856c2d8446907089a1c4e8ccee234ad5",
+    "69daa52e9674.webp": {
+      "bytes": 10782,
+      "sha256": "bb8d9822de9fceb2d0c6ecf2aaa5de5318694f010dc5c6d39acc7cd5b440259a",
       "px": 512,
       "bake": "#e6e9eb",
-      "lossless": false
+      "lossless": false,
+      "quality": 100
     },
-    "b2483e8f53ec.webp": {
-      "bytes": 4930,
-      "sha256": "ad912780c01131aef193720439adf6f1761d86bd3686a9ab158ac5e748f36d56",
+    "0b38512da68f.webp": {
+      "bytes": 32740,
+      "sha256": "c279b50059adce5b35f28fe5069632c9a99ccd741487987803b7485d4e112187",
       "px": 1024,
       "bake": "#faf8f4",
-      "lossless": false
+      "lossless": false,
+      "quality": 100
     },
-    "92e592083797.webp": {
-      "bytes": 26054,
-      "sha256": "588d749cb7bcd7c00c5c3ca284e3128bd14062331be86c0f4acce13b8ec089ac",
+    "717229692c6e.webp": {
+      "bytes": 25978,
+      "sha256": "55a88cfca41e5618ba26a20dfa27e74e4b9f761f5decec490f6ffe3ded785833",
       "px": 180,
       "bake": null,
-      "lossless": false
+      "lossless": false,
+      "quality": 70
     },
-    "3642baf8f302.webp": {
-      "bytes": 36944,
-      "sha256": "17741a262a6dd3a851d94f506d05f3eb043b3f755d1cf609ce4fe85bafc1c885",
+    "f12a6ce5ffb1.webp": {
+      "bytes": 36600,
+      "sha256": "2189333267379b1a2888651674ce5bf816af208540ba7ad1fc35302a97a0b680",
       "px": 300,
       "bake": null,
-      "lossless": false
+      "lossless": false,
+      "quality": 70
     },
-    "5b5ac6a4320a.webp": {
-      "bytes": 1224,
-      "sha256": "dfcf6d87be3dad1096203eae1aaaaf3eb8e4d59b88f8dd66c4a8e0a1562a7592",
+    "d507f6e25b3f.webp": {
+      "bytes": 6238,
+      "sha256": "d1e934f37fd101ee9aec1a4f9ba2bb0d8355360f470acff2c9479fa5a1e5d904",
       "px": 512,
       "bake": "#38312a",
-      "lossless": false
+      "lossless": false,
+      "quality": 100
     },
-    "7638e3e48291.webp": {
-      "bytes": 26554,
-      "sha256": "1c225f7774ddabb8feaa3cde85243ecea190e14bd2a29d085ddf12a2b11a049a",
+    "0c93439d0add.webp": {
+      "bytes": 26536,
+      "sha256": "84fa653ce183d44b76e0fb8cbcdfe2ae2840b8e032db279ec181bc260fadc7fb",
       "px": 180,
       "bake": null,
-      "lossless": false
+      "lossless": false,
+      "quality": 70
     },
-    "dcc9f1a66d4a.webp": {
-      "bytes": 1508,
-      "sha256": "3fde7b59c4070ce326665f8cad791d860485fa4f373925131a17a803b209c9a7",
+    "bdd8f9dcd40b.webp": {
+      "bytes": 8284,
+      "sha256": "10604b9566e8e9a35f3f74463d1b4b0b33d99f96fa6498a5d50977d46e2af38e",
       "px": 512,
       "bake": "#38312a",
-      "lossless": false
+      "lossless": false,
+      "quality": 100
     },
-    "76c229224457.webp": {
-      "bytes": 26042,
-      "sha256": "88de1ef5e6935d28b9746cae870bf003590cb600093512afbd7113d2225a0093",
+    "09ab71af9c27.webp": {
+      "bytes": 26002,
+      "sha256": "c05d46d41871fedea56dc7eb32f2a7edd01294151d7d75c340430d8d1f12adb3",
       "px": 180,
       "bake": null,
-      "lossless": false
+      "lossless": false,
+      "quality": 70
     },
-    "89ba5633d4aa.webp": {
-      "bytes": 47102,
-      "sha256": "fc856d2c5990097572d1fc57d18d067b2e7e377021da30a5e74075d2c4f755f8",
+    "656fa74214de.webp": {
+      "bytes": 42262,
+      "sha256": "2d2bd3327bc88c66c1ef89c066d0300a8824c5f9fc935943e1776d0762051d66",
       "px": 512,
       "bake": "#2e3235",
-      "lossless": true
+      "lossless": true,
+      "quality": 100
     },
-    "da71f4550ead.webp": {
-      "bytes": 3706,
-      "sha256": "4e48b21f2c46522bb66493460e9d087c251b9e4825a3e4c54037b14b7acda6ed",
+    "cd0ca87fe6ad.webp": {
+      "bytes": 22084,
+      "sha256": "6f56f890a3dbbb578f7843843859703d948ecd457816bcc7161da343b0dee2db",
       "px": 1024,
       "bake": "#1b1916",
-      "lossless": false
+      "lossless": false,
+      "quality": 100
     }
   }
 }

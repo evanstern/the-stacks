@@ -14,6 +14,7 @@ import {
   THEMES,
 } from "./texture-browser.mjs";
 import { decodePng } from "./texture-image.mjs";
+import { measureSeams } from "./texture-seams.mjs";
 import { PATHS, sourceSha256 } from "./texture-source.mjs";
 
 const OUT_JSON = fileURLToPath(PATHS.measurements);
@@ -35,6 +36,7 @@ const result = {
   engineVersions: {},
   insetCssPx: INSET,
   stdUnit: "sRGB grey levels, 0..255",
+  seams: await measureSeams(),
   engines: {},
   wide: {},
   webkitFixedAt390: null,

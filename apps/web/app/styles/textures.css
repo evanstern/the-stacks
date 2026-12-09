@@ -7,35 +7,35 @@
  */
 :root {
   --tex-fibre:
-    url("/textures/8584f28c4f6e.webp"), url("/textures/845fcadf0aa9.webp");
-  --tex-fibre-lf: url("/textures/a1cf83a19286.webp");
-  --tex-parchment-mottle: url("/textures/97ada5205cc1.webp");
-  --tex-parchment-mottle-lf: url("/textures/4143cced81fb.webp");
-  --tex-stone-mottle: url("/textures/064c488f0295.webp");
-  --tex-stone-mottle-lf: url("/textures/8117ffa8f625.webp");
-  --tex-page: url("/textures/b2483e8f53ec.webp");
+    url("/textures/c3f68270b0ee.webp"), url("/textures/f7132f42b4f6.webp");
+  --tex-fibre-lf: url("/textures/619cca1a704e.webp");
+  --tex-parchment-mottle: url("/textures/fc6180b429dc.webp");
+  --tex-parchment-mottle-lf: url("/textures/37ecede236ea.webp");
+  --tex-stone-mottle: url("/textures/20cf2b091cf1.webp");
+  --tex-stone-mottle-lf: url("/textures/69daa52e9674.webp");
+  --tex-page: url("/textures/0b38512da68f.webp");
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --tex-fibre:
-      url("/textures/92e592083797.webp"), url("/textures/3642baf8f302.webp");
-    --tex-fibre-lf: url("/textures/5b5ac6a4320a.webp");
-    --tex-parchment-mottle: url("/textures/7638e3e48291.webp");
-    --tex-parchment-mottle-lf: url("/textures/dcc9f1a66d4a.webp");
-    --tex-stone-mottle: url("/textures/76c229224457.webp");
-    --tex-stone-mottle-lf: url("/textures/89ba5633d4aa.webp");
-    --tex-page: url("/textures/da71f4550ead.webp");
+      url("/textures/717229692c6e.webp"), url("/textures/f12a6ce5ffb1.webp");
+    --tex-fibre-lf: url("/textures/d507f6e25b3f.webp");
+    --tex-parchment-mottle: url("/textures/0c93439d0add.webp");
+    --tex-parchment-mottle-lf: url("/textures/bdd8f9dcd40b.webp");
+    --tex-stone-mottle: url("/textures/09ab71af9c27.webp");
+    --tex-stone-mottle-lf: url("/textures/656fa74214de.webp");
+    --tex-page: url("/textures/cd0ca87fe6ad.webp");
   }
 }
 
 :root[data-theme="dark"] {
   --tex-fibre:
-    url("/textures/92e592083797.webp"), url("/textures/3642baf8f302.webp");
-  --tex-fibre-lf: url("/textures/5b5ac6a4320a.webp");
-  --tex-parchment-mottle: url("/textures/7638e3e48291.webp");
-  --tex-parchment-mottle-lf: url("/textures/dcc9f1a66d4a.webp");
-  --tex-stone-mottle: url("/textures/76c229224457.webp");
-  --tex-stone-mottle-lf: url("/textures/89ba5633d4aa.webp");
-  --tex-page: url("/textures/da71f4550ead.webp");
+    url("/textures/717229692c6e.webp"), url("/textures/f12a6ce5ffb1.webp");
+  --tex-fibre-lf: url("/textures/d507f6e25b3f.webp");
+  --tex-parchment-mottle: url("/textures/0c93439d0add.webp");
+  --tex-parchment-mottle-lf: url("/textures/bdd8f9dcd40b.webp");
+  --tex-stone-mottle: url("/textures/09ab71af9c27.webp");
+  --tex-stone-mottle-lf: url("/textures/656fa74214de.webp");
+  --tex-page: url("/textures/cd0ca87fe6ad.webp");
 }

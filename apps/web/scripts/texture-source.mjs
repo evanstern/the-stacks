@@ -99,3 +99,10 @@ const lin = (c) => {
 export function luminance(r, g, b) {
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 }
+
+// Seam gate (spec 142, T016): a tile's wrap step (last column to first, last
+// row to first) must be at most 1 grey level, or at most 2x the mean step
+// between neighbouring columns (rows). Measured by texture-seams.mjs.
+export const SEAM_GATE = { wrapMax: 1, adjacentFactor: 2 };
+export const seamOk = (wrap, adjacent) =>
+  wrap <= SEAM_GATE.wrapMax || wrap <= SEAM_GATE.adjacentFactor * adjacent;

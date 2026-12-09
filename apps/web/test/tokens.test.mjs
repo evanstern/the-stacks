@@ -167,17 +167,15 @@ const ROOT_ONLY = [
 ];
 
 const TEXTURES = [
-  ["tex-fibre", "tex-fibre"],
-  ["tex-parchment-mottle", "tex-pm"],
-  ["tex-stone-mottle", "tex-stone"],
-  ["tex-page", "tex-page"],
+  "tex-fibre",
+  "tex-parchment-mottle",
+  "tex-stone-mottle",
+  "tex-page",
 ];
 
-// Gate 1 weakened these dark textures (spec 142, T012; stone colour halved by
-// the 2026-12-09 operator ruling; texture-gen.mjs). The
-// frozen mockup keeps the pre-measurement values, so they compare to
-// round-5/textures.json, which texture-gen.py writes with the new strengths.
-const WEAKENED_DARK = new Set(["tex-fibre", "tex-page", "tex-stone-mottle"]);
+// The texture reference is round-5/textures.json, which texture-gen.py writes.
+// The frozen mockup keeps the pre-measurement textures (Gate 1 strengths, the
+// stone colour, the seam fix), so it is no longer the texture source.
 const texturesJson = JSON.parse(
   read("../../../docs/design/design-system/round-5/textures.json"),
 );
@@ -210,17 +208,16 @@ for (const theme of ["light", "dark", "themeDark"]) {
   });
 
   test(`${theme}: textures.css tokens are the raster of the reference textures`, () => {
-    // The reference SVG layers (the mockup, or round-5/textures.json where Gate 1
-    // changed them) go through the generator's raster naming with the ground
+    // The reference SVG layers (round-5/textures.json, which texture-gen.py writes;
+    // the frozen mockup predates the Gate 1 and seam fixes) go through the generator's raster naming with the ground
     // colours from app.css. The names hash the SVG, so a tile not derived from
     // the reference SVG, or baked on another ground colour, cannot match.
-    for (const [token, refName] of TEXTURES) {
+    for (const token of TEXTURES) {
       const key = JSON_KEY[token];
-      const svgs = (
-        theme !== "light" && WEAKENED_DARK.has(token)
-          ? texturesJson.dark[key]
-          : refMap[theme][refName]
-      ).split(/,\s*(?=url\()/);
+      const svgs =
+        texturesJson[theme === "light" ? "light" : "dark"][key].split(
+          /,\s*(?=url\()/,
+        );
       const { tokens } = rasterTokens(key, svgs, {
         bake: appMap[theme][BAKE_TOKEN[key]].toLowerCase(),
         lossless: isLossless(theme === "light" ? "light" : "dark", key),

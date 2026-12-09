@@ -3,7 +3,7 @@ import urllib.parse as u, sys, json
 def svg(size, freq, oct, rgb, k, c, seed=3):
     r, g, b = rgb
     s = (f"<svg xmlns='http://www.w3.org/2000/svg' width='{size}' height='{size}'>"
-         f"<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='{freq}' numOctaves='{oct}' seed='{seed}' stitchTiles='stitch'/>"
+         f"<filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='{freq}' numOctaves='{oct}' seed='{seed}' stitchTiles='stitch'/>"
          f"<feColorMatrix values='0 0 0 0 {r} 0 0 0 0 {g} 0 0 0 0 {b} {k:.3f} 0 0 0 {c:.3f}'/></filter>"
          f"<rect width='100%' height='100%' filter='url(#n)'/></svg>")
     return 'url("data:image/svg+xml,' + u.quote(s, safe=" ='/:.,-()") + '")'
