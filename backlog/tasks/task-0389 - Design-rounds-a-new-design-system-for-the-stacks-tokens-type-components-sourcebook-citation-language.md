@@ -1,0 +1,36 @@
+---
+id: TASK-0389
+title: >-
+  Design rounds: a new design system for the-stacks (tokens, type, components,
+  sourcebook/citation language)
+status: To Do
+assignee: []
+created_date: '2026-12-09T07:15:00Z'
+labels:
+  - design
+  - ui
+dependencies: []
+priority: medium
+ordinal: 371000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Design a new, coherent design system for the-stacks before further UI build-out. The direction is not knowable until the operator has seen options, so this runs as pdlc:design-rounds. Inputs: the existing app surfaces (Ask, Library, Table/MUD stream, margin, composer, citations), vision.md goals (AI DM, assisted DM, multiplayer, codex, maps), research on VTTs (Foundry, Roll20, Owlbear, DDB Game Log) and MUD clients, and D&D Beyond's sourcebook reader as the look-and-feel reference for books and citations (vocabulary only, never its brand or assets). Deliverables: round option files under docs/design/design-system/, a decision record, the published Design System artifact (https://claude.ai/artifact/NZP2fCE3fPZPK2hz5mRWQA), then a spec written against the chosen direction.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Each round lands as a commit with comparable option files under docs/design/design-system/ and a note on this card
+- [ ] #2 Every option renders the same real states (stream rows, roll, citation, refusal, error, empty) in light and dark at 1280px and 390px
+- [ ] #3 The operator's selection is recorded in docs/design/design-system/decision.md with rejected directions and constraints
+- [ ] #4 The Design System artifact holds the chosen tokens, type, components and README
+- [ ] #5 A Spec Kit spec is authored against the decision and linked with spec-bridge:link
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All tests and checks run green
+- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
+<!-- DOD:END -->
