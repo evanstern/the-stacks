@@ -138,7 +138,8 @@ export const BAKE_TOKEN = {
   "stone-mottle": "stone",
   page: "background",
 };
-export const isLossless = (theme, key) => theme === "dark" && key === "stone-mottle";
+export const isLossless = (theme, key) =>
+  theme === "dark" && key === "stone-mottle";
 const sizeOf = (u) => Number(u.match(/width='(\d+)'/)[1]);
 const urlCss = (name) => `url("${TILE_DIR}/${name}.webp")`;
 
