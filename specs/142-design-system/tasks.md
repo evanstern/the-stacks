@@ -251,7 +251,7 @@ Needs T020.
 
 ## Phase 10: Final visual review
 
-- [ ] T037 [orchestrator] [OPERATOR] Show the operator the state shots beside
+- [x] T037 [orchestrator] [OPERATOR] Show the operator the state shots beside
       `round-5/b5b-full/`, plus `cross-engine.md`, `perf.json` and any texture strength change.
       Ask OQ-A (dark materials against the page; give the measured p50 ratios), OQ-B (stone at
       390px) and OQ-C (person nouns). Record each ruling, dated and in the operator's words, in

@@ -157,6 +157,10 @@ The operator ruled OQ1-OQ3 on 2026-12-09, by question card.
 | OQ1 fonts | Bundle one open-licence (OFL) serif, self-hosted from the app's own container, for narration and book text. There is still no CDN. The sans and mono stay system stacks. This amends "no CDN and no webfont" to "no CDN; one bundled OFL serif". |
 | OQ2 entity hues | Keep the six hues (spell, condition, action, rule, item, monster), each with its glyph. Every hue passes 4.5:1 on paper, parchment, stone and their texture floors. The glyph keeps colour from being the only cue. |
 | OQ3 book themes | One house style for all books. The spec defines no per-book theming hooks. A later card may add them if a real imported book needs it. |
+| OQ-A dark materials | Accept B5b dark as built and amend the round-2 rule. Ruled 2026-12-09 by question card at the T037 final review; the operator's answer was "Accept, amend the rule". Measured textured p50 against the dark page: parchment 1.39:1, stone 1.21:1. The amended rule: blocks separate from the page by frame, shadow and end caps; the ground-to-page ratio is advisory, not a gate. |
+| OQ-B stone at 390px | Enough as built. Ruled 2026-12-09 at T037; the operator's answer was "Enough as built". At 390px, stone appears in the status strip, mini-strip, chips and inline stat blocks. Research R9 stands. |
+| OQ-C person nouns | Confirmed. Ruled 2026-12-09 at T037; the operator's answer was "Confirm plain people". Character and NPC nouns render with a dotted underline, no hue and no glyph. Monsters keep the glyph and hue. |
+| Sign-off | The operator signed off the built look against B5b on 2026-12-09 at T037 ("Signed off"), with `build/review.html` and the Gate 1-4 outputs in front of them. |
 | OQ4 serif | Literata. Ruled 2026-12-09 by question card, from `serif/index.html` (T020); the operator's answer was "Literata". Candidates: Source Serif 4, Literata and Crimson Pro, each OFL-1.1 and verified at its upstream licence file. Literata is the heaviest and widest of the three, and the most legible on fibre parchment; it wraps to more lines. Its Latin subset (regular, italic, semibold) is 101,588 B. |
 
 ## 6. Binding constraints
