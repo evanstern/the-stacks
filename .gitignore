@@ -28,3 +28,6 @@ fixtures/private/
 test-results/
 playwright-report/
 blob-report/
+
+# Gate outputs are committed evidence (specs/142)
+!docs/design/design-system/build/

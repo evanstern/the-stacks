@@ -1,0 +1,468 @@
+{
+  "sourceSha256": "763bd82ef95c94f3c2df93ce3804f29f8a3298316c97c5f05798868e4fd62250",
+  "measuredAt": "2026-12-09T18:02:02.327Z",
+  "machine": "Darwin 25.6.0 arm64, Apple M1 Max, 10 cores",
+  "engineVersions": {
+    "chromium": "159.0.8154.6",
+    "webkit": "27.2",
+    "firefox": "159.0"
+  },
+  "insetCssPx": 8,
+  "stdUnit": "sRGB grey levels, 0..255",
+  "engines": {
+    "chromium": {
+      "dpr1": {
+        "light": {
+          "parchment-fibre": {
+            "p0.5": "#ddd2bc",
+            "p50": "#e8e0d0",
+            "p99.5": "#f4eee3",
+            "n": 270336,
+            "std": 6.0076
+          },
+          "parchment-mottle": {
+            "p0.5": "#e0d5c3",
+            "p50": "#ede4d6",
+            "p99.5": "#f5f0e6",
+            "n": 63296,
+            "std": 5.1171
+          },
+          "stone": {
+            "p0.5": "#cacfd4",
+            "p50": "#dadde0",
+            "p99.5": "#e5e9eb",
+            "n": 97696,
+            "std": 5.321
+          },
+          "page": {
+            "p0.5": "#efe9df",
+            "p50": "#f5f2ec",
+            "p99.5": "#faf8f4",
+            "n": 1152000,
+            "std": 3.3408
+          }
+        },
+        "dark": {
+          "parchment-fibre": {
+            "p0.5": "#322b22",
+            "p50": "#3d3529",
+            "p99.5": "#453929",
+            "n": 270336,
+            "std": 2.6584
+          },
+          "parchment-mottle": {
+            "p0.5": "#332c24",
+            "p50": "#3d342a",
+            "p99.5": "#443828",
+            "n": 63296,
+            "std": 2.4588
+          },
+          "stone": {
+            "p0.5": "#242a32",
+            "p50": "#2b313a",
+            "p99.5": "#2e3236",
+            "n": 97696,
+            "std": 1.7772
+          },
+          "page": {
+            "p0.5": "#1b1916",
+            "p50": "#1f1c17",
+            "p99.5": "#252019",
+            "n": 1152000,
+            "std": 1.7036
+          }
+        }
+      },
+      "dpr2": {
+        "light": {
+          "parchment-fibre": {
+            "p0.5": "#ddd2bc",
+            "p50": "#e8e0d0",
+            "p99.5": "#f4eee2",
+            "n": 1081344,
+            "std": 5.9954
+          },
+          "parchment-mottle": {
+            "p0.5": "#e0d5c3",
+            "p50": "#ede4d7",
+            "p99.5": "#f5f0e6",
+            "n": 253184,
+            "std": 5.1098
+          },
+          "stone": {
+            "p0.5": "#cacfd4",
+            "p50": "#dadde1",
+            "p99.5": "#e5e8eb",
+            "n": 390784,
+            "std": 5.3246
+          },
+          "page": {
+            "p0.5": "#efe9df",
+            "p50": "#f5f2ec",
+            "p99.5": "#faf8f4",
+            "n": 4608000,
+            "std": 3.3407
+          }
+        },
+        "dark": {
+          "parchment-fibre": {
+            "p0.5": "#322b23",
+            "p50": "#3d352a",
+            "p99.5": "#453929",
+            "n": 1081344,
+            "std": 2.6579
+          },
+          "parchment-mottle": {
+            "p0.5": "#332c24",
+            "p50": "#3d342a",
+            "p99.5": "#443828",
+            "n": 253184,
+            "std": 2.4601
+          },
+          "stone": {
+            "p0.5": "#252a30",
+            "p50": "#2c3138",
+            "p99.5": "#2e3236",
+            "n": 390784,
+            "std": 1.7801
+          },
+          "page": {
+            "p0.5": "#1b1916",
+            "p50": "#1f1c17",
+            "p99.5": "#252019",
+            "n": 4608000,
+            "std": 1.7036
+          }
+        }
+      }
+    },
+    "webkit": {
+      "dpr1": {
+        "light": {
+          "parchment-fibre": {
+            "p0.5": "#dcd1bb",
+            "p50": "#e8dfd0",
+            "p99.5": "#f4eee3",
+            "n": 270336,
+            "std": 6.1575
+          },
+          "parchment-mottle": {
+            "p0.5": "#dfd4c5",
+            "p50": "#ece4d7",
+            "p99.5": "#f5f0e6",
+            "n": 63296,
+            "std": 5.2295
+          },
+          "stone": {
+            "p0.5": "#c9ced5",
+            "p50": "#d9dddf",
+            "p99.5": "#e5e8ea",
+            "n": 97696,
+            "std": 5.4894
+          },
+          "page": {
+            "p0.5": "#efe9e0",
+            "p50": "#f5f2ec",
+            "p99.5": "#faf8f4",
+            "n": 1152000,
+            "std": 3.2198
+          }
+        },
+        "dark": {
+          "parchment-fibre": {
+            "p0.5": "#302921",
+            "p50": "#3e3328",
+            "p99.5": "#443928",
+            "n": 270336,
+            "std": 2.9951
+          },
+          "parchment-mottle": {
+            "p0.5": "#322b20",
+            "p50": "#3b3427",
+            "p99.5": "#413928",
+            "n": 63296,
+            "std": 2.7316
+          },
+          "stone": {
+            "p0.5": "#222833",
+            "p50": "#2d3035",
+            "p99.5": "#283538",
+            "n": 97696,
+            "std": 2.2252
+          },
+          "page": {
+            "p0.5": "#1c1714",
+            "p50": "#1e1c15",
+            "p99.5": "#252118",
+            "n": 1152000,
+            "std": 2.1995
+          }
+        }
+      },
+      "dpr2": {
+        "light": {
+          "parchment-fibre": {
+            "p0.5": "#dfd2c0",
+            "p50": "#e9e0d0",
+            "p99.5": "#f3ede0",
+            "n": 1081344,
+            "std": 5.7048
+          },
+          "parchment-mottle": {
+            "p0.5": "#dfd6c6",
+            "p50": "#ece5d5",
+            "p99.5": "#f4efe4",
+            "n": 253184,
+            "std": 4.8558
+          },
+          "stone": {
+            "p0.5": "#cad0d4",
+            "p50": "#d9dee0",
+            "p99.5": "#e4e7ea",
+            "n": 390784,
+            "std": 5.1249
+          },
+          "page": {
+            "p0.5": "#efe9de",
+            "p50": "#f6f2ea",
+            "p99.5": "#faf8f4",
+            "n": 4608000,
+            "std": 3.4811
+          }
+        },
+        "dark": {
+          "parchment-fibre": {
+            "p0.5": "#312a1f",
+            "p50": "#3c3428",
+            "p99.5": "#443926",
+            "n": 1081344,
+            "std": 2.7742
+          },
+          "parchment-mottle": {
+            "p0.5": "#352b20",
+            "p50": "#3e3327",
+            "p99.5": "#423829",
+            "n": 253184,
+            "std": 2.492
+          },
+          "stone": {
+            "p0.5": "#23292e",
+            "p50": "#293136",
+            "p99.5": "#2b3438",
+            "n": 390784,
+            "std": 2.0451
+          },
+          "page": {
+            "p0.5": "#191714",
+            "p50": "#1d1b13",
+            "p99.5": "#242017",
+            "n": 4608000,
+            "std": 2.0991
+          }
+        }
+      }
+    },
+    "firefox": {
+      "dpr1": {
+        "light": {
+          "parchment-fibre": {
+            "p0.5": "#dfd3be",
+            "p50": "#eae1d2",
+            "p99.5": "#f4efe4",
+            "n": 270336,
+            "std": 5.881
+          },
+          "parchment-mottle": {
+            "p0.5": "#e0d7c6",
+            "p50": "#ece6d8",
+            "p99.5": "#f5f0e6",
+            "n": 63296,
+            "std": 4.9909
+          },
+          "stone": {
+            "p0.5": "#cbd0d6",
+            "p50": "#dbdee2",
+            "p99.5": "#e6e9eb",
+            "n": 97696,
+            "std": 5.2463
+          },
+          "page": {
+            "p0.5": "#efeae1",
+            "p50": "#f6f3ec",
+            "p99.5": "#faf8f4",
+            "n": 1152000,
+            "std": 3.1021
+          }
+        },
+        "dark": {
+          "parchment-fibre": {
+            "p0.5": "#332c23",
+            "p50": "#3f362b",
+            "p99.5": "#463b29",
+            "n": 270336,
+            "std": 2.7703
+          },
+          "parchment-mottle": {
+            "p0.5": "#332d24",
+            "p50": "#3e352a",
+            "p99.5": "#453929",
+            "n": 63296,
+            "std": 2.5935
+          },
+          "stone": {
+            "p0.5": "#262b30",
+            "p50": "#2c323a",
+            "p99.5": "#2e3438",
+            "n": 97696,
+            "std": 1.8086
+          },
+          "page": {
+            "p0.5": "#1b1916",
+            "p50": "#201d18",
+            "p99.5": "#262119",
+            "n": 1152000,
+            "std": 1.855
+          }
+        }
+      },
+      "dpr2": {
+        "light": {
+          "parchment-fibre": {
+            "p0.5": "#ded3c2",
+            "p50": "#eae1d2",
+            "p99.5": "#f4efe4",
+            "n": 1081344,
+            "std": 5.8705
+          },
+          "parchment-mottle": {
+            "p0.5": "#e0d7c4",
+            "p50": "#eee5d9",
+            "p99.5": "#f5f0e6",
+            "n": 253184,
+            "std": 4.9836
+          },
+          "stone": {
+            "p0.5": "#cbd0d6",
+            "p50": "#dbdee2",
+            "p99.5": "#e6e9eb",
+            "n": 390784,
+            "std": 5.2428
+          },
+          "page": {
+            "p0.5": "#efeae1",
+            "p50": "#f6f3ec",
+            "p99.5": "#faf8f4",
+            "n": 4608000,
+            "std": 3.103
+          }
+        },
+        "dark": {
+          "parchment-fibre": {
+            "p0.5": "#332c23",
+            "p50": "#3f362b",
+            "p99.5": "#463b29",
+            "n": 1081344,
+            "std": 2.7711
+          },
+          "parchment-mottle": {
+            "p0.5": "#332d24",
+            "p50": "#3e352a",
+            "p99.5": "#45392a",
+            "n": 253184,
+            "std": 2.5936
+          },
+          "stone": {
+            "p0.5": "#262b30",
+            "p50": "#2c323a",
+            "p99.5": "#2e3438",
+            "n": 390784,
+            "std": 1.8071
+          },
+          "page": {
+            "p0.5": "#1b1916",
+            "p50": "#201d18",
+            "p99.5": "#262119",
+            "n": 4608000,
+            "std": 1.8555
+          }
+        }
+      }
+    }
+  },
+  "wide": {
+    "2560x1440": {
+      "backgroundSize": "2560px auto",
+      "tileCoversViewport": true,
+      "light": {
+        "p0.5": "#efe9df",
+        "p50": "#f5f2eb",
+        "p99.5": "#faf8f4"
+      },
+      "dark": {
+        "p0.5": "#1b1916",
+        "p50": "#1f1c17",
+        "p99.5": "#252019"
+      }
+    },
+    "3840x2160": {
+      "backgroundSize": "3840px auto",
+      "tileCoversViewport": true,
+      "light": {
+        "p0.5": "#efe9df",
+        "p50": "#f5f2eb",
+        "p99.5": "#faf8f4"
+      },
+      "dark": {
+        "p0.5": "#1b1916",
+        "p50": "#1f1c17",
+        "p99.5": "#252019"
+      }
+    }
+  },
+  "webkitFixedAt390": false,
+  "accessibilityDrop": {
+    "chromium": {
+      "forced-colors": {
+        "parchment-fibre": 0,
+        "parchment-mottle": 0,
+        "stone": 0,
+        "page": 0
+      },
+      "contrast-more": {
+        "parchment-fibre": 0,
+        "parchment-mottle": 0,
+        "stone": 0,
+        "page": 0
+      }
+    },
+    "webkit": {
+      "forced-colors": {
+        "parchment-fibre": 0,
+        "parchment-mottle": 0,
+        "stone": 0,
+        "page": 0
+      },
+      "contrast-more": {
+        "parchment-fibre": 0,
+        "parchment-mottle": 0,
+        "stone": 0,
+        "page": 0
+      }
+    },
+    "firefox": {
+      "forced-colors": {
+        "parchment-fibre": 0,
+        "parchment-mottle": 0,
+        "stone": 0,
+        "page": 0
+      },
+      "contrast-more": {
+        "parchment-fibre": 0,
+        "parchment-mottle": 0,
+        "stone": 0,
+        "page": 0
+      }
+    }
+  },
+  "webkitFixedScrollY": 1000
+}

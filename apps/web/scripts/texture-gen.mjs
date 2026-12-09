@@ -81,18 +81,29 @@ const page = (rgb, s) => [
 ];
 
 // Each key holds its layer list. Arrays, not joined strings, so buildCss can lay them out.
+// Strengths per theme and key. Keep equal to round-5/texture-gen.py (the
+// test compares the output to textures.json).
+export const STRENGTH = {
+  light: {
+    fibre: 0.75,
+    "parchment-mottle": 0.75,
+    "stone-mottle": 0.62,
+    page: 0.4,
+  },
+  dark: { fibre: 1.2, "parchment-mottle": 1.5, "stone-mottle": 1.5, page: 0.4 },
+};
 const layers = () => ({
   light: {
-    fibre: fibre(PL, 0.75),
-    "parchment-mottle": mottle(PL, 0.75),
-    "stone-mottle": mottle(SL, 0.62),
-    page: page(PL, 0.4),
+    fibre: fibre(PL, STRENGTH.light.fibre),
+    "parchment-mottle": mottle(PL, STRENGTH.light["parchment-mottle"]),
+    "stone-mottle": mottle(SL, STRENGTH.light["stone-mottle"]),
+    page: page(PL, STRENGTH.light.page),
   },
   dark: {
-    fibre: fibre(PD, 1.5),
-    "parchment-mottle": mottle(PD, 1.5),
-    "stone-mottle": mottle(SD, 1.5),
-    page: page(PD, 0.55),
+    fibre: fibre(PD, STRENGTH.dark.fibre),
+    "parchment-mottle": mottle(PD, STRENGTH.dark["parchment-mottle"]),
+    "stone-mottle": mottle(SD, STRENGTH.dark["stone-mottle"]),
+    page: page(PD, STRENGTH.dark.page),
   },
 });
 

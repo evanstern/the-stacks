@@ -168,6 +168,20 @@ const TEXTURES = [
   ["tex-page", "tex-page"],
 ];
 
+// Gate 1 weakened these dark textures (spec 142, T012; texture-gen.mjs). The
+// frozen mockup keeps the pre-measurement values, so they compare to
+// round-5/textures.json, which texture-gen.py writes with the new strengths.
+const WEAKENED_DARK = new Set(["tex-fibre", "tex-page"]);
+const texturesJson = JSON.parse(
+  read("../../../docs/design/design-system/round-5/textures.json"),
+);
+const JSON_KEY = {
+  "tex-fibre": "fibre",
+  "tex-parchment-mottle": "parchment-mottle",
+  "tex-stone-mottle": "stone-mottle",
+  "tex-page": "page",
+};
+
 for (const theme of ["light", "dark", "themeDark"]) {
   test(`${theme}: every contract row equals its source`, () => {
     for (const [token, source] of ROWS) {
@@ -198,8 +212,12 @@ for (const theme of ["light", "dark", "themeDark"]) {
       );
       assert.equal(
         norm(got),
-        norm(refMap[theme][refName]),
-        `--${token} (${theme}) differs from the reference's --${refName}`,
+        norm(
+          theme !== "light" && WEAKENED_DARK.has(token)
+            ? texturesJson.dark[JSON_KEY[token]]
+            : refMap[theme][refName],
+        ),
+        `--${token} (${theme}) differs from its source`,
       );
     }
   });

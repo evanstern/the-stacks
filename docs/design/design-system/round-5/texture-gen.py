@@ -27,7 +27,7 @@ T = {
                 tex={'fibre': fibre(PL, .75), 'parchment-mottle': mottle(PL, .75), 'stone-mottle': mottle(SL, .62), 'page': page(PL, .4)}),
   'dark': dict(page='#1b1916', parch='#38312a', slate='#2e3235', ink='#ece6db', pframe='#6b5c45', sframe='#5a636b',
                pv='rgba(0,0,0,.28)', sv='rgba(0,0,0,.28)', sh='rgba(0,0,0,.55)',
-               tex={'fibre': fibre(PD, 1.5), 'parchment-mottle': mottle(PD, 1.5), 'stone-mottle': mottle(SD, 1.5), 'page': page(PD, .55)}),
+               tex={'fibre': fibre(PD, 1.2), 'parchment-mottle': mottle(PD, 1.5), 'stone-mottle': mottle(SD, 1.5), 'page': page(PD, .4)}),
 }
 if __name__ == '__main__':
     out = sys.argv[1]
