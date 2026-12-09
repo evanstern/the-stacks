@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T17:18:00Z'
+updated_date: '2026-12-09T17:20:00Z'
 labels:
   - design
   - ui
@@ -28,7 +28,7 @@ Spec: specs/142-design-system
 - [x] #1 Each round lands as a commit with comparable option files under docs/design/design-system/ and a note on this card
 - [x] #2 Every option renders the same real states (stream rows, roll, citation, refusal, error, empty) in light and dark at 1280px and 390px
 - [x] #3 The operator's selection is recorded in docs/design/design-system/decision.md with rejected directions and constraints
-- [ ] #4 The Design System artifact holds the chosen tokens, type, components and README
+- [x] #4 The Design System artifact holds the chosen tokens, type, components and README
 - [x] #5 A Spec Kit spec is authored against the decision and linked with spec-bridge:link
 - [x] #6 Spec phase: Setup — tooling and the texture generator
 - [ ] #7 Spec phase: Foundational — tokens, materials, type tokens
@@ -104,4 +104,7 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Phase 1: T002 (0a72c9c9, playwright 1.65.2), T003 (3c08f8dc, Node generator; Python half-even rounding reproduced), T004 (75e48de4). ci:check failed only on biome format errors in texture-gen.mjs and textures.css. The 18 other lint findings are warnings that predate this work. T005 dispatched with the format fix. Playwright browsers installing (T001 go).
 
 spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundational — tokens, materials, type tokens: 0/5 · US5 — texture gates, cross-engine, performance: 0/7 · US3 — serif checkpoint: 0/3 · US1 — the stream in B5b materials: 0/5 · US2 — book surfaces: 0/3 · US4 — entity links and possessives: 0/3 · Specimen route and state shots (Gate 4): 0/2 · US3 — the serif ships: 0/3 · Final visual review: 0/1 · Records and the Design System artifact: 0/4 · Close: 0/2
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Design System artifact published (version 1796836837-bf25, https://claude.ai/artifact/NZP2fCE3fPZPK2hz5mRWQA). Contents: tokens.json (53 tokens, light and dark, app names per spec 142 contracts/tokens.md), a brand-book README, 13 components with previews (Parchment, Stone, RoomBlock, Narration, StatBlock, SourceCard, CitationChip, EntityLink, PartyPanel, StatusStrip, RollRow, TalkRow, Composer), bundle.css with textures, and a cover. Serif marked pending T020; OQ-A noted as open. T041 still refreshes it after T020 and T037.
 <!-- SECTION:NOTES:END -->
