@@ -102,7 +102,7 @@ grain tiles. Each also has an opaque big tile in `--tex-<name>-lf`. `--tex-page`
 
 | Token | Value |
 |---|---|
-| `--font-serif` | Before the serif ships: `R:--font-serif` (the system serif stack). After T034: `"<Picked family>"`, then `R:--font-serif`. |
+| `--font-serif` | Before the serif ships: `R:--font-serif` (the system serif stack). After T034: `"Literata"` (OQ4 ruling, `decision.md` §5), then `R:--font-serif`. |
 | `--font-sans` | `R:--font-sans` (unchanged from today) |
 | `--font-mono` | `R:--font-mono` (unchanged from today) |
 

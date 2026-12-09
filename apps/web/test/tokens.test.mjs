@@ -290,7 +290,12 @@ test("@theme font stacks equal the reference", () => {
   const theme = toMap(blockAfter(appCss, /@theme\s*\{/));
   for (const name of ["font-serif", "font-sans", "font-mono"]) {
     assert.ok(theme[name], `--${name} missing from @theme`);
-    assert.equal(norm(theme[name]), norm(refMap.light[name]), `--${name}`);
+    // contracts/tokens.md: after T034 the serif is "Literata" (OQ4), then the reference stack.
+    const expected =
+      name === "font-serif"
+        ? `"Literata", ${refMap.light[name]}`
+        : refMap.light[name];
+    assert.equal(norm(theme[name]), norm(expected), `--${name}`);
   }
 });
 
