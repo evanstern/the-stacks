@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T17:12:00Z'
+updated_date: '2026-12-09T17:15:00Z'
 labels:
   - design
   - ui
@@ -98,4 +98,8 @@ Spec 142 linked (spec-bridge:link): Spec marker on the description, 12 phase ACs
 T001 operator go (2026-12-09): "Yes, download" — Playwright browser builds (chromium, webkit, firefox) from Playwright's download host, roughly 300-400 MB total, installed after T002 adds the dependency.
 
 Operator (2026-12-09): "When done, please ensure we create the actual design system for Claude for the-stacks." Plan: after Phase 1 lands, publish a first full version of the Design System artifact (AC #4, T041) from decision.md and round-5 tokens. Story serif is the system serif for now. T041 updates it again after T020 (serif pick) and T037 (final review).
+
+Dispatch: tier=haiku pinned=cc/claude-haiku-5-5 served=claude-haiku-5-5
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Phase 1: T002 (0a72c9c9, playwright 1.65.2), T003 (3c08f8dc, Node generator; Python half-even rounding reproduced), T004 (75e48de4). ci:check failed only on biome format errors in texture-gen.mjs and textures.css. The 18 other lint findings are warnings that predate this work. T005 dispatched with the format fix. Playwright browsers installing (T001 go).
 <!-- SECTION:NOTES:END -->
