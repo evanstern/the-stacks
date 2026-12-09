@@ -325,7 +325,7 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
   }
   :focus-visible {
     outline: 3px solid var(--ring);
