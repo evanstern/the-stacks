@@ -32,7 +32,7 @@ Spec: specs/142-design-system
 - [x] #5 A Spec Kit spec is authored against the decision and linked with spec-bridge:link
 - [x] #6 Spec phase: Setup — tooling and the texture generator
 - [x] #7 Spec phase: Foundational — tokens, materials, type tokens
-- [ ] #8 Spec phase: US5 — texture gates, cross-engine, performance
+- [x] #8 Spec phase: US5 — texture gates, cross-engine, performance
 - [ ] #9 Spec phase: US3 — serif checkpoint
 - [x] #10 Spec phase: US1 — the stream in B5b materials
 - [x] #11 Spec phase: US2 — book surfaces
