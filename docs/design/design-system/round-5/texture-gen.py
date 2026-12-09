@@ -10,7 +10,7 @@ def svg(size, freq, oct, rgb, k, c, seed=3):
 
 # parchment (toned: less saturated, a touch weaker), slate (blue-grey)
 PL = (.5, .38, .22); PD = (.08, .05, .02)
-SL = (.26, .31, .37); SD = (.02, .03, .05)
+SL = (.26, .31, .37); SD = (.01, .015, .025)
 
 def fibre(rgb, s):
     return [svg(180, '%.10g' % (135/180), 2, rgb, .5*s, -.16*s, 7), svg(300, '%.10g %.10g' % (9/300, 210/300), 2, rgb, .5*s, -.2*s, 11), svg(1024, '%.10g' % (6/1024), 4, rgb, .75*s, -.27*s)]

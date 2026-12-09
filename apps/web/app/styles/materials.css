@@ -14,7 +14,7 @@
     background:
       var(--tex),
       radial-gradient(ellipse at 50% 40%, transparent 55%, var(--vig) 100%),
-      var(--base);
+      var(--tex-lf), var(--base);
     border: 1px solid var(--fr);
     outline: 1px solid var(--fr);
     outline-offset: -4px;
@@ -25,6 +25,9 @@
 
   .parchment-fibre {
     --tex: var(--tex-fibre);
+    --tex-lf: var(--tex-fibre-lf);
+    /* Layers: two grain tiles, vignette, opaque big tile (a 512px file shown at 1024px). */
+    background-size: auto, auto, auto, 1024px;
     --vig: var(--parchment-vignette);
     --base: var(--parchment);
     --fr: var(--frame);
@@ -35,6 +38,8 @@
 
   .parchment-mottle {
     --tex: var(--tex-parchment-mottle);
+    --tex-lf: var(--tex-parchment-mottle-lf);
+    background-size: auto, auto, 1024px;
     --vig: var(--parchment-vignette);
     --base: var(--parchment);
     --fr: var(--frame);
@@ -45,6 +50,8 @@
 
   .stone {
     --tex: var(--tex-stone-mottle);
+    --tex-lf: var(--tex-stone-mottle-lf);
+    background-size: auto, auto, 1024px;
     --vig: var(--stone-vignette);
     --base: var(--stone);
     --fr: var(--stone-frame);

@@ -9,6 +9,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import {
+  BAKE_TOKEN,
+  isLossless,
+  rasterTokens,
+} from "../scripts/texture-gen.mjs";
 
 const read = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
 const appCss = read("../app/app.css");
@@ -168,10 +173,11 @@ const TEXTURES = [
   ["tex-page", "tex-page"],
 ];
 
-// Gate 1 weakened these dark textures (spec 142, T012; texture-gen.mjs). The
+// Gate 1 weakened these dark textures (spec 142, T012; stone colour halved by
+// the 2026-12-09 operator ruling; texture-gen.mjs). The
 // frozen mockup keeps the pre-measurement values, so they compare to
 // round-5/textures.json, which texture-gen.py writes with the new strengths.
-const WEAKENED_DARK = new Set(["tex-fibre", "tex-page"]);
+const WEAKENED_DARK = new Set(["tex-fibre", "tex-page", "tex-stone-mottle"]);
 const texturesJson = JSON.parse(
   read("../../../docs/design/design-system/round-5/textures.json"),
 );
@@ -203,22 +209,34 @@ for (const theme of ["light", "dark", "themeDark"]) {
     }
   });
 
-  test(`${theme}: textures.css tokens equal the reference textures`, () => {
+  test(`${theme}: textures.css tokens are the raster of the reference textures`, () => {
+    // The reference SVG layers (the mockup, or round-5/textures.json where Gate 1
+    // changed them) go through the generator's raster naming with the ground
+    // colours from app.css. The names hash the SVG, so a tile not derived from
+    // the reference SVG, or baked on another ground colour, cannot match.
     for (const [token, refName] of TEXTURES) {
-      const got = texMap[theme][token];
-      assert.ok(
-        got !== undefined,
-        `--${token} missing from textures.css (${theme})`,
-      );
-      assert.equal(
-        norm(got),
-        norm(
-          theme !== "light" && WEAKENED_DARK.has(token)
-            ? texturesJson.dark[JSON_KEY[token]]
-            : refMap[theme][refName],
-        ),
-        `--${token} (${theme}) differs from its source`,
-      );
+      const key = JSON_KEY[token];
+      const svgs = (
+        theme !== "light" && WEAKENED_DARK.has(token)
+          ? texturesJson.dark[key]
+          : refMap[theme][refName]
+      ).split(/,\s*(?=url\()/);
+      const { tokens } = rasterTokens(key, svgs, {
+        bake: appMap[theme][BAKE_TOKEN[key]].toLowerCase(),
+        lossless: isLossless(theme === "light" ? "light" : "dark", key),
+      });
+      for (const [name, want] of Object.entries(tokens)) {
+        const got = texMap[theme][name];
+        assert.ok(
+          got !== undefined,
+          `--${name} missing from textures.css (${theme})`,
+        );
+        assert.equal(
+          norm(got),
+          norm(want),
+          `--${name} (${theme}) differs from its source`,
+        );
+      }
     }
   });
 }

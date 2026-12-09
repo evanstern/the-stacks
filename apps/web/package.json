@@ -9,6 +9,7 @@
     "typecheck": "react-router typegen && tsc -b",
     "test": "node --test && vitest run",
     "textures:gen": "node scripts/texture-gen.mjs",
+    "textures:raster": "node scripts/rasterize-textures.mjs",
     "textures:measure": "node scripts/measure-textures.mjs",
     "textures:perf": "node scripts/perf-textures.mjs",
     "textures:cross-engine": "node scripts/cross-engine-textures.mjs",
