@@ -11,6 +11,7 @@
     "textures:gen": "node scripts/texture-gen.mjs",
     "textures:measure": "node scripts/measure-textures.mjs",
     "textures:perf": "node scripts/perf-textures.mjs",
+    "textures:cross-engine": "node scripts/cross-engine-textures.mjs",
     "design:states": "node scripts/render-states.mjs"
   },
   "dependencies": {

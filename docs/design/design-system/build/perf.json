@@ -1,0 +1,861 @@
+{
+  "measuredAt": "2026-12-09T18:04:02.338Z",
+  "machine": "Darwin 25.6.0 arm64, Apple M1 Max, 10 cores",
+  "engineVersions": {
+    "chromium": "159.0.8154.6",
+    "webkit": "27.2",
+    "firefox": "159.0"
+  },
+  "theme": "light",
+  "bar": {
+    "p95": 20,
+    "max": 50,
+    "p95Delta": 4,
+    "loadDelta": 150
+  },
+  "scrollSpeedPxPerS": 3000,
+  "runsPerPoint": 3,
+  "engines": {
+    "chromium": {
+      "1280x900@1": {
+        "textured": {
+          "loadMs": 34.1,
+          "frames": 804,
+          "p95": 16.7,
+          "max": 433.4,
+          "runs": [
+            {
+              "loadMs": 55.1,
+              "frames": 829,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 30.8,
+              "frames": 804,
+              "p95": 16.7,
+              "max": 433.4
+            },
+            {
+              "loadMs": 34.1,
+              "frames": 786,
+              "p95": 16.7,
+              "max": 350.1
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 27.6,
+          "frames": 829,
+          "p95": 16.7,
+          "max": 16.8,
+          "runs": [
+            {
+              "loadMs": 27.3,
+              "frames": 829,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 27.6,
+              "frames": 829,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 30.9,
+              "frames": 829,
+              "p95": 16.8,
+              "max": 16.8
+            }
+          ]
+        },
+        "p95Delta": 0,
+        "loadDelta": 6.5,
+        "absTextured": false,
+        "checks": {
+          "p95": true,
+          "max": false,
+          "p95Delta": true,
+          "loadDelta": true
+        },
+        "pass": false
+      },
+      "1280x900@2": {
+        "textured": {
+          "loadMs": 31.8,
+          "frames": 829,
+          "p95": 16.7,
+          "max": 16.8,
+          "runs": [
+            {
+              "loadMs": 31.8,
+              "frames": 829,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 31.8,
+              "frames": 829,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 31.5,
+              "frames": 829,
+              "p95": 16.7,
+              "max": 16.8
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 28.1,
+          "frames": 830,
+          "p95": 16.7,
+          "max": 16.8,
+          "runs": [
+            {
+              "loadMs": 28.1,
+              "frames": 830,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 27,
+              "frames": 830,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 29.3,
+              "frames": 830,
+              "p95": 16.7,
+              "max": 16.8
+            }
+          ]
+        },
+        "p95Delta": 0,
+        "loadDelta": 3.7,
+        "absTextured": true,
+        "checks": {
+          "p95": true,
+          "max": true,
+          "p95Delta": true,
+          "loadDelta": true
+        },
+        "pass": true
+      },
+      "390x844@1": {
+        "textured": {
+          "loadMs": 33.7,
+          "frames": 1371,
+          "p95": 16.8,
+          "max": 16.8,
+          "runs": [
+            {
+              "loadMs": 34.2,
+              "frames": 1371,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            {
+              "loadMs": 33.7,
+              "frames": 1371,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 32.4,
+              "frames": 1372,
+              "p95": 16.8,
+              "max": 16.8
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 27.9,
+          "frames": 1371,
+          "p95": 16.7,
+          "max": 16.8,
+          "runs": [
+            {
+              "loadMs": 27.9,
+              "frames": 1371,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 29.9,
+              "frames": 1371,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 27.6,
+              "frames": 1371,
+              "p95": 16.7,
+              "max": 16.8
+            }
+          ]
+        },
+        "p95Delta": 0.1,
+        "loadDelta": 5.8,
+        "absTextured": true,
+        "checks": {
+          "p95": true,
+          "max": true,
+          "p95Delta": true,
+          "loadDelta": true
+        },
+        "pass": true
+      },
+      "390x844@2": {
+        "textured": {
+          "loadMs": 32.7,
+          "frames": 1372,
+          "p95": 16.7,
+          "max": 16.8,
+          "runs": [
+            {
+              "loadMs": 30.9,
+              "frames": 1371,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 33.7,
+              "frames": 1372,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 32.7,
+              "frames": 1371,
+              "p95": 16.8,
+              "max": 16.8
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 28.4,
+          "frames": 1372,
+          "p95": 16.7,
+          "max": 16.8,
+          "runs": [
+            {
+              "loadMs": 28.4,
+              "frames": 1372,
+              "p95": 16.8,
+              "max": 16.8
+            },
+            {
+              "loadMs": 28,
+              "frames": 1371,
+              "p95": 16.7,
+              "max": 16.8
+            },
+            {
+              "loadMs": 28.6,
+              "frames": 1372,
+              "p95": 16.7,
+              "max": 16.8
+            }
+          ]
+        },
+        "p95Delta": 0,
+        "loadDelta": 4.3,
+        "absTextured": true,
+        "checks": {
+          "p95": true,
+          "max": true,
+          "p95Delta": true,
+          "loadDelta": true
+        },
+        "pass": true
+      }
+    },
+    "webkit": {
+      "1280x900@1": {
+        "textured": {
+          "loadMs": 742,
+          "frames": 773,
+          "p95": 30,
+          "max": 53,
+          "runs": [
+            {
+              "loadMs": 783,
+              "frames": 773,
+              "p95": 32,
+              "max": 52
+            },
+            {
+              "loadMs": 742,
+              "frames": 775,
+              "p95": 30,
+              "max": 53
+            },
+            {
+              "loadMs": 739,
+              "frames": 773,
+              "p95": 30,
+              "max": 53
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 55,
+          "frames": 806,
+          "p95": 18,
+          "max": 21,
+          "runs": [
+            {
+              "loadMs": 55,
+              "frames": 806,
+              "p95": 18,
+              "max": 21
+            },
+            {
+              "loadMs": 53,
+              "frames": 806,
+              "p95": 18,
+              "max": 21
+            },
+            {
+              "loadMs": 62,
+              "frames": 806,
+              "p95": 18,
+              "max": 22
+            }
+          ]
+        },
+        "p95Delta": 12,
+        "loadDelta": 687,
+        "absTextured": false,
+        "checks": {
+          "p95": false,
+          "max": false,
+          "p95Delta": false,
+          "loadDelta": false
+        },
+        "pass": false
+      },
+      "1280x900@2": {
+        "textured": {
+          "loadMs": 797,
+          "frames": 685,
+          "p95": 51,
+          "max": 83,
+          "runs": [
+            {
+              "loadMs": 797,
+              "frames": 687,
+              "p95": 49,
+              "max": 84
+            },
+            {
+              "loadMs": 786,
+              "frames": 685,
+              "p95": 51,
+              "max": 83
+            },
+            {
+              "loadMs": 800,
+              "frames": 687,
+              "p95": 52,
+              "max": 87
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 59,
+          "frames": 806,
+          "p95": 18,
+          "max": 20,
+          "runs": [
+            {
+              "loadMs": 59,
+              "frames": 806,
+              "p95": 18,
+              "max": 20
+            },
+            {
+              "loadMs": 60,
+              "frames": 806,
+              "p95": 18,
+              "max": 20
+            },
+            {
+              "loadMs": 57,
+              "frames": 806,
+              "p95": 18,
+              "max": 20
+            }
+          ]
+        },
+        "p95Delta": 33,
+        "loadDelta": 738,
+        "absTextured": false,
+        "checks": {
+          "p95": false,
+          "max": false,
+          "p95Delta": false,
+          "loadDelta": false
+        },
+        "pass": false
+      },
+      "390x844@1": {
+        "textured": {
+          "loadMs": 644,
+          "frames": 1399,
+          "p95": 18,
+          "max": 23,
+          "runs": [
+            {
+              "loadMs": 630,
+              "frames": 1399,
+              "p95": 18,
+              "max": 24
+            },
+            {
+              "loadMs": 652,
+              "frames": 1399,
+              "p95": 18,
+              "max": 23
+            },
+            {
+              "loadMs": 644,
+              "frames": 1399,
+              "p95": 18,
+              "max": 24
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 54,
+          "frames": 1399,
+          "p95": 18,
+          "max": 20,
+          "runs": [
+            {
+              "loadMs": 54,
+              "frames": 1399,
+              "p95": 18,
+              "max": 20
+            },
+            {
+              "loadMs": 51,
+              "frames": 1399,
+              "p95": 18,
+              "max": 20
+            },
+            {
+              "loadMs": 58,
+              "frames": 1399,
+              "p95": 19,
+              "max": 22
+            }
+          ]
+        },
+        "p95Delta": 0,
+        "loadDelta": 590,
+        "absTextured": true,
+        "checks": {
+          "p95": true,
+          "max": true,
+          "p95Delta": true,
+          "loadDelta": false
+        },
+        "pass": false
+      },
+      "390x844@2": {
+        "textured": {
+          "loadMs": 656,
+          "frames": 1397,
+          "p95": 20,
+          "max": 33,
+          "runs": [
+            {
+              "loadMs": 656,
+              "frames": 1398,
+              "p95": 20,
+              "max": 35
+            },
+            {
+              "loadMs": 664,
+              "frames": 1397,
+              "p95": 20,
+              "max": 33
+            },
+            {
+              "loadMs": 654,
+              "frames": 1399,
+              "p95": 20,
+              "max": 33
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 57,
+          "frames": 1399,
+          "p95": 19,
+          "max": 22,
+          "runs": [
+            {
+              "loadMs": 53,
+              "frames": 1399,
+              "p95": 19,
+              "max": 20
+            },
+            {
+              "loadMs": 58,
+              "frames": 1399,
+              "p95": 19,
+              "max": 22
+            },
+            {
+              "loadMs": 57,
+              "frames": 1398,
+              "p95": 19,
+              "max": 20
+            }
+          ]
+        },
+        "p95Delta": 1,
+        "loadDelta": 599,
+        "absTextured": true,
+        "checks": {
+          "p95": true,
+          "max": true,
+          "p95Delta": true,
+          "loadDelta": false
+        },
+        "pass": false
+      }
+    },
+    "firefox": {
+      "1280x900@1": {
+        "textured": {
+          "loadMs": 486,
+          "frames": 828,
+          "p95": 18.54,
+          "max": 34.26,
+          "runs": [
+            {
+              "loadMs": 561,
+              "frames": 829,
+              "p95": 18.52,
+              "max": 18.74
+            },
+            {
+              "loadMs": 483,
+              "frames": 829,
+              "p95": 18.6,
+              "max": 18.68
+            },
+            {
+              "loadMs": 486,
+              "frames": 828,
+              "p95": 18.54,
+              "max": 34.26
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 120,
+          "frames": 829,
+          "p95": 18.56,
+          "max": 18.72,
+          "runs": [
+            {
+              "loadMs": 120,
+              "frames": 828,
+              "p95": 18.62,
+              "max": 31.68
+            },
+            {
+              "loadMs": 125,
+              "frames": 829,
+              "p95": 18.56,
+              "max": 18.72
+            },
+            {
+              "loadMs": 115,
+              "frames": 828,
+              "p95": 18.54,
+              "max": 32.72
+            }
+          ]
+        },
+        "p95Delta": -0.02,
+        "loadDelta": 366,
+        "absTextured": true,
+        "checks": {
+          "p95": true,
+          "max": true,
+          "p95Delta": true,
+          "loadDelta": false
+        },
+        "pass": false
+      },
+      "1280x900@2": {
+        "textured": {
+          "loadMs": 488,
+          "frames": 829,
+          "p95": 17.6,
+          "max": 17.7,
+          "runs": [
+            {
+              "loadMs": 497,
+              "frames": 830,
+              "p95": 17.62,
+              "max": 17.74
+            },
+            {
+              "loadMs": 487,
+              "frames": 829,
+              "p95": 17.6,
+              "max": 17.7
+            },
+            {
+              "loadMs": 488,
+              "frames": 828,
+              "p95": 17.58,
+              "max": 33.34
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 118,
+          "frames": 828,
+          "p95": 17.56,
+          "max": 32.66,
+          "runs": [
+            {
+              "loadMs": 118,
+              "frames": 828,
+              "p95": 17.56,
+              "max": 32.42
+            },
+            {
+              "loadMs": 141,
+              "frames": 828,
+              "p95": 17.56,
+              "max": 32.66
+            },
+            {
+              "loadMs": 116,
+              "frames": 829,
+              "p95": 17.64,
+              "max": 19.96
+            }
+          ]
+        },
+        "p95Delta": 0.04,
+        "loadDelta": 370,
+        "absTextured": true,
+        "checks": {
+          "p95": true,
+          "max": true,
+          "p95Delta": true,
+          "loadDelta": false
+        },
+        "pass": false
+      },
+      "390x844@1": {
+        "textured": {
+          "loadMs": 486,
+          "frames": 1373,
+          "p95": 17.66,
+          "max": 33.56,
+          "runs": [
+            {
+              "loadMs": 616,
+              "frames": 1373,
+              "p95": 17.66,
+              "max": 33.56
+            },
+            {
+              "loadMs": 486,
+              "frames": 1374,
+              "p95": 17.66,
+              "max": 18.16
+            },
+            {
+              "loadMs": 485,
+              "frames": 1374,
+              "p95": 17.64,
+              "max": 17.84
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 119,
+          "frames": 1374,
+          "p95": 17.64,
+          "max": 17.76,
+          "runs": [
+            {
+              "loadMs": 118,
+              "frames": 1374,
+              "p95": 17.64,
+              "max": 17.76
+            },
+            {
+              "loadMs": 140,
+              "frames": 1374,
+              "p95": 17.64,
+              "max": 17.9
+            },
+            {
+              "loadMs": 119,
+              "frames": 1374,
+              "p95": 17.62,
+              "max": 17.72
+            }
+          ]
+        },
+        "p95Delta": 0.02,
+        "loadDelta": 367,
+        "absTextured": true,
+        "checks": {
+          "p95": true,
+          "max": true,
+          "p95Delta": true,
+          "loadDelta": false
+        },
+        "pass": false
+      },
+      "390x844@2": {
+        "textured": {
+          "loadMs": 487,
+          "frames": 1373,
+          "p95": 17.6,
+          "max": 33.32,
+          "runs": [
+            {
+              "loadMs": 500,
+              "frames": 1373,
+              "p95": 17.6,
+              "max": 33.32
+            },
+            {
+              "loadMs": 487,
+              "frames": 1374,
+              "p95": 17.56,
+              "max": 18.08
+            },
+            {
+              "loadMs": 485,
+              "frames": 1374,
+              "p95": 17.7,
+              "max": 19.06
+            }
+          ]
+        },
+        "control": {
+          "loadMs": 136,
+          "frames": 1374,
+          "p95": 18.52,
+          "max": 18.7,
+          "runs": [
+            {
+              "loadMs": 140,
+              "frames": 1374,
+              "p95": 18.44,
+              "max": 18.78
+            },
+            {
+              "loadMs": 112,
+              "frames": 1373,
+              "p95": 18.54,
+              "max": 32.4
+            },
+            {
+              "loadMs": 136,
+              "frames": 1374,
+              "p95": 18.52,
+              "max": 18.7
+            }
+          ]
+        },
+        "p95Delta": -0.92,
+        "loadDelta": 351,
+        "absTextured": true,
+        "checks": {
+          "p95": true,
+          "max": true,
+          "p95Delta": true,
+          "loadDelta": false
+        },
+        "pass": false
+      }
+    }
+  },
+  "wide": {
+    "2560x1440@1": {
+      "textured": {
+        "loadMs": 30.9,
+        "frames": 818,
+        "p95": 16.7,
+        "max": 16.8,
+        "runs": [
+          {
+            "loadMs": 32.4,
+            "frames": 819,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          {
+            "loadMs": 30.9,
+            "frames": 818,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          {
+            "loadMs": 30.9,
+            "frames": 818,
+            "p95": 16.7,
+            "max": 16.8
+          }
+        ]
+      },
+      "control": {
+        "loadMs": 27.8,
+        "frames": 818,
+        "p95": 16.7,
+        "max": 16.8,
+        "runs": [
+          {
+            "loadMs": 26.8,
+            "frames": 818,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          {
+            "loadMs": 28.7,
+            "frames": 818,
+            "p95": 16.7,
+            "max": 16.8
+          },
+          {
+            "loadMs": 27.8,
+            "frames": 818,
+            "p95": 16.7,
+            "max": 16.8
+          }
+        ]
+      },
+      "p95Delta": 0,
+      "loadDelta": 3.1,
+      "absTextured": true,
+      "checks": {
+        "p95": true,
+        "max": true,
+        "p95Delta": true,
+        "loadDelta": true
+      },
+      "pass": true
+    }
+  },
+  "pass": false
+}
