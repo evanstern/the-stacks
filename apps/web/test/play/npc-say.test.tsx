@@ -82,3 +82,17 @@ test("an npc_say talk row shows the NPC's display name as a dialogue row", () =>
   expect(html).toContain("Mara Voss");
   expect(html).toContain('data-kind="dialogue"');
 });
+
+test("an npc_say talk row is one parchment-fibre block (research R14)", () => {
+  const viewer = { role: "dm" } as const;
+  const p = project(events, viewer);
+  const vm = toTableViewModel(p, { actor: "ai:dm", proposals: [] });
+  const html = renderToStaticMarkup(
+    <Transcript
+      items={streamItems(vm, p, viewer)}
+      commands={{} as never}
+      onNotQuite={() => {}}
+    />,
+  );
+  expect(html).toMatch(/class="parchment-fibre max-w-\[68ch\]"/);
+});

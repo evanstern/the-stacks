@@ -56,7 +56,9 @@ test("the settled narration row replaces the block (view-model drops the stream 
 test("the block wraps at 390 px: break-words, no fixed width, no overflow-x", () => {
   const html = render([streaming]);
   expect(html).toContain("break-words");
-  expect(html).not.toMatch(/\bw-\[|min-w-|whitespace-nowrap|overflow-x/);
+  expect(html).not.toMatch(
+    /(?<!max-)\bw-\[|min-w-|whitespace-nowrap|overflow-x/,
+  );
 });
 
 test("one role=log named Table stream (TASK-0325, FR-011)", () => {
@@ -115,4 +117,51 @@ test("a settled narration's rules lines render in the stream item, not inside th
   ]);
   expect(html).toContain("He waits.");
   expect(html).not.toContain("State: Ana");
+});
+
+test("narration and the streaming block are parchment-fibre blocks, 68ch, with a 10px+ gap; talk stays paper", () => {
+  const html = render([
+    streaming,
+    { kind: "narration", seq: 4, text: 'The reeve says "Halt." He waits.' },
+    {
+      kind: "talk",
+      seq: 5,
+      actorLabel: "Ana",
+      text: "I stay low.",
+      channel: "ic",
+      characterId: "a",
+      characterLabel: "Ana",
+      whisper: false,
+      askDm: false,
+      confirmable: false,
+    },
+    {
+      kind: "talk",
+      seq: 6,
+      actorLabel: "DM",
+      text: "Keep your voice down.",
+      channel: "ic",
+      characterId: null,
+      characterLabel: "Mara Voss",
+      whisper: false,
+      askDm: false,
+      confirmable: false,
+      npcSay: true,
+    },
+  ]);
+  expect(html.match(/parchment-fibre/g)).toHaveLength(3);
+  expect(html).toMatch(
+    /data-kind="narration-stream"[^>]*parchment-fibre|parchment-fibre[^>]*data-kind="narration-stream"/,
+  );
+  expect(html).toMatch(
+    /data-kind="narration" class="parchment-fibre max-w-\[68ch\]"/,
+  );
+  expect(html).toContain('class="flex flex-col gap-3"');
+  // Player talk is italic serif on paper; the NPC line is the parchment block.
+  expect(html).toMatch(
+    /class="font-serif italic"[^>]*>|class="font-serif italic">/,
+  );
+  expect(html).toMatch(
+    /<div class="parchment-fibre max-w-\[68ch\]"><p data-kind="dialogue"/,
+  );
 });
