@@ -50,28 +50,28 @@
 
 No story work starts before this phase is done.
 
-- [ ] T006 [sonnet] Rewrite the three token blocks of `apps/web/app/app.css` per
+- [x] T006 [sonnet] Rewrite the three token blocks of `apps/web/app/app.css` per
       `contracts/tokens.md`. Remove every Daylight value and the Daylight comment. Add the
       `--color-*` aliases in `@theme inline` for each new colour token. Import
       `./styles/textures.css` and `./styles/materials.css` directly after `@import "tailwindcss";`
       (CSS requires every `@import` before other rules). **Done:** the app builds. Every token in the
       contract is present in all three blocks.
-- [ ] T007 [P] [sonnet] Create `apps/web/test/tokens.test.mjs`. For each row of
+- [x] T007 [P] [sonnet] Create `apps/web/test/tokens.test.mjs`. For each row of
       `contracts/tokens.md`, assert that the `app.css` value equals its source (`palettes.json`
       key, or the reference `<style>` value). Move the dark-blocks byte-identical assertion here from
       `contrast.test.mjs`. Extend the existing hex-only parser to read `rgba(...)` values, which
       `--shadow` and the vignettes use. **Done:** the test passes. Changing one token value makes it
       fail.
-- [ ] T008 [P] [sonnet] Rewrite `apps/web/test/contrast.test.mjs` per "Contrast pairs" in
+- [x] T008 [P] [sonnet] Rewrite `apps/web/test/contrast.test.mjs` per "Contrast pairs" in
       `contracts/tokens.md`. Port the rules of `round-5/contrast-check.py` and add the extra pairs.
       Read palette pairs from `palettes.json` and extra pairs from `app.css`. **Done:** the test
       reports every failing pair by name and ratio, and passes with zero failures.
-- [ ] T009 [P] [sonnet] Create `apps/web/app/styles/materials.css` per `contracts/materials.md`.
+- [x] T009 [P] [sonnet] Create `apps/web/app/styles/materials.css` per `contracts/materials.md`.
       Wrap every rule in `@layer components` ("Cascade" in the contract). Include the six classes, the page recipe on `body` (with `background-size: max(2048px, 100vw, 100vh)`),
       and the accessibility drop block. Remove `bg-background` from the `body` rule in `app.css`, so
       the page recipe owns it. **Done:** a page with one block per class matches
       `round-5/b5b-mechanics.html` by eye in Brave, light and dark. `ci:check` is green.
-- [ ] T010 [P] [haiku] In `app.css` `@theme`, add `--font-serif` with the reference's system serif
+- [x] T010 [P] [haiku] In `app.css` `@theme`, add `--font-serif` with the reference's system serif
       stack. Keep `--font-sans` and `--font-mono`. **Done:** the Tailwind class `font-serif`
       resolves to `--font-serif`.
 
