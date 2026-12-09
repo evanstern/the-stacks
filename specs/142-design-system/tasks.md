@@ -118,11 +118,11 @@ Run this phase before Phase 8. Phases 5 to 7 may run beside it.
 
 This phase runs beside Phases 5 to 8. Only T034 waits for it.
 
-- [ ] T018 [orchestrator] [OPERATOR] Pick three candidates from the longlist in research R17 by its
+- [x] T018 [orchestrator] [OPERATOR] Pick three candidates from the longlist in research R17 by its
       criteria. Ask the operator's go to download them, naming each family, its upstream source
       (the type foundry's or project's own repository) and its licence file. Record the go on the
       card. **Done:** the go is in the card notes.
-- [ ] T019 [sonnet] [US3] Build `docs/design/design-system/serif/`:
+- [x] T019 [sonnet] [US3] Build `docs/design/design-system/serif/`:
       - `fonts/<family>/` with the WOFF2 files (Latin subset) and the upstream `OFL.txt`;
       - one copy of `round-5/b5b-mechanics.html` per candidate, with only `--font-serif` and an
         `@font-face` block changed, as `serif/<family-slug>.html`;
