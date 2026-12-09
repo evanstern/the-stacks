@@ -1,0 +1,188 @@
+# TASK-0389 decision record: B5b — Mechanics
+
+Status: decided. Date: 2026-12-09. Decided by: the operator.
+Next step: author a Spec Kit spec against this record (design-rounds Phase 5).
+
+## 1. Decision
+
+The operator chose **B5b — Mechanics**.
+
+- Option file: `round-5/b5b-mechanics.html`.
+- Live URL: http://localhost:8389/design-system/round-5/b5b-mechanics.html#state=2&theme=light
+- Base: **B — Ledger** (round 1). Type encodes provenance:
+  - serif for story;
+  - sans for people and the interface;
+  - mono for engine numbers;
+  - small caps headings over 2px accent rules.
+- Rule that B5b adds: **stone is the numbers, parchment is the words meant to be read.**
+
+## 2. The chosen system in one page
+
+### Four grounds
+
+| Ground | Token | Use |
+|---|---|---|
+| Page | `--page` (`--bg`) | The window background. Carries the page texture. Everything else sits on it as an object. |
+| Paper | `--surface`, `--sunk` | The table and the engine. Flat. Never textured. |
+| Parchment | `--parchment` | The world and the words meant to be read. Warm. Textured. |
+| Stone | `--stone` | The numbers: live state, stat blocks and citation chips. Pale grey-blue slate. Textured, except chips. |
+
+### Material assignment in B5b
+
+| Material | Holds |
+|---|---|
+| Stone | Party panel. Turn order and conditions. Status strip. Mini-strip. Noun expansion stat block. Stat-block source card. Citation chips (flat fill, no texture). |
+| Fibre parchment | Narration. DM voice. Room block. Prose source cards. Table source cards. |
+| Mottled parchment | Any tight parchment block. B5b has none outside the list above, so this is a rule for new surfaces. |
+| Paper (flat) | Talk. Table talk. Asides. Confirm rows. Rolls. Initiative. Turn banner. Composer. Interrupted rows. The Ask question and answer. The Library. The chrome. |
+
+Long blocks get fibre. Tight blocks get mottle. Fibre looks busy in tight areas.
+
+### Frames
+
+- **Double frame** on every parchment and stone block: 1px border plus a 1px inset outline in `--frame` (parchment) or `--stone-frame` (stone).
+- **Lift:** `box-shadow: 0 4px 10px var(--shadow)`.
+- **End caps:** muted 2px rules with 5px diamonds.
+  - They appear on **room blocks and stat blocks only**.
+  - Stat blocks are the noun expansion and the stat-block source card.
+  - Capped blocks use top and bottom rules in place of the double frame.
+  - Caps use `--cap` on parchment and `--stone-cap` on stone.
+- Section headings keep the 2px `--accent` underline on both materials.
+- Edge vignette: `radial-gradient(ellipse at 50% 40%, transparent 55%, var(--parchment-vignette | --stone-vignette) 100%)`.
+
+### Textures
+
+- Textures are inline SVG `feTurbulence` noise in `data:` URIs. There is no network request, no asset and no CDN.
+- Every tile holds a whole number of noise cycles, with `stitchTiles='stitch'`. Tiles join without a seam.
+- The page texture is **one 2048px tile**, set with `background-attachment: fixed`. It does not repeat inside a normal window.
+- Layer keys: `fibre` (long parchment), `parchment-mottle` (tight parchment), `stone-mottle` (all stone), `page` (body).
+- Material recipe: `background: <texture layers>, <vignette>, var(--parchment | --stone);`.
+- Page recipe: `background: <page layers>, var(--page); background-attachment: fixed;`.
+
+### Token tables
+
+The source of truth is in `round-5/`. Do not copy values from this file.
+
+| File | Holds |
+|---|---|
+| `round-5/palettes.json` | Every colour token, light and dark, and the `floor-*` contrast floors. |
+| `round-5/textures.json` | The texture layers per theme (`fibre`, `parchment-mottle`, `stone-mottle`, `page`). |
+| `round-5/texture-gen.py` | The generator for `textures.json`. |
+| `round-5/contrast-check.py` | The contrast check. `python3 contrast-check.py palettes.json` prints `fails 0`. |
+
+## 3. Path to the choice
+
+| Round | Shown | Operator's words | Changed next |
+|---|---|---|---|
+| 1 | A Daylight, B Ledger, C Folio. Axis: how much book shows through the table. Nine states, light and dark, 1280px and 390px. | "I like B -- Ledger most. I would like to see more sourcebook style parchment color used throughout, particularly when citing, displaying character information (party), and I'd also like to see it in narration." | A and C dropped. Parchment added to citations, party and narration. |
+| 2 | B2a Vellum, B2b Parchment, B2c Ground. Axis: parchment intensity. All flat tints. | "I'm not seeing anything that looks like parchment." Then: "give a look at how D&D beyond handles their 'parchment'. I'd like something more akin to that." Then: "Yes, build round 3". | Measured D&D Beyond (research.md §5). Parchment became lifted, framed, grained objects on a near-white page. Dark mode lamplit. |
+| 3 | B3a Stone, B3b Sidebar, B3c Aged. Axis: tan versus stone, and age. | "I don't see the noise … they still look drab and flat." "Stone's borders and parchment colors are about right." "I like the caps on the borders, but … they are heavy and stand out a bit much. Maybe only use in very select places and turn them down from bold black?" | Kept B3a Stone. Replaced grain with a measured, visible texture. Caps muted and limited. |
+| 4 | B4a Mottled, B4b Fibrous, B4c Laid (adds page texture). Axis: texture amount and placement. | "I actually like b4c's background being mottled (although it repeats jaringly)." "We could use both b4b's fiber AND b4a for different things … in tight areas the fiber looks busy but for longer blocks it looks very nice." "I'd also perhaps tone the colors down just a touch." "For the 'stone' mottled look — maybe we can use it if we change it into a pale gray-blue (light slate) color as actual 'stone'." | Two parchment textures by block length. Colours toned down. New slate stone. Page tile rebuilt as whole noise cycles. |
+| 5 | B5a Stone for state, B5b Stone for mechanics, B5c Stone for books. Axis: what goes on stone. | Chose B5b — Mechanics (2026-12-09). | Decision record, then the spec. |
+
+Notes on the path:
+
+- The round-2 dark parchment `#2a241b` measured 1.1:1 against the page. That was a palette defect, not only taste.
+- The round-3 grain varied the ground by about 1 level in 255 (SD 0.76). The operator was right that it was invisible.
+- Round 5 build 1 used 1013px and 1427px page tiles. The 1013px tile showed a seam. Whole noise cycles per tile fixed it (seam step 0.07 levels).
+
+## 4. Rejected, and why
+
+A later editor must not reintroduce any item below without new evidence. New evidence means a new operator look at a rendered option, or a new measurement. A preference in a chat turn is not evidence.
+
+### Round 1
+
+| Rejected | Reason |
+|---|---|
+| **A — Daylight** | Generic. Nothing says tabletop RPG. Narration and mechanics share one voice. It was the "change least" bound, and the operator did not pick it. |
+| **C — Folio** | Skeuomorphic and dense chrome. Serif everywhere. Too close to D&D Beyond. It was the "too far" bound. |
+
+Do not reintroduce a single-voice type system or a whole-app sourcebook skin.
+
+### Round 2
+
+| Rejected | Reason |
+|---|---|
+| **B2a Vellum** (`#f6efdf` flat tint) | The operator saw no parchment. It reads as warm cards. |
+| **B2b Parchment** (`#efe3c6`, 2px accent top rule) | Same. Busy when stacked in a long stream. |
+| **B2c Ground** (parchment page, paper cards) | Same. Table rows look pasted on. Closest to Folio. |
+| Dark parchment `#2a241b` | 1.1:1 against the dark page. The surface was invisible. |
+
+Do not reintroduce flat tints as the parchment treatment. Do not ship a dark surface under 1.5:1 against its page. Round 3's lamplit dark tan measured 1.55:1.
+
+### Round 3
+
+| Rejected | Reason |
+|---|---|
+| Heavy near-black sidebar rules and caps on every block | Too loud. The operator liked caps but asked to turn them down and use them in select places. |
+| **B3b/B3c tan sidebar split** (tan for the world, stone for books) | Two parchment tones added noise without a rule a reader could learn. B3a's single material was kept. |
+| Grain at alpha .05 | Measured invisible (SD 0.76 of 255). The operator saw it as drab and flat. |
+
+Do not reintroduce near-black rules or caps on every block. Do not set texture strength by eye on a single screen. Measure it.
+
+### Round 4
+
+| Rejected | Reason |
+|---|---|
+| Fibre on every block (B4b used everywhere) | Busy in tight areas. Fibre is for long blocks only. |
+| Round-4 colour saturation | The operator asked to tone it down a touch. Round 5 lowered saturation and strength about 20%. |
+| Page tiles that repeat with a visible seam (B4c) | The operator found the repeat jarring. The round-5 page is one 2048px fixed tile with whole noise cycles. |
+| Warm-tan "stone" | The operator asked for a pale grey-blue slate. `--stone` now means slate. `--parchment` means the warm material. |
+
+Do not put fibre in a tight block. Do not use a page tile that is not a whole number of noise cycles.
+
+### Round 5
+
+| Rejected | Reason |
+|---|---|
+| **B5a — Stone for state** | Stat blocks sit on parchment and blend into narration. |
+| **B5c — Stone for books** | Stone for every book source card, so long prose source cards sit on cold slate. The operator chose B5b instead. |
+
+Do not move stat blocks back to parchment. Do not put prose and table source cards on stone.
+
+## 5. Modifications requested on top of B5b
+
+None. B5b is chosen as built.
+
+The back link in the mockup reads "← Round 1". That text is a mockup artifact, not a design choice. Do not carry it into the app.
+
+## 6. Binding constraints
+
+### Phase 2 constraints (from the card, still binding)
+
+- No modals. Use slide-out panels only.
+- WCAG AA in light and dark, computed (`round-1/contrast-check.py`).
+- Status is never colour alone.
+- Support 1280px and 390px.
+- Screen-reader parity with the stream.
+- No CDN and no webfont. Use system-ui stacks (chat-ui decision). Bundled fonts is OQ1.
+- Every ruling shows a why (rule, DC, primitive).
+- Library citations carry book, section and quote span.
+- No proprietary content. D&D Beyond is vocabulary only.
+- Use real copy from the greyhollow-ford-duo seed and `packages/srd`.
+
+### Rules derived from the rounds
+
+1. Every text colour passes 4.5:1 on each texture's measured floor (`floor-parchment`, `floor-stone`, `floor-page` in `round-5/palettes.json`). Re-measure the floors if a texture changes.
+2. Paper rows never get texture.
+3. End caps appear only on room blocks and stat blocks.
+4. Status is never colour alone. Every status carries a word. Every entity link carries a glyph.
+
+## 7. Open questions for the spec
+
+These were asked in round 1 and never ruled. B5b does not settle them.
+
+| Id | Question |
+|---|---|
+| OQ1 | Bundled OFL fonts, or system stacks. |
+| OQ2 | Entity colour coding (six hues plus glyphs: spell, condition, action, rule, item, monster), or one link colour plus a glyph. |
+| OQ3 | Per-book theming hooks, or one house style. |
+
+Implementation questions. Each is stated without an answer.
+
+1. Inline SVG noise, or pre-rendered bundled texture images. What does rendering cost on long streams.
+2. Texture under forced-colors and high-contrast mode. It should drop.
+3. Windows wider than 2048px, where the fixed page tile can repeat.
+4. Where stone appears at 390px, because the party and turn-order panels are hidden there.
+5. How to bind an entity link to its possessive ("Snag's") so a line break cannot split them. Round 1 noted this.
+6. The SRD Cover table data bug. In `packages/srd` `rule.json`, the Three-Quarters row is split in two. This is a separate defect, not a design question.
