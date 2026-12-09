@@ -232,7 +232,15 @@ describe.skipIf(!reachable)("companion turns emit Intents (database)", () => {
       [],
       true,
     );
-    await drainAll(worker);
+    // The gate listener enqueues the turn job asynchronously; under CI load one settled drain can
+    // precede it (TASK-0388), so drain until the fight's end row lands (bounded).
+    const deadline = Date.now() + 15_000;
+    do {
+      await drainAll(worker);
+    } while (
+      Date.now() < deadline &&
+      !(await readRows(w)).some((r) => r.type === "encounter.ended")
+    );
     expect(purposes(w)).not.toContain("dm.director");
     const rows = await readRows(w);
     expect(rows.filter((r) => r.type === "encounter.ended")).toHaveLength(1);
