@@ -164,7 +164,11 @@ The gates run against the raster tiles, served as files:
 - the 1024px layers, and the page layers merged into one, are opaque tiles flattened onto their
   ground colour, rendered at half size, one file for every device pixel ratio;
 - the grain tiles (180px, 300px) are alpha, 1× only;
-- the dark stone tile is lossless; the rest use `cwebp -q 70 -m 6`;
+- the dark stone tile is lossless; the grain tiles use `cwebp -q 70 -m 6`; the other opaque tiles
+  use `-q 100`;
+- the seam gate: each tile's wrap step (last column to first, last row to first) is at most 1 grey
+  level, or at most 2x the mean adjacent step. `measure-textures.mjs` records it per tile in
+  `texture-measurements.json` and `textures.test.mjs` checks it;
 - the vignettes stay CSS and composite over the opaque tile;
 - `sourceSha256` covers `textures.css`, whose tile names hash the baked ground colours, so a token
   change fails the Gate 1 check and the tile freshness test.

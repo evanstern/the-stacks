@@ -188,11 +188,17 @@ cites `docs/design/design-system/decision.md`.
   - the opaque tiles render at **half size** and display at full size through `background-size`;
   - each opaque tile is **one file for every device pixel ratio**, with no 2× file;
   - the 180px and 300px grain tiles stay alpha, 1× only;
-  - the dark stone tile is **lossless**; every other tile uses `cwebp -q 70 -m 6`;
+  - the dark stone tile is **lossless**; the grain tiles use `cwebp -q 70 -m 6`; the other opaque
+    tiles use `-q 100` (seam fix below);
   - the vignettes stay CSS gradients and composite over the opaque tile;
   - a tile file name hashes its SVG, size, scale, baked ground colour and encoding, so a token
     change renames the file and the freshness test fails with the regenerate message.
   - The dark stone noise colour is halved to (.01, .015, .025) in the three sources.
+- **Seam fix** (coordinator ruling after the first raster, TASK-0389 card). The SVG filter region
+  is pinned to the tile (`x=0 y=0 width=100% height=100%`), so `stitchTiles` wraps on the tile
+  period. Lossy q70 still left a 1-2 level step across the wrap of opaque tiles, so they use q100.
+  The seam gate (`texture-seams.mjs`, checked in `textures.test.mjs`) holds each tile's wrap step
+  at 1 grey level or less, or within 2x the mean adjacent step. The total is 380,714 B.
 - **Why.** The decision record names bundled raster textures as the fallback [D§7 item 9]. The app
   container serves them, so constitution XII holds. A probe showed full alpha tiles at 1× and 2×
   total 21 MB, and opaque tiles with these levers total about 300 KB. Lossy 4:2:0 chroma pushed
