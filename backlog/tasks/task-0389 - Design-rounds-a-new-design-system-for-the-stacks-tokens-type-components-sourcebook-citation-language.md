@@ -25,11 +25,11 @@ Spec: specs/142-design-system
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each round lands as a commit with comparable option files under docs/design/design-system/ and a note on this card
-- [ ] #2 Every option renders the same real states (stream rows, roll, citation, refusal, error, empty) in light and dark at 1280px and 390px
-- [ ] #3 The operator's selection is recorded in docs/design/design-system/decision.md with rejected directions and constraints
+- [x] #1 Each round lands as a commit with comparable option files under docs/design/design-system/ and a note on this card
+- [x] #2 Every option renders the same real states (stream rows, roll, citation, refusal, error, empty) in light and dark at 1280px and 390px
+- [x] #3 The operator's selection is recorded in docs/design/design-system/decision.md with rejected directions and constraints
 - [ ] #4 The Design System artifact holds the chosen tokens, type, components and README
-- [ ] #5 A Spec Kit spec is authored against the decision and linked with spec-bridge:link
+- [x] #5 A Spec Kit spec is authored against the decision and linked with spec-bridge:link
 - [ ] #6 Spec phase: Setup — tooling and the texture generator
 - [ ] #7 Spec phase: Foundational — tokens, materials, type tokens
 - [ ] #8 Spec phase: US5 — texture gates, cross-engine, performance
@@ -92,4 +92,6 @@ Operator checkpoint (2026-12-09): spec authoring escalated to opus-implementer t
 
 Dispatch: tier=opus pinned=cc/claude-opus-5-5[1m] served=claude-opus-5-5
 Spec 142 authored (d77c1221, ae9f2c02): specs/142-design-system/ — 5 user stories, 12 phases, 43 tasks. Operator checkpoints: T001 (Playwright browser download), T018 (serif candidate download), T020 (serif pick, OQ4), T037 (final visual review; rules OQ-A dark surfaces 1.37:1 vs page, OQ-B stone at 390, OQ-C person nouns without hue).
+
+Spec 142 linked (spec-bridge:link): Spec marker on the description, 12 phase ACs seeded; gate check ok. AC #4 (Design System artifact) waits on spec task T041, after the serif pick and the final review. Next: implementation per specs/142-design-system/tasks.md, starting with T001 (operator go to download Playwright's browsers).
 <!-- SECTION:NOTES:END -->
