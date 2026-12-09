@@ -19,7 +19,7 @@ sources:
   - apps/web/app/play/local-log.ts
   - apps/web/app/play/components/floor-controls.tsx
   - apps/web/app/play/components/turn-order.tsx
-verified_against: e31148ff6a2fbfda2c5ac716290b7454f077e622
+verified_against: a3c2ae21c65360f59d82d1525ba9bc21ee9cba97
 ---
 
 # Turn floor
@@ -56,7 +56,7 @@ Write boundary: only `dm/floor.ts` builds a `floor` proposal or the stall overri
 
 ## The table UI
 
-`toTableViewModel` adds `ModeView.held`, `ModeView.order` (`OrderEntry`: active, next, viewer) and `floor` (`FloorControls`). `components/floor-controls.tsx` in the header shows End turn to the active player (not while the DM holds the floor) and, for the seated human DM in turn mode, Pass (an `end`), Take floor and Return floor; each click sends one `floor` request carrying the turn the viewer saw, with no confirmation. `components/turn-order.tsx` renders an ordered list "Turn order" (the `label` prop; the Party slide-out reuses it as "Initiative") in the table margin and, at 390 px, the first three entries in the mini-strip (TASK-0236, specs/090; no longer under the header, [[play-route]]): the active chip marked, "next" and "you" flags. The mode badge reads "The DM has the floor" while held. The transcript gets a `floor` line per turn-mode `table-mode.changed` row. Spec 105 removed "Commits on your turn" and "Suggest an alternative" with the comment UI: in turn mode the active player's Enter in the one composer sends `action.declare` and `action.commit`, under the hint "Enter commits your turn" ([[play-route]]). Fixture mode builds floor rows with `local-log.ts`'s `localFloorEvents` (no downed-combatant settling). `labels.ts`'s `refusalLabel` words the three floor refusals.
+`toTableViewModel` adds `ModeView.held`, `ModeView.order` (`OrderEntry`: active, next, viewer) and `floor` (`FloorControls`). `components/floor-controls.tsx` in the header shows End turn to the active player (not while the DM holds the floor) and, for the seated human DM in turn mode, Pass (an `end`), Take floor and Return floor; each click sends one `floor` request carrying the turn the viewer saw, with no confirmation. `components/turn-order.tsx` renders an ordered list "Turn order" (`stone` unless `embedded`, spec 142) (the `label` prop; the Party slide-out reuses it as "Initiative") in the table margin and, at 390 px, the first three entries in the mini-strip (TASK-0236, specs/090; no longer under the header, [[play-route]]): the active chip marked, "next" and "you" flags. The mode badge reads "The DM has the floor" while held. The transcript gets a `floor` line per turn-mode `table-mode.changed` row. Spec 105 removed "Commits on your turn" and "Suggest an alternative" with the comment UI: in turn mode the active player's Enter in the one composer sends `action.declare` and `action.commit`, under the hint "Enter commits your turn" ([[play-route]]). Fixture mode builds floor rows with `local-log.ts`'s `localFloorEvents` (no downed-combatant settling). `labels.ts`'s `refusalLabel` words the three floor refusals.
 
 The human DM leaves or resumes turn mode from the Table mode slide-out ([[play-route]], TASK-0165, specs/060); the floor controls above are unchanged.
 

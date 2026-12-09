@@ -7,7 +7,7 @@ sources:
   - apps/web/app/root.tsx
   - apps/server/src/web.ts
   - packages/shared/src/web.ts
-verified_against: 13f64ae03ad40343f9adca7146c9f1102fcab8dc
+verified_against: a3c2ae21c65360f59d82d1525ba9bc21ee9cba97
 ---
 
 # Client identity

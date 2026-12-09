@@ -1,6 +1,6 @@
 ---
 name: chat-ui
-description: The Chat UI (TASK-0028, specs/024-chat-ui) — the app-level store (upload, jobs poll, streamed ask, citations) that outlives any one route; the incremental SSE parser and pure turn reducer behind streaming answers; the Sheet-based slide-out Panel (the project's only modal-shaped UI, never a <dialog>); the Daylight theme tokens and the two client-written UI cookies; and the role-aware route tree (Ask, Library, Table landing, Settings) and shell around them.
+description: The Chat UI (TASK-0028, specs/024-chat-ui) — the app-level store (upload, jobs poll, streamed ask, citations) that outlives any one route; the incremental SSE parser and pure turn reducer behind streaming answers; the Sheet-based slide-out Panel (the project's only modal-shaped UI, never a <dialog>); the B5 theme tokens (palette detail in design-system) and the two client-written UI cookies; and the role-aware route tree (Ask, Library, Table landing, Settings) and shell around them.
 kind: component
 sources:
   - apps/web/app/store/app-store.ts
@@ -23,7 +23,7 @@ sources:
   - apps/web/app/routes/settings.tsx
   - apps/web/app/library/books.ts
   - apps/web/app/library/upload.ts
-verified_against: 85f778d1365d9968af0b94e21e78f5c058aebd1e
+verified_against: a3c2ae21c65360f59d82d1525ba9bc21ee9cba97
 ---
 
 # Chat UI
@@ -76,9 +76,9 @@ its panel body (the upload card, derived books, "Open in Library") mount it in
 `routes/ask.tsx`'s header; the play route's ledger and DM approvals slide-outs are its other
 callers ([[play-route]]).
 
-**Theme tokens and UI cookies.** `app.css`'s Daylight palette is three token blocks —
+**Theme tokens and UI cookies.** `app.css`'s B5 palette (spec 142, replacing Daylight; token and material detail in [[design-system]]) is three token blocks —
 `:root` (light), `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }`,
-and `:root[data-theme="dark"]` — the last two byte-identical (`contrast.test.mjs`, SC-006).
+and `:root[data-theme="dark"]` — the last two byte-identical (`tokens.test.mjs`; `contrast.test.mjs`, SC-006, still gates contrast).
 `ui-prefs.ts`'s `readUiPrefs(cookieHeader)` is pure and import-free: `stacks-sidebar`
 (`"expanded"`/`"collapsed"`) and `stacks-theme` (`"system"`/`"light"`/`"dark"`), unknown or
 missing falling back to `"expanded"`/`"system"`. `root.tsx`'s loader calls it server-side so
@@ -91,7 +91,9 @@ the token and expiry show once, in component state only, and a failure shows one
 message. `shell/shell.tsx` reads/writes `stacks-sidebar` the same way for the
 collapse toggle.
 
-**The route tree and role gate.** `routes.ts` adds four routes around the original two
+**Citation marker and source card** (spec 142 T026, `routes/ask.tsx`): `CitationMarker` (a `stone-chip` button) and `SourceCard` (stone with end caps for a `statBlock`, `parchment-fibre` otherwise), detailed in [[design-system]].
+
+**The route tree and role gate.** `routes.ts` adds four routes (spec 142 later added `design`, [[design-system]]) around the original two
 (`/`, `/play/:sessionId`): `ask`, `books` (the Library page — `/library` is reserved for
 the HTTP API, plan D3 checkpoint), `play` (the Table landing, `routes/table.tsx`: start a
 fresh table or join one by pasting its id/link; an operator also sees a "Preview fixtures"

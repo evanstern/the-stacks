@@ -10,7 +10,7 @@ sources:
   - apps/web/app/play/components/margin.tsx
   - packages/session-model/src/events/party.ts
   - apps/server/src/dm/nodes/resolve.ts
-verified_against: f8d48b1e1c0147813acef4aadd49ce5bb85f9df8
+verified_against: a3c2ae21c65360f59d82d1525ba9bc21ee9cba97
 ---
 
 # Party panel
@@ -24,7 +24,7 @@ before "Ledger" (`partyOpen`, `onParty`, `aria-controls="party-panel"`). It open
 `party.ts`'s `partyRows(projections, present)` builds one `PartyRow` per party member:
 `name`, `controller` text ("You", a display name, "Player (away)", "Player" or "AI companion"), `isAi`,
 `isOwn`, `classLevel` ("Cleric 1", or null when either field is absent), HP and AC. The panel draws a
-list named "Party"; the viewer's own character carries the badge "Your character", an AI character the
+list named "Party" (spec 142: each row is a `stone` surface with a 10 px gap, the vitals line is `font-mono tabular-nums`; [[design-system]]); the viewer's own character carries the badge "Your character", an AI character the
 label "AI companion"; a null `classLevel` reads "Class and level not recorded".
 
 ## Initiative
@@ -32,7 +32,7 @@ label "AI companion"; a null `classLevel` reads "Class and level not recorded".
 `party.ts`'s `vitals(row)` (moved out of `party-panel.tsx` by TASK-0236, specs/090) builds the one vitals line - class and level, HP with temp, AC - that this panel and the table margin ([[play-route]]) both show.
 
 A second list, named "Initiative", is `TurnOrder` ([[turn-floor]]) with `label="Initiative"` (its
-default is "Turn order"), fed from the table view model's `order`.
+default is "Turn order") and `embedded`, inside a `stone` section whose heading has the `section-heading` class, fed from the table view model's `order`.
 
 ## Where class and level come from
 
