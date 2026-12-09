@@ -94,6 +94,9 @@ Keep `--radius-sm` at 2px or more. Write it as `max(2px, calc(var(--radius) - 4p
 | `--tex-page` | `T:page` | The page |
 
 The `--tex-*` tokens live in `textures.css`, in the same three-block shape. Do not hand-edit them.
+Each is now a list of `url("/textures/<hash>.webp")` layers (raster form, research R16, operator
+ruling 2026-12-09). `--tex-fibre`, `--tex-parchment-mottle` and `--tex-stone-mottle` hold the alpha
+grain tiles. Each also has an opaque big tile in `--tex-<name>-lf`. `--tex-page` is one opaque tile.
 
 ## Theme tokens (`@theme`)
 

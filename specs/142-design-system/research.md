@@ -177,13 +177,26 @@ cites `docs/design/design-system/decision.md`.
 
 ## R16. Raster fallback
 
-- **Trigger.** The cross-engine gate fails (`contracts/texture-gates.md`): a misrender or a missed
-  performance bar in any engine.
-- **Decision.** Rasterize each SVG tile in Chromium at its native size, at 1× and 2×. Encode as
-  WebP. Serve from `apps/web/public/textures/` with `image-set()`. The total wire size must stay
-  under 600 KB. Re-measure every floor and ceiling after the switch.
+- **Trigger.** The cross-engine and performance gates failed on the inline SVG textures
+  (`contracts/texture-gates.md`): WebKit added 590–740 ms of load time and posterised the dark page,
+  and Firefox added about 360 ms. The fallback shipped.
+- **Decision** (operator ruling 2026-12-09, TASK-0389 card). Rasterise each SVG tile in Chromium
+  and serve WebP from `apps/web/public/textures/`:
+  - the total wire size stays at or under 600 KB;
+  - the 1024px layers (and the page's two 2048px layers, merged into one) are **opaque tiles**,
+    flattened onto their ground colour (`--parchment`, `--stone`, `--background`);
+  - the opaque tiles render at **half size** and display at full size through `background-size`;
+  - each opaque tile is **one file for every device pixel ratio**, with no 2× file;
+  - the 180px and 300px grain tiles stay alpha, 1× only;
+  - the dark stone tile is **lossless**; every other tile uses `cwebp -q 70 -m 6`;
+  - the vignettes stay CSS gradients and composite over the opaque tile;
+  - a tile file name hashes its SVG, size, scale, baked ground colour and encoding, so a token
+    change renames the file and the freshness test fails with the regenerate message.
+  - The dark stone noise colour is halved to (.01, .015, .025) in the three sources.
 - **Why.** The decision record names bundled raster textures as the fallback [D§7 item 9]. The app
-  container serves them, so constitution XII holds.
+  container serves them, so constitution XII holds. A probe showed full alpha tiles at 1× and 2×
+  total 21 MB, and opaque tiles with these levers total about 300 KB. Lossy 4:2:0 chroma pushed
+  dark stone over its ceiling by one level, so that one tile is lossless.
 
 ## R17. Serif candidates
 

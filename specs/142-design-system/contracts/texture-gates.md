@@ -8,7 +8,8 @@ checks the committed outputs without a browser (research R4).
 
 | Script (`apps/web/scripts/`) | `pnpm --filter @the-stacks/web` name | Output |
 |---|---|---|
-| `texture-gen.mjs` | `textures:gen` (`--check` to verify) | `apps/web/app/styles/textures.css` |
+| `texture-gen.mjs` | `textures:gen` (`--check` to verify) | `apps/web/app/styles/textures.css` (names of the raster tiles) |
+| `rasterize-textures.mjs` | `textures:raster` (regenerates `textures.css` first) | `apps/web/public/textures/*.webp` and `manifest.json` |
 | `texture-harness.mjs` | (module, used by the two below) | an HTML string |
 | `measure-textures.mjs` | `textures:measure` | `apps/web/app/styles/texture-measurements.json`, shots under `docs/design/design-system/build/measure/` |
 | `perf-textures.mjs` | `textures:perf` | `docs/design/design-system/build/perf.json` |
@@ -21,7 +22,8 @@ All scripts use Playwright with its bundled `chromium`, `webkit` and `firefox`.
 `texture-harness.mjs` builds one static HTML page. It contains:
 
 - the three token blocks copied from `apps/web/app/app.css` by the same regexes the token test uses;
-- `apps/web/app/styles/textures.css` and `apps/web/app/styles/materials.css`, inlined;
+- `apps/web/app/styles/textures.css` and `apps/web/app/styles/materials.css`, inlined. The page is
+  served over loopback HTTP so the tiles load from `/textures/*.webp` in `apps/web/public/`;
 - a `data-theme` attribute set to `light` or `dark`.
 
 It has three modes:
@@ -122,7 +124,9 @@ Run after Gate 1, before any component work depends on the textures.
   - the luminance standard deviation MUST be within ±25% of Chromium's.
 - Write `docs/design/design-system/build/cross-engine.md`: a table of every comparison, the
   shot paths, and a pass or fail per engine.
-- A fail in either engine, or a performance fail below, triggers the raster fallback (T016).
+- A fail in either engine, or a performance fail below, triggers the raster fallback (T016). The
+  fallback shipped (operator ruling 2026-12-09, TASK-0389 card), so Chromium's render is the raster
+  itself and this gate compares WebKit and Firefox with it.
 
 ## Gate 3: performance bar
 
@@ -151,6 +155,19 @@ Also run `wide` mode at 2560×1440 in Chromium with the stream inside it. The sa
 
 Record every number in `perf.json`, with the machine description. A fail triggers the raster
 fallback (T016).
+
+## Raster form (shipped, operator ruling 2026-12-09, TASK-0389 card)
+
+The gates run against the raster tiles, served as files:
+
+- the tile files total at most 600 KB (`public/textures/manifest.json` records bytes and hashes);
+- the 1024px layers, and the page layers merged into one, are opaque tiles flattened onto their
+  ground colour, rendered at half size, one file for every device pixel ratio;
+- the grain tiles (180px, 300px) are alpha, 1× only;
+- the dark stone tile is lossless; the rest use `cwebp -q 70 -m 6`;
+- the vignettes stay CSS and composite over the opaque tile;
+- `sourceSha256` covers `textures.css`, whose tile names hash the baked ground colours, so a token
+  change fails the Gate 1 check and the tile freshness test.
 
 ## Gate 4: states and gaps (`render-states.mjs`)
 
