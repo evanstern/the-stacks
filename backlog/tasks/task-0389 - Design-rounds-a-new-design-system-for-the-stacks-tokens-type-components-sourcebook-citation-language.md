@@ -6,7 +6,7 @@ title: >-
 status: In Progress
 assignee: []
 created_date: '2026-12-09T07:15:00Z'
-updated_date: '2026-12-09T18:01:00Z'
+updated_date: '2026-12-09T18:31:00Z'
 labels:
   - design
   - ui
@@ -115,4 +115,7 @@ Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Phase 2 done: T006 309cb8e8, T010 a8c73933 (folded into the T006 dispatch because both edit app.css), T009 437c1e1e, T007 93d71a43, T008 c253e358 (437 contrast pairs, 0 failures). ci:check green.
 
 Hosted-dev deploy (operator go on both exact commands, 2026-12-09): branch shipped to vm-104 as a git bundle (~/task-0389.bundle), checked out in ~/deploy-task-0389 (a clone of the runner checkout, which was only read). deploy-dev.mjs deploy 882e6613 --allow-stale exited 0. /health reports commit 882e6613, status ok. Drift reports until the next main deploy; a merge to main will deploy over it. Clean up ~/task-0389.bundle and ~/deploy-task-0389 on vm-104 after merge, with a fresh go.
+
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
+Phase 3 first pass (T011 1917601d, T012 3f51259e, T014 69814568, T015 2fa24a52). Gate 1: light floors pass in all engines. Dark fibre weakened 1.5 to 1.2 and dark page .55 to .4 under the failure rule. Dark stone exceeds ceil-stone in Firefox (#2e3438) and WebKit (#283538), and weakening cannot fix it. Gate 3 FAIL: WebKit adds 590-740 ms load and p95 30-51 ms at 1280; Firefox adds ~360 ms load. Gate 2 FAIL: WebKit renders the dark page posterised (std ratio 1.291), stone 1.252. T013 test held outside the tree until Gate 1 passes. Orchestrator ruling: T016's condition is met; dispatching the raster fallback (R16), then re-running Gates 1-3.
 <!-- SECTION:NOTES:END -->
