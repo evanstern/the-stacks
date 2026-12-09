@@ -261,13 +261,13 @@ Needs T020.
 
 ## Phase 11: Records and the Design System artifact
 
-- [ ] T038 [P] [haiku] Amend `docs/design/chat-ui/decision.md`. Add a status line: "Amended
+- [x] T038 [P] [haiku] Amend `docs/design/chat-ui/decision.md`. Add a status line: "Amended
       2026-12 by TASK-0389 (spec 142)". Under "Palette: Daylight in both modes", state that B5b
       (`docs/design/design-system/decision.md`) supersedes Daylight. In "Constraints", change "no
       CDN, no webfonts, the `system-ui` font stack" to "no CDN; one bundled OFL serif for story text
       (TASK-0389 OQ1); sans and mono stay system stacks". Leave every other line. Do not edit old
       specs or runbooks. **Done:** the diff touches only those lines.
-- [ ] T039 [P] [haiku] In `docs/design/design-system/decision.md` §7, append to each open item a
+- [x] T039 [P] [haiku] In `docs/design/design-system/decision.md` §7, append to each open item a
       pointer to its resolution: the spec 142 requirement, research entry or card. Do not change any
       ruling. **Done:** each of the 12 items has a pointer.
 - [x] T040 [orchestrator] Create follow-up cards with the `backlog` CLI, each with an ordered place
