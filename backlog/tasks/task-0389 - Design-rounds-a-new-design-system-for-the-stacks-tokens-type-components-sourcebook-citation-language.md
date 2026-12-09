@@ -127,4 +127,6 @@ T016 first run stopped on the 600 KB budget: lossless-alpha WebP at 1x and 2x to
 
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5-5
 Phase 5 landed (T021 3da41375, T022 db6fd3a6, T023 ecef676c, T024 27a241da, T025 aea18b1d + 45cd022e), ci:check green. Notes: T022 added an optional npcSay flag to the talk TranscriptItem in view-model.ts. T024 renders facts one per line. TurnOrder gained an embedded prop so stone does not nest in stone. Phase 6 landed (T026 + T027 3ec3a5ce, T028 52d7febb); SheetTitle carries .section-heading for every panel. T029 landed 57111345. T030 dispatched.
+
+spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundational — tokens, materials, type tokens: 5/5 · US5 — texture gates, cross-engine, performance: 0/7 · US3 — serif checkpoint: 0/3 · US1 — the stream in B5b materials: 5/5 · US2 — book surfaces: 3/3 · US4 — entity links and possessives: 3/3 · Specimen route and state shots (Gate 4): 0/2 · US3 — the serif ships: 0/3 · Final visual review: 0/1 · Records and the Design System artifact: 0/4 · Close: 0/2
 <!-- SECTION:NOTES:END -->
