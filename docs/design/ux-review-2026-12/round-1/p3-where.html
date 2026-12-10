@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where am I</title>
+<meta name="claude:search" content="Proposal 3 of the-stacks UX review, round 1. A small zone graph for a tabletop RPG table margin that shows who is in each zone, marks where you are, and drafts a move on click. Compare with today's flat zone chips at desktop and phone widths.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="proposed.css">
+</head>
+<body class="doc">
+<main class="doc-main">
+  <div class="lede">
+    <p class="count">Proposal 3 of 8</p>
+    <h1>Where am I</h1>
+    <p class="thesis">Today the margin lists six zone names in a row. It does not say which one you are in, who is with you, or what connects to what. The Zones panel becomes a small graph: each zone names who is in it, yours is marked, and a click drafts a move. When the party moves, the stream says where it now stands.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Risk</dt><dd>Fog must hold per viewer (TASK-0340): a zone you have not seen shows as "a way not yet seen", never by name. The graph is 379 px tall at 240 px wide. With Party it fills the margin, so the panels under it scroll. The combined page shows a shorter panel that fits. A larger map than this seed's six revealed zones will not stay legible at 240 px.</dd></div>
+    <div><dt>Extends or amends</dt><dd>Extends spec 134's zone chips and W-108 (who is where). The slide-out map stays as ratified for R5; Open map shows this graph larger until then. Occupants also appear as stream text, so screen-reader parity holds.</dd></div>
+    <div><dt>Lands on</dt><dd>RP Polish Pass. Wishlist W-108, W-201. Needs each combatant's zone in the player view.</dd></div>
+  </dl>
+
+  <section>
+    <h2>Compare</h2>
+    <div class="stage" id="stage"></div>
+    <p class="small" style="margin-top:8px">Zone names, links and step counts are from the seed. Who stands where is illustrative: the live table did not show it. Click a zone in the proposal to see the draft land in the composer.</p>
+  </section>
+
+  <section>
+    <h2>What changes</h2>
+    <div class="notes">
+      <div><h3>In the margin</h3><ul><li>A tree of zones in place of a row of chips.</li><li>Your zone is outlined and says "you are here".</li><li>Each zone lists who is in it.</li><li>Each other zone says how many steps away it is.</li></ul></div>
+      <div><h3>In the stream</h3><ul><li>A short room block follows a move: the new zone, its ways on, who is here.</li><li>It keeps end caps: it is a room block, as B5b allows.</li></ul></div>
+      <div><h3>At 390</h3><ul><li>The status strip gains a place chip.</li><li>It opens the same graph as a bottom sheet.</li><li>Today a phone shows no zones at all.</li></ul></div>
+      <div><h3>Unchanged</h3><ul><li>A click drafts <code>/move #zone</code>. It never sends.</li><li>The quiet window and the DM's confirm follow as today.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="ask">
+    <h2>Asked of you</h2>
+    <ol>
+      <li>Accept, reject or change the zone graph in the margin.</li>
+      <li>Accept or reject the short room block after a move.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script src="proposed.js"></script>
+<script>
+(() => {
+  const { today, ico } = KIT, P = today.panels, C = DATA.scenes.check;
+  const moved = {
+    id: "causeway", label: "After a move", src: "rows 16–20, free mode", mode: "Free mode", place: PRO.places.causeway, chip: "Causeway",
+    margin: C.margin, dock: C.dock,
+    rows: [
+      { k: "own", t: "/move #causeway" },
+      { k: "confirm", t: "/move #causeway", tag: "Move", st: "Confirmed" },
+      { k: "narr", p: DATA.N.n18 },
+      { k: "plain", t: "Deed: Tamsin Vale: /move #causeway" },
+      { k: "plain", t: "State: Anyone may act." }
+    ]
+  };
+  const camp = Object.assign({}, PRO.scenes.r4, { id: "camp", label: "In the fight, round 4", place: PRO.places.camp, chip: "Reed camp" });
+
+  const roomBlock = `<article class="room parchment-fibre end-caps"><h3>Causeway</h3><p class="ways">Ways on: Near bank, a way not yet seen</p><p class="pty">Here: Tamsin Vale. At Near bank: Brother Odo, Kestrel, Wenna Marsh.</p></article>`;
+  const stream = (s) => s.id === "causeway"
+    ? `<div class="stream" role="log" aria-label="Table stream" tabindex="0">${s.rows.slice(0, 2).map(today.row).join("")}${roomBlock}${s.rows.slice(2).map(today.row).join("")}</div>`
+    : today.stream(s.rows);
+  const sheet = (s) => `<div class="scrim"></div><section class="sheet" aria-label="Map"><button class="x" aria-label="Close map" data-close-map>×</button><h3 class="section-heading">Where everyone is</h3>${PRO.zoneGraph(s.place, { big: true })}<p class="small">Click a zone to draft a move. The drawn map replaces this list in R5.</p></section>`;
+  const R = (s, w) => {
+    const m = s.margin;
+    const d = Object.assign({}, s.dock, w === 390 ? { strip: s.dock.strip + "  ·  ⌖ " + s.chip } : {});
+    return `${today.sidebar()}<div class="app">${today.header(s)}<div class="body">${stream(s)}${today.aside(P.party(m) + P.order(m) + PRO.zonePanel(s.place) + P.life(m) + P.cond(m))}</div>${today.dock(d, w)}${today.bnav()}</div>${w === 390 ? sheet(s) : ""}`;
+  };
+  document.addEventListener("click", (e) => {
+    const f = e.target.closest(".frame"); if (!f) return;
+    if (e.target.closest("[data-open-map]") && !f.querySelector(".sheet")) {
+      const s = f.dataset.scene === "camp" ? camp : moved;
+      f.insertAdjacentHTML("beforeend", sheet(s));
+    } else if (e.target.closest("[data-close-map]") || e.target.classList.contains("scrim")) {
+      f.querySelectorAll(".sheet,.scrim").forEach((n) => n.remove());
+    }
+  });
+
+  KIT.stage({
+    el: "#stage", start: "p",
+    options: [
+      { id: "today", label: "Today", note: "Six zone names, in a row. Nothing says where anyone is. At 390 the margin, and so the zones, are hidden.", render: (s, w) => today.app(s, w) },
+      { id: "p", label: "Proposed", note: "The Where panel in the margin. Open map shows it larger in a slide-out; at 390 it is a bottom sheet.", render: R, after: (vp) => { const f = vp.querySelector(".frame"); f.dataset.scene = f.querySelector(".zg .here button")?.dataset.move === "reed-camp" ? "camp" : "causeway"; } }
+    ],
+    scenes: [moved, camp]
+  });
+})();
+</script>
+</body>
+</html>

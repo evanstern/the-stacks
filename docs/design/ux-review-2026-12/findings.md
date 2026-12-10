@@ -228,7 +228,7 @@ fixture. Certainty: **seen** unless marked **unverified**.
 | D7 | The streaming block shows a monster's exact HP (`takes 4 (10→6 HP)`); spec 134 says never raw monster HP, and the margin shows only `hurt` | live | seen |
 | D8 | Turn dividers out of order, doubled, or showing a raw id (F6, F11) | live, fix | seen |
 | D9 | Dead combatants stay unmarked in the turn order (F16) | live | seen |
-| D10 | Opening Debug in the same tab closes the table's connection. Presence drops after a 5 s grace; under an AI seat the absent player's turn passes after 30 s (spec 049, `docs/wiki/presence.md`, `docs/wiki/turn-floor.md`). On this solo table the AI then played two rounds alone, up to $0.26 | live | seen; mechanism read in the wiki |
+| D10 | When the only human's tab leaves the table route, presence drops after a 5 s grace and, under an AI seat, the absent player's turn passes after 30 s (spec 049, `docs/wiki/presence.md`, `docs/wiki/turn-floor.md`). On this solo table the AI then played two rounds alone, up to $0.26. The header's Debug link opens a new tab and does not cause this; the review's browser tool navigated the tab itself | live | seen; mechanism read in the wiki |
 | D11 | Raw Markdown in Ask answers (F35) | live | seen |
 | D12 | Header panel buttons had no accessible name in the accessibility tree | live | unverified; one read |
 | D13 | NPC speech is bold in some narration blocks and grey italic in others | live | seen |
@@ -241,9 +241,10 @@ milestone exists only then: shell (D1, D2, D3, D15), composer and targeting (D4,
 stream and turn rows (D7, D8, D9, D13), and Ask and Library copy (D11, D14). D12 and D16
 need one re-check each before they are carded.
 
-**D10 needs an operator ruling.** Opening Debug in a new tab is a web fix. Holding a solo
-table instead of passing the turn changes the spec 049 contract. The playtest skill watches
-the debug routes and R1 Scenario A is solo, so playtests may already lose turns this way.
+**D10 is ruled (operator, 2026-12-10).** The Debug link already opens a new tab
+(`table-header.tsx`, since TASK-0117), so there is no web fix to make. The hold for a table
+with one human is carded as TASK-0400 (R3). Until it lands, a closed tab, a sleeping phone or a
+dropped network still passes a solo player's turns.
 
 ### Bucket 2 — already decided or already carded. Point at the card; no new choice.
 
@@ -295,8 +296,8 @@ paragraph, the P6 skip, and the P7 public clock.
 ## 6. What round 1 asks of the operator
 
 For each of P1–P8: accept, reject or change. For P1, P2 and P5: which option. For each
-amendment in P2 and P6: allow it or hold the ratified rule. For D10 and the three items that
-reach past the web app: whether to card the engine half.
+amendment in P2 and P6: allow it or hold the ratified rule. For the three items that reach past
+the web app: whether to card the engine half. D10 is ruled; see TASK-0400.
 
 Each accepted proposal gets its own board card on the ladder (AC5); the card departs from
 design-rounds Phase 5 in that way, as its notes record.

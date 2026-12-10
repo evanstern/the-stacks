@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turn banner and targeting</title>
+<meta name="claude:search" content="Proposal 2 of the-stacks UX review, round 1. Two placements for a combat turn banner and initiative track in a tabletop RPG table, plus a grouped target list. Compare today with a banner under the header and a banner on the composer, at desktop and phone widths.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="proposed.css">
+</head>
+<body class="doc">
+<main class="doc-main">
+  <div class="lede">
+    <p class="count">Proposal 2 of 8</p>
+    <h1>Turn banner and targeting</h1>
+    <p class="thesis">Combat state belongs in one place. Today the same vitals show in four places at once; the dead look alive in the turn order; and the target list offers you yourself. One banner carries round, turn, pips and your vitals; one track marks who has acted and who is down; the target list leads with foes you can reach.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Risk</dt><dd>Height at 390. On your own turn the stream gets 28–38% of the screen today. The phone view shows the stream height each option leaves.</dd></div>
+    <div><dt>Extends or amends</dt><dd>B extends spec 133 (the banner stays on the composer). <span class="amend">A amends</span> spec 090, which moved turn order into the margin to free the header. <span class="amend">Both amend</span> the status strip: it goes where the banner already says the same. <span class="amend">Foes first amends</span> spec 134's pure range order.</dd></div>
+    <div><dt>Lands on</dt><dd>RP Polish Pass. Wishlist W-401, W-402, W-403, W-407. The duplicate Snag and the unmarked dead are defects D6 and D9 either way.</dd></div>
+  </dl>
+
+  <section>
+    <h2>Compare</h2>
+    <div class="stage" id="stage"></div>
+    <p class="small" style="margin-top:8px">Range bands in the target list are illustrative, except "engaged" for the pot-helm goblin. The live list showed no bands.</p>
+  </section>
+
+  <section>
+    <h2>What differs</h2>
+    <div class="notes">
+      <div><h3>A · Banner under the header</h3><p>Round, turn, pips, your vitals and End turn sit in one line under the header. The initiative track runs under it, left to right. The margin loses Turn order and Life state and keeps Party, Zones and Conditions.</p></div>
+      <div><h3>B · Banner on the composer</h3><p>The banner stays where the round row is today, next to where you type. Turn order and Life state merge into one margin panel: order, life word and "next" on each line.</p></div>
+      <div><h3>Shared by both</h3><ul><li>The header loses the mode pill and its End turn button. One End turn, in the banner.</li><li>The status strip goes at 1280. At 390 one strip remains.</li><li>The dead are struck through and marked †. Foes carry a ◆.</li><li>The target list groups: foes in reach, foes out of reach, allies, then the rest.</li></ul></div>
+      <div><h3>Evidence for the amendments</h3><ul><li>Seven combatants fill seven margin lines. With Party above, Life state runs off the bottom of the margin (shot 12).</li><li>Life state repeats every name already in Turn order.</li><li>The strip repeats HP, AC, conditions and turn, all shown in the banner.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="ask">
+    <h2>Asked of you</h2>
+    <ol>
+      <li>Accept, reject or change the single banner.</li>
+      <li>Pick A or B for where it sits.</li>
+      <li>Allow the status strip to go at 1280, or hold it.</li>
+      <li>Allow foes first in the target list, or hold pure range order.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script src="proposed.js"></script>
+<script>
+(() => {
+  const { today } = KIT, P = today.panels;
+  const { yourTurn, target, r4 } = PRO.scenes;
+
+  const chips = (s) => ({ chips: s.dock.chips.filter((c) => c !== "End turn"), hint: s.dock.hint });
+  const miniOrder = (f) => `<div class="strip stone">${f.order.map((x) => (x.life === "dead" ? "† " : x.act ? "▶ " : "") + x.n.replace("Goblin with a ", "").replace("Goblin by the ", "").replace("Goblin ", "").split(" ")[0] + (x.you ? " (you)" : "")).join(" › ")}</div>`;
+
+  const T = (s, w) => today.app(s, w, { draft: s.draft }) + (s.list ? PRO.targetToday() : "");
+  const A = (s, w) => `${today.sidebar()}<div class="app"><div>${today.header(s, { bare: true })}${PRO.banner(s.fight)}${PRO.track(s.fight)}</div>
+    <div class="body">${today.stream(s.rows)}${today.aside(P.party(s.margin) + P.zones(s.margin) + P.cond(s.margin))}</div>
+    ${today.dock(chips(s), w, { draft: s.draft })}${today.bnav()}</div>${s.list ? PRO.targetGrouped() : ""}`;
+  const B = (s, w) => `${today.sidebar()}<div class="app">${today.header(s, { bare: true })}
+    <div class="body">${today.stream(s.rows)}${today.aside(P.party(s.margin) + PRO.orderPanel(s.fight) + P.zones(s.margin) + P.cond(s.margin))}</div>
+    ${today.dock(chips(s), w, { draft: s.draft, pre: (w === 390 ? miniOrder(s.fight) : "") + PRO.banner(s.fight) })}${today.bnav()}</div>${s.list ? PRO.targetGrouped() : ""}`;
+
+  KIT.stage({
+    el: "#stage", start: "a",
+    options: [
+      { id: "today", label: "Today", note: "Your vitals show in the Party panel, the status strip and, at 390, the mini-strip. The dead goblin is unmarked in Turn order.", render: T },
+      { id: "a", label: "A · Under the header", note: "Banner and track under the header. No Turn order or Life state in the margin.", render: A },
+      { id: "b", label: "B · On the composer", note: "Banner by the composer. One merged Turn order panel in the margin.", render: B }
+    ],
+    scenes: [yourTurn, target, r4]
+  });
+})();
+</script>
+</body>
+</html>

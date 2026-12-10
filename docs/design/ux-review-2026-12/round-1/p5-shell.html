@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shell diet</title>
+<meta name="claude:search" content="Proposal 5 of the-stacks UX review, round 1. Two slimmer app shells for the table route of a tabletop RPG app: an icon rail, or no sidebar with a back link, each with a one-line header and one table menu. Compare with today's sidebar and header at desktop and phone widths.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+.frame.rail[data-w="1280"]{grid-template-columns:52px minmax(0,1fr)}
+.frame.nosb{grid-template-columns:minmax(0,1fr)}
+.frame.nosb .sb{display:none}
+.rl{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;background:var(--sidebar);border-right:1px solid var(--sidebar-border)}
+.rl a{width:36px;height:36px;display:grid;place-items:center;border-radius:6px;color:var(--sidebar-foreground)}
+.rl a[aria-current="page"]{background:var(--sidebar-accent);color:var(--sidebar-primary)}
+.rl .ico{width:18px;height:18px}
+.rl .grow{flex:1}
+[data-w="390"] .rl{display:none}
+.th.diet{flex-wrap:nowrap;gap:10px;padding:8px 16px}
+.th.diet .ttl{flex:1 1 0;min-width:0;margin-right:0}
+.th.diet .ttl b{max-width:none;white-space:normal;overflow:visible;font:600 16px/1.25 var(--font-serif)}
+.th.diet .here{font-size:12.5px;color:var(--muted-foreground);white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.th.diet .here::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.th.diet .back{display:inline-flex;align-items:center;gap:2px;color:var(--link);font-size:13.5px;text-decoration:none;white-space:nowrap}
+[data-w="390"] .th.diet{flex-wrap:wrap;padding:8px 12px}
+[data-w="390"] .th.diet .ttl{flex-basis:60%}
+[data-w="390"] .th.diet .here{display:none}
+.menu{position:absolute;right:16px;top:50px;width:230px;background:var(--popover);border:1px solid var(--input);border-radius:6px;box-shadow:var(--lift);padding:4px;z-index:3;display:grid}
+[data-w="390"] .menu{right:12px;top:52px}
+.menu button{all:unset;box-sizing:border-box;padding:7px 10px;border-radius:4px;font-size:13.5px;cursor:pointer;display:flex;justify-content:space-between}
+.menu button:hover{background:var(--accent)}
+.menu .mh{padding:8px 10px 2px;font-size:12px;font-weight:700;color:var(--muted-foreground);border-top:1px solid var(--border);margin-top:4px}
+</style>
+</head>
+<body class="doc">
+<main class="doc-main">
+  <div class="lede">
+    <p class="count">Proposal 5 of 8</p>
+    <h1>Shell diet</h1>
+    <p class="thesis">At the table, the app's own chrome takes a 240 px sidebar and a header of pills and buttons that grows with the seat. At 1266 px it cuts the table title to two letters (shot 16). On the table route the sidebar shrinks to a rail or goes away, and the header becomes one line: the title in full, the mode, and one table menu.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Risk</dt><dd>A rail hides its labels behind icons. One menu puts the DM seat's controls a click further away. At 375 those controls fill four header rows today (shot 25). Pending proposals may need to stay outside the menu once it has a count.</dd></div>
+    <div><dt>Extends or amends</dt><dd>Extends W-111 (narrow screens). Amends nothing ratified: the header's row of controls was never a design choice. Seat pills move into the Party panel.</dd></div>
+    <div><dt>Lands on</dt><dd>RP Polish Pass, beside TASK-0097 (narrow-screen nav), which already owes Settings and About a place at 390.</dd></div>
+  </dl>
+
+  <section>
+    <h2>Compare</h2>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <section>
+    <h2>What differs</h2>
+    <div class="notes">
+      <div><h3>A · Icon rail</h3><p>The sidebar keeps its place as a 52 px rail of icons with tooltips. Ask and Library stay one click away. At 390 the bottom nav stays as it is.</p></div>
+      <div><h3>B · No sidebar at the table</h3><p>The table route drops the sidebar and the bottom nav. A back link in the header returns to the table shelf. The stream gains the full width at 1280 and the height of the bottom nav at 390.</p></div>
+      <div><h3>Shared by both</h3><ul><li>The title is set in the story serif and wraps; it never truncates.</li><li>One menu holds Party, Ledger, the DM seat and its controls, and Debug.</li><li>Who is connected shows as one count; names sit in the Party panel.</li></ul></div>
+      <div><h3>With proposal 2</h3><p>If the turn banner is accepted, the mode pill and End turn leave the header too, and the header is one line at 390.</p></div>
+    </div>
+  </section>
+
+  <section class="ask">
+    <h2>Asked of you</h2>
+    <ol>
+      <li>Accept, reject or change the one-line header with a table menu.</li>
+      <li>Pick A (rail) or B (no sidebar at the table).</li>
+      <li>Say which DM controls must stay outside the menu.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script src="proposed.js"></script>
+<script>
+(() => {
+  const { today, ico } = KIT, T = PRO.scenes.yourTurn;
+  const player = Object.assign({}, T, { id: "player", label: "Player", src: "rows 21–40, as a player" });
+  const dm = Object.assign({}, PRO.scenes.crit, { id: "dm", label: "Operator, off turn", src: "rows 85–90 with the operator's header, as in shot 16", op: true });
+  const menu = Object.assign({}, dm, { id: "menu", label: "Menu open", src: "the same, with the table menu open" });
+
+  const rail = `<nav class="rl" aria-label="App"><a href="#" aria-label="Ask" title="Ask">${ico.ask}</a><a href="#" aria-label="Library" title="Library">${ico.lib}</a><a href="#" aria-current="page" aria-label="Table" title="Table">${ico.table}</a><span class="grow"></span><a href="#" aria-label="Settings" title="Settings">${ico.gear}</a><a href="#" aria-label="About" title="About">${ico.info}</a></nav>`;
+  const header = (s, back) => `<header class="th diet">${back ? `<a class="back" href="#">${ico.back}Tables</a>` : ""}<div class="ttl"><b>The Bell at Greyhollow Ford</b></div><span class="here">2 here</span><span class="pill mode">${s.mode}</span>${s.turn === "you" ? `<button class="btn primary round">End turn</button>` : ""}<button class="btn round" aria-haspopup="menu" aria-expanded="${s.id === "menu"}">${ico.more}Table</button></header>`;
+  const menuEl = (s) => s.id !== "menu" ? "" : `<div class="menu" role="menu" aria-label="Table"><button role="menuitem">Party <span class="small">2 here</span></button><button role="menuitem">Ledger</button><button role="menuitem">DM seat</button><div class="mh">When you hold the DM seat</div><button role="menuitem">Pending proposals <span class="small">0</span></button><button role="menuitem">Change scene</button><button role="menuitem">Table mode</button><div class="mh">Operator</div><button role="menuitem">Debug <span class="small">opens a new tab</span></button></div>`;
+  const body = (s, w) => `<div class="body">${today.stream(s.rows)}${today.margin(s.margin)}</div>${today.dock(Object.assign({}, s.dock, w === 390 ? { mini: s.op ? "Tamsin 13/13 · Brother 10/10 · Kestrel 3/9 · Order: Kestrel › Tamsin › Goblin…" : "Tamsin 13/13 · Brother 10/10 · Kestrel 9/9 · Order: Kestrel › Tamsin › Goblin…" } : {}), w)}`;
+  const cls = (c) => (vp) => vp.querySelector(".frame").classList.add(c);
+
+  KIT.stage({
+    el: "#stage", start: "a",
+    options: [
+      { id: "today", label: "Today", note: "A 240 px sidebar and a header of pills and buttons. With the operator's two extra buttons the title truncates. On the live table at 1266 px it shows two letters.", render: (s, w) => today.app(s, w, { op: s.op }) },
+      { id: "a", label: "A · Icon rail", note: "A 52 px rail. One-line header with one menu.", render: (s, w) => `${rail}<div class="app">${header(s, false)}${body(s, w)}${today.bnav()}</div>${menuEl(s)}`, after: cls("rail") },
+      { id: "b", label: "B · No sidebar", note: "No sidebar and no bottom nav on the table route. A back link returns to the shelf.", render: (s, w) => `<div class="app">${header(s, true)}${body(s, w)}</div>${menuEl(s)}`, after: cls("nosb") }
+    ],
+    scenes: [player, dm, menu]
+  });
+})();
+</script>
+</body>
+</html>
