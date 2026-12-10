@@ -4,7 +4,7 @@ title: 'Design round: UI and UX review of the hosted app, with prototype proposa
 status: In Progress
 assignee: []
 created_date: '2026-12-10T04:54:00Z'
-updated_date: '2026-12-10T05:36:00Z'
+updated_date: '2026-12-10T06:22:00Z'
 labels:
   - ws:table-ux
   - design
@@ -24,8 +24,8 @@ The operator asked on 2026-12-09 for a review of the interface and experience on
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 A findings log records what was examined on vm-104: routes, states, viewports, live turns and spend
-- [ ] #2 Round 1 shows each proposal as an HTML prototype with a thesis, a risk and the milestone or card it lands on
-- [ ] #3 Each prototype uses the B5b tokens and materials and real seed copy, has no modal, and renders at 1280px and 390px in light and dark
+- [x] #2 Round 1 shows each proposal as an HTML prototype with a thesis, a risk and the milestone or card it lands on
+- [x] #3 Each prototype uses the B5b tokens and materials and real seed copy, has no modal, and renders at 1280px and 390px in light and dark
 - [ ] #4 A decision record holds the operator's selection, the rejections and the reasons
 - [ ] #5 Each accepted proposal has a board card on the ladder
 <!-- AC:END -->
@@ -55,4 +55,26 @@ Each proposal in findings section 5 now says whether it extends or amends a rati
 30 screenshots are in docs/design/ux-review-2026-12/shots/. Zero-spend baseline URLs are in findings section 1.
 D10 is confirmed against docs/wiki/presence.md and docs/wiki/turn-floor.md: leaving the table route drops presence, and under an AI seat the absent player's turn passes after 30 s. The live table played two rounds alone while the tab was on its debug page.
 Checkpoint: the operator's handoff message of 2026-12-10 (start a new session once the design plugins are loaded) is the basis for building round 1 inline in that session.
+
+Round 1 (2026-12-10): eight proposals as HTML prototypes, commits 879bde74 and badcb865.
+Files: docs/design/ux-review-2026-12/round-1/ (open index.html). Published copy: https://claude.ai/artifact/PBJzXhouKv5LVBi5ZCpRU8
+Binding constraints: findings.md section 5 (B5b materials, Margin layout, no modal, click drafts and never sends).
+
+Directions, each beside today's table on the same content:
+- P1 Beats, not rows. Options A beat card, B ledger gutter, C prose first. Risk: A puts roll numbers on stone, a B5b change. Engine half: one paragraph per monster round.
+- P2 Turn banner and targeting. Options A under the header, B on the composer. Amends turn-order placement (spec 090), the status strip and target order (spec 134).
+- P3 Where am I. Zone graph in the margin, click drafts a move. Risk: 379 px tall at 240 px wide.
+- P4 Table shelf and first scene. Risk: the list route returns title, role and date only (rides TASK-0279).
+- P5 Shell diet. Options A icon rail, B no sidebar at the table. One-line header, one table menu.
+- P6 Waiting made legible. One activity row. Variant amends spec 066 and TASK-0188: a whole Intent skips the quiet window and the confirm.
+- P7 Goal, clock and endings. Risk: a public clock is new; trackers are DM-only today.
+- P8 Ledger for people. Depends on the shared roll renderer (TASK-0393).
+
+Finding from the combined margin page: P2, P3 and P7 together do not fit the 240 px margin at 1280x800 (880 to 1117 px needed, 549 to 590 visible). Today's margin does not fit either in a seven-combatant fight (863 needed, 562 visible). One variant fits: P2-A, a three-line Where panel, the zone graph in the Open map slide-out.
+
+Checked: 190 views render with no script error and no horizontal overflow (every option, state, width and theme). Text contrast meets AA at 1280 and 390 in light and dark against the flat ground colours; textures were not sampled. Every quoted line traces to evidence-stream-5ab0b173.md.
+
+Also this turn: PR #247 merged and main merged into this branch. D10 ruled: the Debug link already opens a new tab; the solo hold is TASK-0400.
+
+Asked of the operator: accept, reject or change each of P1 to P8; the option for P1, P2 and P5; allow or hold the amendments in P2 and P6; card or drop the three engine halves; whether the margin may scroll. No decision record, spec or build before the answer.
 <!-- SECTION:NOTES:END -->
