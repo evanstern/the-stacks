@@ -1,0 +1,40 @@
+---
+id: TASK-0409
+title: Margin panels fold, and the margin fits at 1280 by 800
+status: To Do
+assignee: []
+created_date: '2026-12-10T07:13:00Z'
+labels:
+  - web
+  - ws:web
+  - ux
+  - design-round
+milestone: m-19
+dependencies: []
+ordinal: 389000
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Operator ruling, 2026-12-10: the margin must fit. Order: goal, then party. Party folds away. Turn order folds to the current player. Where folds to its zone name.
+Measured in r2-margin.html at 1280 by 800 with seven combatants: 2-B with every panel open needs 767 px of 590. 2-B with Turn order folded needs 604. 2-B with Party folded too needs 530 and fits. 2-A with every panel open needs 529 of 549 and fits.
+Open: decision.md section 7, question 1.
+Decision: docs/design/ux-review-2026-12/decision.md. Prototype: docs/design/ux-review-2026-12/round-1/r2-margin.html (branch task-0397-ux-design-round until its PR merges). Binding constraints: decision.md section 6.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Each margin panel folds and opens from its heading, by pointer and by keyboard
+- [ ] #2 A folded Turn order shows the current player; a folded Where shows the zone; a folded Party shows its heading
+- [ ] #3 The fold state of each panel survives a reload
+- [ ] #4 The margin shows goal first and party second
+- [ ] #5 In a seven-combatant fight at 1280 by 800 the margin does not scroll in its default state
+- [ ] #6 A screen reader announces each panel's state
+<!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All tests and checks run green
+- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
+<!-- DOD:END -->
