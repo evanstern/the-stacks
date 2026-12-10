@@ -35,8 +35,26 @@ companions. Spend $0.64 of the $5 ceiling, over 41 model jobs. One `/ask` query;
 no cost for it. The table is at rest in free mode.
 
 **Not examined.** A second human at the table, a human DM seat, whispers, a cast spell by the
-player, a reaction prompt, a downed player character on the current build, the invite flow,
-and three fixtures (`talk-only`, `free-mode-action`, `commit-authority`).
+player, a reaction prompt, a downed player character on the current build, a failed DM turn,
+the invite flow, the Change scene and Table mode panels, `dm-approvals` seen as a player,
+light theme at 390, and three fixtures (`talk-only`, `free-mode-action`, `commit-authority`).
+
+**Screenshots.** 30 frames in [shots/](shots/), named by state and width. Frames 04–15 show
+states that cost model spend to reach again: the quiet window, the confirm row, the roll
+prompt, the narrating block, the your-turn chips and the target list.
+
+**Zero-spend baselines for a prototype's "today" frame.**
+
+| State | URL path |
+|---|---|
+| Your turn, with chips | `/play/fixtures/turn-floor?as=00000000-0000-4000-8000-000000000002` |
+| Off turn | `/play/fixtures/turn-floor?as=00000000-0000-4000-8000-000000000001` |
+| Refusal row, DM header | `/play/fixtures/turn-mode-combat` |
+| DM approvals | `/play/fixtures/dm-approvals` |
+| A whole fight, at rest | `/play/5ab0b173-f0fd-42c0-94e1-97cceb363ed2` |
+| Table list | `/play` |
+
+Do not send a line to any table. Do not leave a turn-mode table and return to it; see D10.
 
 ## 2. Binding constraints for every prototype
 
@@ -54,8 +72,27 @@ From `docs/design/design-system/decision.md` (B5b), `docs/design/mud-ux/decision
 - No modal. Panels slide out; pickers are autocomplete dropdowns.
 - Real copy from the Greyhollow Ford seed and `packages/srd`.
 - The stream owns the width; the right margin stays slim; the map lives in a slide-out.
+- Every fact the margin or the map shows also appears as text in the stream (initiative,
+  positions, conditions). This is the screen-reader parity rule.
+- A click drafts into the composer. It never sends and never commits. The quiet ring, the DM
+  confirm row and 👍 follow (MUD-UX OQ4, TASK-0188).
+- DM-only text never reaches a player view.
 - Rejected and not to return without a new operator look: Scroll layout, Split layout, Board
-  layout, MUD verb grammar, triggers, draggable panes.
+  layout, MUD verb grammar, triggers, draggable panes; near-black rules or end caps on every
+  block; prose on stone; stat blocks on parchment.
+
+**Already ratified and built, so a proposal that changes one of these amends it:**
+
+| Element | Ratified by |
+|---|---|
+| Party, turn order and conditions in the right margin; turn order moved out from under the header | MUD-UX decision; spec 090 |
+| Status strip above the composer; mini-strip at 390 | MUD-UX decision; spec 090 |
+| One-line roll rows that expand; filter chips; room blocks | MUD-UX decision; spec 091 |
+| Turn banner above the composer with round and two pips; legal-action bar | spec 133 |
+| `@` list ordered by range band, ties alphabetical; HP word; life-state list; zone chips | spec 134 |
+| Code-rendered `State:` line after every DM reply | wishlist W-105 |
+| Absent player's turn passes after 30 s under an AI seat | spec 049 |
+| Quiet window, then confirm per deed | spec 066, wishlist W-106 |
 
 ## 3. What works and should stay
 
@@ -115,8 +152,10 @@ fixture. Certainty: **seen** unless marked **unverified**.
 - **F15 (live).** The same vitals appear in four places at once: Party panel, Life state
   panel, status strip, and the room block's party line at the top of the stream.
 - **F16 (live).** The turn order is a wrapped chip list. Dead combatants stay in it, unmarked.
-- **F17 (live).** The target list is alphabetical. It includes the attacker, allies, the dead,
-  two non-combatants and `Snag` twice. Wishlist W-403 asks for distance order with HP word.
+- **F17 (live).** The target list reads alphabetically. It includes the attacker, allies, the
+  dead, two non-combatants and `Snag` twice. Spec 134 orders by range band with alphabetical
+  ties, so one shared band would look like this; the order is as specified. Foes are not
+  grouped, and nothing marks who can be attacked.
 - **F18 (live).** Nothing says where anyone is. Zones are bare chips with no occupants and no
   "you are here". The room block does not change after a move. The zone map (W-201, ratified
   in the MUD-UX decision) is not built.
@@ -153,9 +192,12 @@ fixture. Certainty: **seen** unless marked **unverified**.
   width on the table route, where the stream needs it.
 - **F29 (live).** The table header holds up to ten controls on one line. The title truncates
   to `The Bell at Greyhollo…` at 1440 in turn mode and to `T` at 1266 and at 390.
-- **F30 (live).** At 390 the stream gets about half the height in free mode and less on the
-  player's turn: header is three rows, and two stone strips, the round row, the chip row, the
-  composer and the bottom nav stack below. The DM view adds two more header rows.
+- **F30 (live, fix).** At 390×844 the stream gets about half the height in free mode (live
+  table). On the player's own turn it gets 234 px, 28% of the screen (`turn-floor` fixture,
+  measured; the fixture bar takes about 84 px of that, so a real table would give about 38%).
+  Off turn the fixture gives 338 px, 40%. The rest is three header rows, the round row, two
+  stone strips, two chip rows, the composer, a hint line and the bottom nav. The DM view adds
+  two more header rows.
 - **F31 (live).** Panels open as a right sheet over a dimmed page at every width. Wishlist
   W-111 asks for bottom sheets at 390.
 - **F32 (live).** The Party panel repeats the margin and adds only "Your character" and
@@ -182,11 +224,11 @@ fixture. Certainty: **seen** unless marked **unverified**.
 | D3 | Table title truncates to one letter at 1266 and 390 (F29) | live | seen |
 | D4 | `/attack @goblin-2` shows `missing target` with a target present; it cleared after ` with Longsword` was typed | live | seen; cause not established |
 | D5 | The End turn chip drafts `/end` and needs Enter; the header End turn button sits beside it | live | chip seen; header button not pressed |
-| D6 | Target list includes self, the dead, non-combatants and a duplicate (F17) | live | seen |
-| D7 | The streaming block shows a monster's exact HP (`takes 4 (10→6 HP)`); the margin shows only `hurt` | live | seen; which one is intended is not established |
+| D6 | The target list shows `Snag` twice, and lists the attacker and the dead with no grouping (F17) | live | seen; the order itself is as specified |
+| D7 | The streaming block shows a monster's exact HP (`takes 4 (10→6 HP)`); spec 134 says never raw monster HP, and the margin shows only `hurt` | live | seen |
 | D8 | Turn dividers out of order, doubled, or showing a raw id (F6, F11) | live, fix | seen |
 | D9 | Dead combatants stay unmarked in the turn order (F16) | live | seen |
-| D10 | Opening Debug in the same tab makes the player "away". After 30 s the turn passes. On this solo table the AI then played two rounds alone ($0.26). The pass is designed (spec 049); the same-tab link and the solo case are the hazard | live | seen |
+| D10 | Opening Debug in the same tab closes the table's connection. Presence drops after a 5 s grace; under an AI seat the absent player's turn passes after 30 s (spec 049, `docs/wiki/presence.md`, `docs/wiki/turn-floor.md`). On this solo table the AI then played two rounds alone, up to $0.26 | live | seen; mechanism read in the wiki |
 | D11 | Raw Markdown in Ask answers (F35) | live | seen |
 | D12 | Header panel buttons had no accessible name in the accessibility tree | live | unverified; one read |
 | D13 | NPC speech is bold in some narration blocks and grey italic in others | live | seen |
@@ -194,8 +236,14 @@ fixture. Certainty: **seen** unless marked **unverified**.
 | D15 | Settings and About missing from the 390 nav | live | seen; TASK-0097 holds it |
 | D16 | Debug page showed `seq 0 / No jobs yet` on first paint of a long table | old | unverified; likely load timing |
 
-D10 needs an operator ruling before it is carded: a new-tab link is a web fix; holding a solo
-table instead of passing changes the turn-floor contract.
+**Carding.** Group the defects into four cards once PR #247 has merged, because the RP
+milestone exists only then: shell (D1, D2, D3, D15), composer and targeting (D4, D5, D6),
+stream and turn rows (D7, D8, D9, D13), and Ask and Library copy (D11, D14). D12 and D16
+need one re-check each before they are carded.
+
+**D10 needs an operator ruling.** Opening Debug in a new tab is a web fix. Holding a solo
+table instead of passing the turn changes the spec 049 contract. The playtest skill watches
+the debug routes and R1 Scenario A is solo, so playtests may already lose turns this way.
 
 ### Bucket 2 — already decided or already carded. Point at the card; no new choice.
 
@@ -205,6 +253,7 @@ table instead of passing changes the turn-floor contract.
 | Intent pill wording (F8, F9 in part) | TASK-0372 (RP) |
 | Entity links for spells, conditions, rules (F36 in part) | TASK-0391 (RP) |
 | Narrow-screen nav (F33) | TASK-0097 (RP) |
+| Slide-out map with click-to-draft | MUD-UX decision; TASK-0070, TASK-0071 (R5, R6) |
 | Character sheet as an action surface (F32) | TASK-0282 (R3), W-301, W-302 |
 | Onboarding and account recovery | TASK-0285 (R3) |
 | DM console and proposal rows | TASK-0284 (R3), W-801 |
@@ -212,32 +261,42 @@ table instead of passing changes the turn-floor contract.
 | Library management | TASK-0038 (Later) |
 | Operator Stop button | TASK-0376 (R1) |
 
-RP is milestone m-19 from the board rework; it exists once PR #247 merges.
+RP is milestone m-19 from the board rework (decision-0048, proposed). It exists once PR #247
+merges. Until then every "RP" below reads "RP, if D36 is ratified".
 
 ### Bucket 3 — needs the operator's choice. These become round-1 prototypes.
 
-Each prototype shows the same content: rows 8–15 (a check), rows 22–46 (fight opening and one
-turn each), rows 47–61 (a monster round) and the refusal from the `turn-mode-combat` fixture
-(`refused (D20_TERM_REQUIRED)`), at 1280 and 390, light and dark.
+**Rules for the round.**
 
-| # | Proposal | Thesis | Risk | Lands on | Options to show |
-|---|---|---|---|---|---|
-| P1 | **Beats, not rows** | A turn is one unit: who did what, what the dice said, what changed, then the prose. Machine lines fold into the beat's why. A monster round is one beat. Initiative is one row. | Folding can hide the why the design system requires; the streaming block must settle in place with no jump. | W-404, W-410, TASK-0393, TASK-0372; RP | A: beat card (stone header, parchment body). B: ledger gutter (mono facts in a slim left column beside the prose). C: prose first (facts as inline stone chips under the paragraph). |
-| P2 | **Turn banner and targeting** | Combat state belongs in one place: a banner with round, whose turn, economy pips and your HP; an initiative track that marks the dead; a target list ordered by reach, foes first, with HP word. The status strip and the duplicate panels go. | The banner costs height at 390; the engine must expose reach order to the picker. | W-401, W-402, W-403, W-407; RP | A: banner under the header with a horizontal track. B: banner docked on the composer, track in the margin. |
-| P3 | **Where am I** | The Zones panel becomes a small zone graph: each zone names who is in it, yours is marked, a click drafts a move. The full map opens in the slide-out already ratified. The room block re-issues when the party moves. | Per-viewer fog must hold (TASK-0340); a graph of seven zones must stay legible in a 240 px margin. | W-108, W-201; MUD-UX decision; RP | One direction. |
-| P4 | **Table shelf and first scene** | `/play` is a shelf of table cards: scene, party, last line, state, "your turn". Creating a table and starting a scene is one slide-out with seed cards that show premise, seats and companions. An empty table says what to do in the stream. | Card state needs table metadata the list route may not return; test seeds need a label, not a place on the player's shelf. | W-1101, TASK-0285, TASK-0279; RP for the web half | One direction. |
-| P5 | **Shell diet** | On the table route the sidebar is an icon rail and the header is one line: title, mode, one table menu. Panels are bottom sheets at 390. The title never truncates. | A rail hides labels; one menu adds a click for the DM's five controls. | TASK-0097, W-111; RP | A: icon rail. B: no sidebar on the table route, with a back link. |
-| P6 | **Waiting made legible** | One activity row at the tail of the stream says what the DM is doing (reading → ruling → rolling → narrating) and counts the quiet window. Facts land first and stay put; prose streams into its final block. A typed Intent from a click may skip the quiet window and the confirm. | Skipping the window or the confirm changes the table-read contract (spec 066, W-106) and needs its own ruling; show it as a marked variant. | W-104, W-106; RP for the row, contract change carded apart | One direction, with the skip as a variant. |
-| P7 | **Goal, clock and endings** | The margin carries a scene card: the goal in one line and any clock the DM has made public. A crit, a kill and the end of a fight get a mark of their own. The fight ends with a closing block: who fell, what it cost. | Trackers are DM-only today; a public clock is a seed and visibility change, and a wrong default spoils secrets. | W-802, W-408, W-407; web half RP, tracker visibility R2 or R3 | One direction. |
-| P8 | **Ledger for people** | The Ledger panel lists rolls and changes in table language: `Kestrel HP 9 → 4 · Dagger · Goblin by the fire · round 1`, filterable by actor and kind, each row linking to its beat. | Two renderers drift unless it shares TASK-0393's renderer. | TASK-0393; RP | One direction. |
+- Each proposal shows its own content, named in the table. Options of one proposal show the
+  same content in the same states.
+- A proposal with one direction shows a faithful "today" frame beside it.
+- P2, P3 and P7 all put things in the 240 px margin. Round 1 includes one combined frame of
+  the margin with all three accepted, at 1280 and 390.
+- Every frame comes at 1280 and 390, in light and dark, with real copy from the evidence file.
+- Each proposal states whether it **extends** what is ratified or **amends** it. An amendment
+  names what it changes, why that was chosen, and the evidence against it.
 
-P1 and P2 carry the most weight: they change what the player looks at on every turn. P6's
-skip and P7's public clock are the two items that reach past the web app.
+| # | Proposal | Thesis | Extends or amends | Risk | Lands on | Content to show | Options |
+|---|---|---|---|---|---|---|---|
+| P1 | **Beats, not rows** | A turn is one unit: who did what, what the dice said, what changed, then the prose. Machine lines fold into the beat's why. A monster round is one beat. Initiative is one row. | Extends roll rows and W-404, W-410. Amends how the W-105 `State:` line shows: it becomes the beat's footer, still text in the stream. Initiative stays in the stream as one row, so parity holds. | Folding can hide the why. The narrating block must settle in place. One paragraph per monster round is a DM-runtime change (three `npc-turn` calls today); the web half only groups rows. Beat cards take no end caps or double frames. | W-404, W-410, TASK-0393, TASK-0372; web half RP; runtime half needs its own card | Rows 8–15 (check), 22–46 (fight opens, two turns), 47–61 (monster round), the fixture refusal | A: beat card (stone header for numbers, parchment body). B: ledger gutter (mono facts in a slim left column that scrolls with the prose; one stream, not a split). C: prose first (facts as stone chips under the paragraph). |
+| P2 | **Turn banner and targeting** | Combat state belongs in one place: round, whose turn, pips and your HP in the banner; an initiative track that marks the dead; a target list with foes first and who is in reach. | B extends spec 133. A **amends** spec 090 (turn order went to the margin to free the header) — evidence: seven combatants wrap to seven margin lines and push Life state off screen. Both **amend** the status strip: keep it only where the margin is hidden — evidence: F15, four copies of the same vitals. Foes-first **amends** spec 134's pure band order. | Height at 390, where the player's turn already leaves 28–38% for the stream. | W-401, W-402, W-403, W-407; RP | Rows 22–46 on the player's turn, the target list, the margin at round 4 | A: banner under the header with a horizontal track. B: banner on the composer (as today), track in the margin. |
+| P3 | **Where am I** | The Zones panel becomes a small zone graph: each zone names who is in it, yours is marked, a click drafts a move. The room block re-issues when the party moves. | Extends spec 134 zone chips and W-108 ("who is where"). It is not the slide-out map; that stays as ratified for R5. Occupants also appear as stream text, so parity holds. | Per-viewer fog must hold (TASK-0340). Seven zones must stay legible in 240 px, or the margin stops being slim. | W-108, W-201; RP | The margin after row 18 (party on the causeway) and at round 4 (reed camp); zone data from the `spatial-fog` fixture | One direction, beside today. |
+| P4 | **Table shelf and first scene** | `/play` is a shelf of table cards: scene, party, last line, state, "your turn". Creating a table and starting a scene is one slide-out with seed cards that show premise, seats and companions. An empty table says what to do, in the stream. | Extends W-1101. New surface; nothing ratified covers the list. | Card state needs table metadata the list route may not return. Test seeds need a label and a place off the player's shelf. | W-1101, TASK-0285, TASK-0279; web half RP | The 15-row list (shot 23), the empty table (shot 01), Start scene (shot 02), the six seed names | One direction, beside today. |
+| P5 | **Shell diet** | On the table route the sidebar is an icon rail and the header is one line: title, mode, one table menu. Panels are bottom sheets at 390. The title never truncates. | Extends W-111 and the map's bottom-sheet rule to every panel. Amends nothing ratified; the header's control row was never a design choice. | A rail hides labels. One menu adds a click to the DM's five controls. | TASK-0097, W-111; RP | Player header and DM header (shots 12, 16, 24, 25), free and turn mode | A: icon rail. B: no sidebar on the table route, with a back link. |
+| P6 | **Waiting made legible** | One activity row at the tail of the stream says what the DM is doing (reading → ruling → rolling → narrating) and counts the quiet window. Facts land first and stay put; prose streams into its final block. | The row extends spec 066. The **variant amends** MUD-UX OQ4 and TASK-0188: a clicked, fully typed Intent skips the quiet window and the confirm — evidence: F22, a clicked move waited 7 s and then asked to confirm itself. The click still only drafts; Enter still sends. | The variant changes the table-read contract and needs its own ruling and card. | W-104, W-106; row RP; variant carded apart | Rows 8–15 across the five wait states (shots 04–09), and rows 16–17 for the variant | One direction, with the skip as a marked variant. |
+| P7 | **Goal, clock and endings** | The margin carries a scene card: the goal in one line and any clock the DM has made public. A crit, a kill and the end of a fight get a mark of their own. The fight ends with a closing block: who fell, what it cost. | Extends W-802 (read-only summary for players) and W-408. The public clock is new: trackers are DM-only today. Marks use a word and a glyph, never colour alone. The closing block takes no end caps unless the operator grants them. | A wrong default spoils secrets; visibility must be the seed's or the DM's choice per clock. | W-802, W-408, W-407; web half RP; tracker visibility needs its own card | Rows 87 and 128 (crits), 135 (kill), 134–140 (the ending), the two trackers, the seed summary | One direction, beside today. |
+| P8 | **Ledger for people** | The Ledger panel lists rolls and changes in table language: `Kestrel HP 9 → 4 · Dagger · Goblin by the fire · round 1`, filterable by actor and kind, each row linking to its beat. | Extends TASK-0393's shared renderer. | Two renderers drift unless this one shares it. | TASK-0393; RP | The Ledger panel today (shot 20) and rows 35, 60–61, 68–69, 134–135 | One direction, beside today. |
+
+P1 and P2 carry the most weight: they change what the player looks at on every turn. Three
+items reach past the web app and need a ruling before they are carded: the P1 monster-round
+paragraph, the P6 skip, and the P7 public clock.
 
 ## 6. What round 1 asks of the operator
 
-For each of P1–P8: accept, reject or change. For P1, P2 and P5: which option. For D10 and the
-two contract variants (P6 skip, P7 public clock): a ruling on whether to card the engine half.
+For each of P1–P8: accept, reject or change. For P1, P2 and P5: which option. For each
+amendment in P2 and P6: allow it or hold the ratified rule. For D10 and the three items that
+reach past the web app: whether to card the engine half.
 
 Each accepted proposal gets its own board card on the ladder (AC5); the card departs from
 design-rounds Phase 5 in that way, as its notes record.

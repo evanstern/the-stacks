@@ -198,4 +198,7 @@ silenced the ferry bell at Greyhollow Ford and get the ferry crossing again befo
 | chronicle | 1–2 |
 
 Spend: $0.16 after three inputs, $0.38 after the first combat round, $0.64 at the end over 41
-jobs. About $0.26 of that is the two rounds played while the player was away.
+jobs. Up to $0.26 of that is the two rounds played while the player was away; the figure also
+holds the last attack and its narration.
+
+Screenshots of these states are in [shots/](shots/).
