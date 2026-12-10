@@ -88,13 +88,11 @@ present-state code is in the sections above and the linked notes.
 - **DM runtime.** Turn jobs share the worker loop with ingestion ([[dm-runtime]]).
 - **VTT.** The own board is a projection of the event log (R5 The Board). External VTT
   adapters are trigger-gated (P-02, P-07), not scheduled.
-- **Milestone ladder.** The M-ladder (M2 to M9, carded up front by decision-0020) is
-  superseded by the R-ladder: R1 Fast Table, R2 Living Codex, R3 Human Table, R4 Notebook,
-  R5 The Board, R6 Generators, R7 Campaign Memory, R8 Release 1.0 (decision-0029). Carding
-  is just-in-time (Principle XIII). Decision-0048 (D36) adds RP Polish Pass beside R2 and one
-  gate card per milestone (`docs/design/replan-2026-12/board-rework-map.md`).
-  `docs/design/milestones.md` carries a history-only banner; `vision.md` still describes the
-  old ladder.
+- **Milestone ladder.** The R-ladder replaces M2 to M9: R1 Fast Table, R2 Living Codex,
+  R3 Human Table, R4 Notebook, R5 The Board, R6 Generators, R7 Campaign Memory, R8 Release
+  1.0 (decision-0029). Decision-0048 adds RP Polish Pass beside R2 and one gate card per
+  milestone. Carding is just-in-time (Principle XIII). `docs/design/milestones.md` is
+  history only; `vision.md` still describes the old ladder.
 
 ## Connections
 
