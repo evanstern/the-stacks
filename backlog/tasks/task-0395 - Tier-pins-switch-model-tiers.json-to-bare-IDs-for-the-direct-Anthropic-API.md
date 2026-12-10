@@ -4,7 +4,7 @@ title: 'Tier pins: switch model-tiers.json to bare IDs for the direct Anthropic 
 status: In Progress
 assignee: []
 created_date: '2026-12-10T04:52:00Z'
-updated_date: '2026-12-10T04:53:00Z'
+updated_date: '2026-12-10T05:03:00Z'
 labels: []
 dependencies: []
 ordinal: 376000
@@ -34,4 +34,6 @@ The host now routes to https://api.anthropic.com (ANTHROPIC_BASE_URL), not 9rout
 <!-- SECTION:NOTES:BEGIN -->
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5
 Commit ec8aa31d: four pins switched to bare IDs; tiers.mjs regenerated all four agents (status replaced; the generator also added its current implementer-stuck checkpoint paragraph); --check exits 0. Kimi pin unchanged (kimi/kimi-for-coding), likely dead on a direct-API host. AC 3 waits on merge, root fast-forward and a session restart.
+
+Merged: PR #246 as merge commit c62db15e (2026-12-10). Root fast-forwarded. AC 3 waits on a session restart and one probe dispatch per tier.
 <!-- SECTION:NOTES:END -->
