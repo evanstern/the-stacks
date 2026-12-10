@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T06:24:00Z'
+updated_date: '2026-12-10T07:14:00Z'
 labels:
   - web
   - ws:web
@@ -40,3 +41,9 @@ Source: docs/design/ux-review-2026-12/findings.md section 5, Bucket 1 (branch ta
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-10: proposal P2 was accepted (option B). The grouping half of D6 moves to TASK-0407. The duplicate 'Snag' row stays here.
+<!-- SECTION:NOTES:END -->
