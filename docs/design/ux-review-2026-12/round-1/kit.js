@@ -103,7 +103,7 @@ window.KIT = (() => {
   }
 
   /* ---------- page chrome ---------- */
-  const PAGES = [["p1-beats.html", "1 Beats"], ["p2-turn.html", "2 Turn banner"], ["p3-where.html", "3 Where am I"], ["p4-shelf.html", "4 Table shelf"], ["p5-shell.html", "5 Shell diet"], ["p6-waiting.html", "6 Waiting"], ["p7-goal.html", "7 Goal and endings"], ["p8-ledger.html", "8 Ledger"], ["margin.html", "Margin, combined"]];
+  const PAGES = [["p1-beats.html", "1 Beats"], ["p2-turn.html", "2 Turn banner"], ["p3-where.html", "3 Where am I"], ["p4-shelf.html", "4 Table shelf"], ["p5-shell.html", "5 Shell diet"], ["p6-waiting.html", "6 Waiting"], ["p7-goal.html", "7 Goal and endings"], ["p8-ledger.html", "8 Ledger"], ["margin.html", "Margin, combined"], ["r2-margin.html", "Round 2: chosen margin"]];
   function chrome() {
     const here = location.pathname.split("/").pop() || "index.html";
     const top = document.createElement("header");
