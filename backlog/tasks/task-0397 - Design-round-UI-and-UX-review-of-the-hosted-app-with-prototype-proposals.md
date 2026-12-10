@@ -1,9 +1,10 @@
 ---
 id: TASK-0397
 title: 'Design round: UI and UX review of the hosted app, with prototype proposals'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T04:54:00Z'
+updated_date: '2026-12-10T04:54:00Z'
 labels:
   - ws:table-ux
   - design
@@ -33,3 +34,9 @@ The operator asked on 2026-12-09 for a review of the interface and experience on
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Claimed 2026-12-09. Long-running worktree: .claude/worktrees/lucid-feistel-921273, branch task-0397-ux-design-round. Inline: operator checkpoint 2026-12-09 ('This session, inline'); served=claude-fable-5-2. No implementer dispatch. Live-play ceiling on vm-104: $5 (operator, 2026-12-09).
+<!-- SECTION:NOTES:END -->
