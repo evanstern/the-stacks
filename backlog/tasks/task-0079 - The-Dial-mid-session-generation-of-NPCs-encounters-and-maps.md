@@ -1,15 +1,15 @@
 ---
 id: TASK-0079
-title: 'The Dial: mid-session generation of NPCs, encounters and maps'
+title: Mid-session generation of NPCs, encounters and maps
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - dial
   - dm
   - agent
-  - 'ws:generators'
+  - ws:generators
 milestone: m-15
 dependencies:
   - TASK-0078

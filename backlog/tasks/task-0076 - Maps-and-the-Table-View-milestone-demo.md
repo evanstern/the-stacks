@@ -1,22 +1,21 @@
 ---
 id: TASK-0076
-title: 'Maps and the Table View: milestone demo'
+title: 'R5 gate: the cave fight on the board and in text at once'
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - maps
   - table-view
   - acceptance
-  - 'ws:board'
+  - ws:board
+  - gate
 milestone: m-14
 dependencies:
-  - TASK-0071
-  - TASK-0072
-  - TASK-0073
-  - TASK-0074
-  - TASK-0075
+  - TASK-0070
+  - TASK-0291
+  - TASK-0292
 priority: medium
 ordinal: 66000
 ---
@@ -42,16 +41,22 @@ Demo: a smugglers' cave, 30 by 40, becomes a playable map in the session; the AI
 - [ ] #4 The campaign exports to an Obsidian vault and opens with working links.
 - [ ] #5 An NPC gets a portrait with its prompt, provider and seed stored.
 - [ ] #6 The demo record is committed under docs/.
+- [ ] #7 No player client receives an unrevealed token (network inspection test)
+- [ ] #8 Every board fact also appears as stream text
+- [ ] #9 The board works docked at 1440 px and as a slide-out at 1280 px
+- [ ] #10 Three humans play one combat board-first
 <!-- AC:END -->
-
-## Implementation Notes
-
-<!-- SECTION:NOTES:BEGIN -->
-Rewritten by replan-2026-11. R5 demo: cave fight on board and in text at once.
-<!-- SECTION:NOTES:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Rewritten by replan-2026-11. R5 demo: cave fight on board and in text at once.
+
+Rework 2026-12 (TASK-0396): absorbs TASK-0262 (EP-5 R5 The Board). Each archived card keeps its record; read it with backlog task view.
+<!-- SECTION:NOTES:END -->

@@ -3,12 +3,12 @@ id: TASK-0097
 title: 'Narrow screens: About and Settings links are unreachable'
 status: To Do
 assignee: []
-created_date: '2026-10-26 02:58'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-26 02:58
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ui
-  - 'ws:table-ux'
-milestone: m-12
+  - ws:table-ux
+milestone: m-19
 dependencies: []
 priority: medium
 ordinal: 87000

@@ -1,17 +1,19 @@
 ---
 id: TASK-0263
-title: EP-6 R6 Generators
+title: 'R6 gate: a generated five-room dungeon played on the board'
 status: To Do
 assignee: []
-created_date: '2026-11-07 05:08'
-updated_date: '2026-11-07 05:19'
+created_date: 2026-11-07 05:08
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - replan-2026-11
-  - epic
+  - gate
 milestone: m-15
 dependencies:
-  - TASK-0263
-  - TASK-0092
+  - TASK-0062
+  - TASK-0079
+  - TASK-0294
+  - TASK-0295
 ordinal: 247000
 ---
 
@@ -28,6 +30,14 @@ Children: N-28..N-30 (TASK-0293..0295), 0061, 0062, 0071, 0079, 0092, 0124, 0126
 
 Source: docs/design/replan-2026-11/plan-of-action.md §5 and board-rework-map.md §2.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Generators write no number the code did not compute
+- [ ] #2 Each draft keeps its generator id and seed, and a reroll reproduces it
+- [ ] #3 The AI DM can call a generator mid-session through the gate
+- [ ] #4 The DM generates a five-room dungeon with encounters and loot, curates it, and the party plays it on the board
+<!-- AC:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->

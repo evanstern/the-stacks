@@ -6,8 +6,10 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-08T22:42:42Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - playtest
+milestone: m-10
 dependencies: []
 references:
   - docs/playtests/2026-12-08-r1-runthrough-automation.md

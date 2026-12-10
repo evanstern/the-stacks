@@ -1,15 +1,15 @@
 ---
 id: TASK-0070
-title: 'Maps and the Table View: PixiJS table with grid, tokens, fog and walls'
+title: PixiJS table with grid, tokens, fog and walls
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:18'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - table-view
   - ui
   - session
-  - 'ws:board'
+  - ws:board
 milestone: m-14
 dependencies:
   - TASK-0069

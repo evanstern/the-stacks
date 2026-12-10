@@ -4,9 +4,11 @@ title: bench/load integration tests fail on a DinD agent stack (non-loopback DB 
 status: To Do
 assignee: []
 created_date: '2026-11-29T06:05:10Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:tooling
   - playtest
+milestone: m-10
 dependencies: []
 ordinal: 348000
 ---

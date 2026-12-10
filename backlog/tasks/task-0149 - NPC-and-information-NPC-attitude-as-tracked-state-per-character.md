@@ -1,15 +1,15 @@
 ---
 id: TASK-0149
-title: 'NPC and information: NPC attitude as tracked state (per character)'
+title: NPC attitude as tracked state (per character)
 status: To Do
 assignee: []
-created_date: '2026-10-27 03:58'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-27 03:58
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - dm
   - npc
   - rules-gate
-  - 'ws:memory'
+  - ws:memory
 milestone: m-11
 dependencies:
   - TASK-0140

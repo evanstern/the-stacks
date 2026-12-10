@@ -1,15 +1,15 @@
 ---
 id: TASK-0150
-title: 'NPC and information: Influence as an engine shape'
+title: Influence as an engine shape
 status: To Do
 assignee: []
-created_date: '2026-10-27 03:58'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-27 03:58
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - dm
   - npc
   - rules-gate
-  - 'ws:engine'
+  - ws:engine
 milestone: m-12
 dependencies:
   - TASK-0104

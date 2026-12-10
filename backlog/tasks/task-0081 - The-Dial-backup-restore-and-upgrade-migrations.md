@@ -1,17 +1,17 @@
 ---
 id: TASK-0081
-title: 'The Dial: backup, restore and upgrade migrations'
+title: Backup, restore and upgrade migrations
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - release
   - infra
-  - 'ws:platform'
+  - ws:platform
 milestone: m-13
 dependencies:
-  - TASK-0076
+  - TASK-0279
 priority: medium
 ordinal: 71000
 ---

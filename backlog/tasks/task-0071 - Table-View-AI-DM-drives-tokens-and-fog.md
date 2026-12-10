@@ -1,14 +1,14 @@
 ---
 id: TASK-0071
-title: 'Maps and the Table View: AI DM drives tokens and fog'
+title: AI DM drives tokens and fog
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - table-view
   - dm
-  - 'ws:board'
+  - ws:board
 milestone: m-15
 dependencies:
   - TASK-0070

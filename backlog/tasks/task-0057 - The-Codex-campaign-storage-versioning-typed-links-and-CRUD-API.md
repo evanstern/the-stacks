@@ -1,14 +1,14 @@
 ---
 id: TASK-0057
-title: 'The Codex: campaign storage, versioning, typed links and CRUD API'
+title: Campaign storage, versioning, typed links and CRUD API
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:13'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:13
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - codex
   - server
-  - 'ws:codex'
+  - ws:codex
 milestone: m-11
 dependencies:
   - TASK-0056

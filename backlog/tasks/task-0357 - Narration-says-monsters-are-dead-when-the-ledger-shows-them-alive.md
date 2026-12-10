@@ -4,7 +4,7 @@ title: Narration says monsters are dead when the ledger shows them alive
 status: In Progress
 assignee: []
 created_date: '2026-11-15T13:40:00Z'
-updated_date: '2026-11-29T12:47:30Z'
+updated_date: '2026-12-10T05:01:00Z'
 labels:
   - bug
   - ws:narrate
@@ -42,6 +42,8 @@ Spec: specs/129-life-state-attribution
 CTO ruling (INF-79, 2026-11-29): Option A now; B gated on evidence. (1) Auditor fix: checkLifeStates (apps/server/src/playtest/auditor/checks.ts) must attribute a death/unconscious word to its grammatical subject. Extract the attribution logic from lifeStateHits (apps/server/src/dm/narration-check.ts) into a shared helper and use it in both places; do not fork a second copy. Keep a true-positive regression ('the lookout goblin dies' still flags). QA reviews checks.ts. (2) Before spec 129 is written, classify every remaining life-states fail in session 6031b671, including the 'Snag is dead' loop lines, as auditor false positive or genuine narration error. Record the tally on this card. (3) B (runtime hardening) only if (2) finds genuine errors that lifeStateHits passed. If it does, add an AC citing those seqs. (4) Repair mode: no change. Keep the current correction-line behaviour. Dropping sentences is out of scope; open a separate card with evidence if wanted. ACs reworded to match.
 
 Classification (INF-63, session 6031b671, narration seq 300-2569, 69 rows with a death/unconscious word, read from the vm-104 DB): 0 genuine narration errors; 0 need runtime fix (B not triggered). ~55 figurative 'dies' (plan/stroke/boast/word dies unspoken), ~13 'clapper-strap dead still/dead ash', seq 331 engine state line 'unconscious -> stable' (matches ledger). Seq 266/277/292 are figurative 'dies'. All auditor false positives; runtime lifeStateHits passed them correctly. Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=cc/claude-sonnet-5-5[1m] (implemented directly by the lead; small change)
+
+Rework 2026-12 (TASK-0396): absorbs TASK-0384 (Narration declares foes dead that the ledger never recorded (R1 Scenario A, 4 ledger-contradiction findings)). Each archived card keeps its record; read it with backlog task view.
 <!-- SECTION:NOTES:END -->
 
 ## Comments

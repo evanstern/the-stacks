@@ -1,15 +1,13 @@
 ---
 id: TASK-0069
-title: >-
-  Maps and the Table View: deterministic tile renderer with a bundled CC0 asset
-  pack
+title: Deterministic tile renderer with a bundled CC0 asset pack
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - maps
-  - 'ws:board'
+  - ws:board
 milestone: m-14
 dependencies:
   - TASK-0068

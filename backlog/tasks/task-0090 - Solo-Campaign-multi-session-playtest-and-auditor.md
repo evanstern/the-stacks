@@ -1,15 +1,15 @@
 ---
 id: TASK-0090
-title: 'Solo Campaign: multi-session playtest and auditor'
+title: Multi-session playtest and auditor
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:19'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-25 20:19
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - solo
   - test
-  - 'ws:tooling'
-milestone: m-17
+  - ws:tooling
+milestone: m-16
 dependencies:
   - TASK-0088
 priority: medium

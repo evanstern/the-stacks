@@ -3,13 +3,14 @@ id: TASK-0370
 title: >-
   gates.yml: diff-scoped wiki-freshness + push:main report-only backstop
   (decision-0041 D29, INF-80)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-29T06:29:26Z'
-updated_date: '2026-11-29T13:01:23Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ci
   - wiki
+milestone: m-10
 dependencies: []
 priority: medium
 ordinal: 352000
@@ -44,3 +45,9 @@ INF-81: still held; depends on praxisflux TASK-0148 release tag (scope:pr, mode:
 
 INF-80 (CTO, 2026-11-29): UNBLOCKED. praxisflux v1.1.0 released (evanstern/praxisflux#161, merge 1e28199; npm @praxisflux/gates@1.1.0). Inputs: scope full|pr, mode enforce|report, base (empty = origin/$GITHUB_BASE_REF else origin/main), fanout-max (default 2). Outputs: stale-notes (comma list), failed (true|false). Example: praxisflux docs/consuming-gates.md (D29 two-job). Do: bump both v1.0.2 refs to v1.1.0; PR job scope: pr; push:main job mode: report with step id, upsert single 'main wiki stale' tracker from steps.<id>.outputs.stale-notes; keep fetch-depth: 0 (else scope:pr fails closed). Fan-out warns on engine notes expected until TASK-0369 lands; fanout_exempt: <reason> is the exemption key.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Board status caught up by the 2026-12 rework (TASK-0396): the work landed in PR #236, merged 2026-11-29. Criteria left unticked were not re-verified here.
+<!-- SECTION:FINAL_SUMMARY:END -->
