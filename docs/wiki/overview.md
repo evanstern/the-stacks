@@ -13,7 +13,7 @@ sources:
   - docker-compose.test.yml
   - package.json
   - .github/workflows/ci.yml
-verified_against: 3e6be73f61bcdba0b2df26cc0669c33be406bc26
+verified_against: f245e1acbefe23a722ad0b2bbb1acb997b003f17
 ---
 
 # Overview
@@ -91,8 +91,10 @@ present-state code is in the sections above and the linked notes.
 - **Milestone ladder.** The M-ladder (M2 to M9, carded up front by decision-0020) is
   superseded by the R-ladder: R1 Fast Table, R2 Living Codex, R3 Human Table, R4 Notebook,
   R5 The Board, R6 Generators, R7 Campaign Memory, R8 Release 1.0 (decision-0029). Carding
-  is just-in-time (Principle XIII). `docs/design/milestones.md` and `vision.md` still
-  describe the old ladder; they are not yet updated.
+  is just-in-time (Principle XIII). Decision-0048 (D36) adds RP Polish Pass beside R2 and one
+  gate card per milestone (`docs/design/replan-2026-12/board-rework-map.md`).
+  `docs/design/milestones.md` carries a history-only banner; `vision.md` still describes the
+  old ladder.
 
 ## Connections
 
