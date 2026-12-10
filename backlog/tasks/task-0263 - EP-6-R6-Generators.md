@@ -4,14 +4,16 @@ title: EP-6 R6 Generators
 status: To Do
 assignee: []
 created_date: 2026-11-07 05:08
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - replan-2026-11
   - gate
 milestone: m-15
 dependencies:
-  - TASK-0263
-  - TASK-0092
+  - TASK-0062
+  - TASK-0079
+  - TASK-0294
+  - TASK-0295
 ordinal: 247000
 ---
 

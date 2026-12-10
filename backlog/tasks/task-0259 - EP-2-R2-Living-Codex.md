@@ -4,13 +4,16 @@ title: EP-2 R2 Living Codex
 status: To Do
 assignee: []
 created_date: 2026-11-07 05:07
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - replan-2026-11
   - gate
 milestone: m-11
 dependencies:
-  - TASK-0259
+  - TASK-0060
+  - TASK-0172
+  - TASK-0173
+  - TASK-0280
 ordinal: 243000
 ---
 

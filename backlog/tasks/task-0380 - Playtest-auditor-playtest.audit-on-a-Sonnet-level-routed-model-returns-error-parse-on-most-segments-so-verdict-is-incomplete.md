@@ -6,10 +6,11 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-08T21:51:52Z'
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:tooling
   - replan-2026-11
+milestone: m-10
 dependencies: []
 priority: medium
 ordinal: 362000

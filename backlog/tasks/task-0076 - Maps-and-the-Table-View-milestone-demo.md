@@ -4,7 +4,7 @@ title: 'Maps and the Table View: milestone demo'
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:18
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - maps
   - table-view
@@ -13,11 +13,9 @@ labels:
   - gate
 milestone: m-14
 dependencies:
-  - TASK-0071
-  - TASK-0072
-  - TASK-0073
-  - TASK-0074
-  - TASK-0075
+  - TASK-0070
+  - TASK-0291
+  - TASK-0292
 priority: medium
 ordinal: 66000
 ---

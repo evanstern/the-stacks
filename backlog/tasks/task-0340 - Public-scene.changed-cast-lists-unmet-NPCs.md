@@ -4,10 +4,11 @@ title: Public scene.changed cast lists unmet NPCs
 status: To Do
 assignee: []
 created_date: '2026-11-14T05:10:00Z'
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - playtest
   - ws:narration
+milestone: m-11
 dependencies: []
 references:
   - docs/playtests/2026-11-13-r1-spine-test-drive.md

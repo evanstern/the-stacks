@@ -4,7 +4,7 @@ title: 'The Codex: milestone demo'
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:16
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - codex
   - acceptance
@@ -15,8 +15,10 @@ dependencies:
   - TASK-0058
   - TASK-0059
   - TASK-0060
-  - TASK-0061
-  - TASK-0062
+  - TASK-0287
+  - TASK-0288
+  - TASK-0289
+  - TASK-0290
 priority: medium
 ordinal: 53000
 ---

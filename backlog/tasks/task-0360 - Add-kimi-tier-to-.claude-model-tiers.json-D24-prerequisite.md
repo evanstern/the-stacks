@@ -4,10 +4,11 @@ title: Add kimi tier to .claude/model-tiers.json (D24 prerequisite)
 status: To Do
 assignee: []
 created_date: '2026-11-27T03:38:07Z'
-updated_date: '2026-11-27T03:38:25Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:ops
   - infra
+milestone: m-10
 dependencies: []
 ordinal: 343000
 ---

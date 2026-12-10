@@ -4,14 +4,15 @@ title: 'Monster policy: multiattack, spells and morale'
 status: To Do
 assignee: []
 created_date: '2026-11-12T18:22:00Z'
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:intent
   - revisit
-milestone: m-11
+milestone: m-12
 dependencies:
   - TASK-0299
   - TASK-0224
+  - TASK-0230
 ordinal: 304000
 ---
 

@@ -3,16 +3,16 @@ id: TASK-0068
 title: 'Maps and the Table View: MapPlan contract and map-planner agent'
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - maps
   - ai
   - agent
-  - 'ws:board'
+  - ws:board
 milestone: m-14
 dependencies:
-  - TASK-0067
+  - TASK-0057
 references:
   - docs/design/architecture.md
 priority: medium

@@ -3,15 +3,15 @@ id: TASK-0075
 title: 'Maps and the Table View: portraits through the image-provider seam'
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - media
   - ai
   - deferred
 milestone: m-18
 dependencies:
-  - TASK-0067
+  - TASK-0064
 references:
   - docs/design/architecture.md
 priority: medium

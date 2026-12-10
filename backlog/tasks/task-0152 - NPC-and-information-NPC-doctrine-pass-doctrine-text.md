@@ -3,19 +3,17 @@ id: TASK-0152
 title: 'NPC and information: NPC doctrine pass (doctrine text)'
 status: To Do
 assignee: []
-created_date: '2026-10-27 03:59'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-27 03:59
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - dm
   - npc
   - doctrine
-  - 'ws:narration'
+  - ws:narration
 milestone: m-11
 dependencies:
   - TASK-0148
   - TASK-0149
-  - TASK-0150
-  - TASK-0151
 priority: medium
 ordinal: 139000
 ---

@@ -7,11 +7,12 @@ status: In Progress
 assignee:
   - '@qa-engineer'
 created_date: '2026-12-08T21:06:32Z'
-updated_date: '2026-12-08T22:14:05Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:tooling
   - replan-2026-11
   - ep-1
+milestone: m-10
 dependencies: []
 ordinal: 360000
 ---

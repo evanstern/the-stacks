@@ -4,10 +4,12 @@ title: 'Design round: UI and UX review of the hosted app, with prototype proposa
 status: To Do
 assignee: []
 created_date: '2026-12-10T04:54:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:table-ux
   - design
   - ux
+milestone: m-19
 dependencies: []
 type: spike
 ordinal: 377000

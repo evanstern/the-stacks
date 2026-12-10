@@ -4,8 +4,9 @@ title: Enforce merge-commit-only in merge-queue doctrine (decision D27, INF-75)
 status: To Do
 assignee: []
 created_date: '2026-11-29T06:04:40Z'
-updated_date: '2026-11-29T06:31:15Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels: []
+milestone: m-10
 dependencies: []
 priority: medium
 ordinal: 348000

@@ -6,10 +6,12 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-09T01:44:58Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - playtest
   - flaky-test
   - ws:dm
+milestone: m-10
 dependencies: []
 priority: medium
 ordinal: 370000

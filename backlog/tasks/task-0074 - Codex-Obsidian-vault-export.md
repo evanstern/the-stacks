@@ -3,15 +3,16 @@ id: TASK-0074
 title: 'Maps and the Table View: Obsidian vault export of the codex'
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - codex
   - export
-  - 'ws:notebook'
+  - ws:notebook
 milestone: m-17
 dependencies:
-  - TASK-0067
+  - TASK-0057
+  - TASK-0059
 priority: medium
 ordinal: 64000
 ---

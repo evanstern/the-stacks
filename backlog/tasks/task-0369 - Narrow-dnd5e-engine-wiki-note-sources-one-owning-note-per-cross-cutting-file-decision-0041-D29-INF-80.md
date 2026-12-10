@@ -7,10 +7,11 @@ status: In Progress
 assignee:
   - '@rules-engine-engineer'
 created_date: '2026-11-29T06:29:20Z'
-updated_date: '2026-11-29T06:31:36Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - wiki
   - debt
+milestone: m-10
 dependencies: []
 priority: high
 ordinal: 351000

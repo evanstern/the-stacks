@@ -4,9 +4,11 @@ title: Replace non-existent opus fallback in .claude/model-tiers.json (D25 follo
 status: To Do
 assignee: []
 created_date: '2026-11-27T03:52:41Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:ops
   - infra
+milestone: m-10
 dependencies:
   - TASK-0360
 references:
