@@ -1,7 +1,30 @@
 #!/bin/sh
 # Harness-agnostic backstop for rule 13 (INF-39): agents never push from the
-# shell; GitHub writes go through the Paperclip GitHub connector tools.
+# shell; GitHub writes go through the Paperclip GitHub connector tools. D35
+# (decision-0047): a Claude Desktop session (CLAUDE_CODE_ENTRYPOINT=claude-desktop,
+# no Paperclip connector) may push its own branch or fast-forward a remote
+# ref, but never delete a remote branch or push anything that is not a
+# fast-forward (no force-push).
 # Installed by `pnpm env:up` (git config core.hooksPath .githooks).
+
+if [ "$CLAUDE_CODE_ENTRYPOINT" = "claude-desktop" ]; then
+  ZERO_SHA=0000000000000000000000000000000000000000
+  while read -r lref lsha rref rsha; do
+    if [ "$lsha" = "$ZERO_SHA" ]; then
+      echo "no-shell-push: D35 forbids deleting a remote branch" >&2
+      exit 1
+    fi
+    if [ "$rsha" = "$ZERO_SHA" ]; then
+      continue # new branch at the remote: nothing to fast-forward against
+    fi
+    if ! git merge-base --is-ancestor "$rsha" "$lsha"; then
+      echo "no-shell-push: D35 forbids force-push (or fetch first: remote tip not found locally)" >&2
+      exit 1
+    fi
+  done
+  exit 0
+fi
+
 cat >&2 <<'MSG'
 no-shell-push: blocked `git push`.
 Rule 13 (INF-37): push and open PRs only through the Paperclip GitHub connector tools
