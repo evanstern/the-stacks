@@ -13,7 +13,7 @@ sources:
   - docker-compose.test.yml
   - package.json
   - .github/workflows/ci.yml
-verified_against: 3e6be73f61bcdba0b2df26cc0669c33be406bc26
+verified_against: f245e1acbefe23a722ad0b2bbb1acb997b003f17
 ---
 
 # Overview
@@ -88,11 +88,11 @@ present-state code is in the sections above and the linked notes.
 - **DM runtime.** Turn jobs share the worker loop with ingestion ([[dm-runtime]]).
 - **VTT.** The own board is a projection of the event log (R5 The Board). External VTT
   adapters are trigger-gated (P-02, P-07), not scheduled.
-- **Milestone ladder.** The M-ladder (M2 to M9, carded up front by decision-0020) is
-  superseded by the R-ladder: R1 Fast Table, R2 Living Codex, R3 Human Table, R4 Notebook,
-  R5 The Board, R6 Generators, R7 Campaign Memory, R8 Release 1.0 (decision-0029). Carding
-  is just-in-time (Principle XIII). `docs/design/milestones.md` and `vision.md` still
-  describe the old ladder; they are not yet updated.
+- **Milestone ladder.** The R-ladder replaces M2 to M9: R1 Fast Table, R2 Living Codex,
+  R3 Human Table, R4 Notebook, R5 The Board, R6 Generators, R7 Campaign Memory, R8 Release
+  1.0 (decision-0029). Decision-0048 adds RP Polish Pass beside R2 and one gate card per
+  milestone. Carding is just-in-time (Principle XIII). `docs/design/milestones.md` is
+  history only; `vision.md` still describes the old ladder.
 
 ## Connections
 

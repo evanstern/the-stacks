@@ -1,12 +1,14 @@
 ---
 id: TASK-0361
 title: Replace non-existent opus fallback in .claude/model-tiers.json (D25 follow-up)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-27T03:52:41Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:ops
   - infra
+milestone: m-10
 dependencies:
   - TASK-0360
 references:
@@ -34,3 +36,9 @@ D25 (decision-0033) follow-up from the INF-17 model audit. The `.claude/model-ti
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Board status caught up by the 2026-12 rework (TASK-0396): the work landed in PR #203, merged 2026-11-27. Criteria left unticked were not re-verified here.
+<!-- SECTION:FINAL_SUMMARY:END -->

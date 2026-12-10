@@ -1,15 +1,15 @@
 ---
 id: TASK-0088
-title: 'Solo Campaign: campaign start from a premise'
+title: Campaign start from a premise
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:19'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-25 20:19
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - solo
   - dm
   - agent
-  - 'ws:generators'
+  - ws:generators
 milestone: m-16
 dependencies:
   - TASK-0086

@@ -1,15 +1,15 @@
 ---
 id: TASK-0148
-title: 'NPC and information: Seed information ids and the reveal fact'
+title: Seed information ids and the reveal fact
 status: To Do
 assignee: []
-created_date: '2026-10-27 03:58'
-updated_date: '2026-11-07 05:24'
+created_date: 2026-10-27 03:58
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - dm
   - npc
   - rules-gate
-  - 'ws:codex'
+  - ws:codex
 milestone: m-11
 dependencies:
   - TASK-0140

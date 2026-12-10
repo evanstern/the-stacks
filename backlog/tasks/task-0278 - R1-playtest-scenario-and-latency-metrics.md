@@ -1,14 +1,15 @@
 ---
 id: TASK-0278
-title: R1 playtest scenario and latency metrics
+title: 'R1 gate: combat scenario, latency metrics and the seven exit criteria (CP-7)'
 status: To Do
 assignee: []
 created_date: '2026-11-07T05:13:00Z'
-updated_date: '2026-11-29T23:58:08Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:tooling
   - replan-2026-11
   - ep-1
+  - gate
 milestone: m-10
 dependencies:
   - TASK-0272
@@ -30,6 +31,13 @@ Source: docs/design/replan-2026-11/board-rework-map.md (N-13).
 <!-- AC:BEGIN -->
 - [ ] #1 The auditor reports the three latency metrics.
 - [ ] #2 The scenario runs hosted under the playtest-run skill.
+- [ ] #3 p95 time from confirmed Intent to fact rows is under 1 s on the hosted stack
+- [ ] #4 p50 time to first narration token is under 10 s
+- [ ] #5 A full round of 4 PCs and 4 monsters takes under 60 s of wall time
+- [ ] #6 Zero audit-regenerate fallbacks occur, and the audit loop is deleted
+- [ ] #7 Attempt-1 schema failures are under 1% across the run
+- [ ] #8 An encounter can end, resume and drop a fled combatant
+- [ ] #9 The R1 combat scenario passes the auditor at CP-7
 <!-- AC:END -->
 
 ## Definition of Done
@@ -65,4 +73,6 @@ Automated combat smoke 2026-11-14 (TASK-0338, session 8c7d506e, vm-104 at 014f1a
 Operator ceiling for the TASK-0338 retest (2026-11-15), in the operator words: "$15, same as last".
 
 Ceiling for the R1 human run-through (operator, 2026-11-29, INF-49): "$15, same as last"
+
+Rework 2026-12 (TASK-0396): absorbs TASK-0258 (EP-1 R1 Fast Table). Each archived card keeps its record; read it with backlog task view.
 <!-- SECTION:NOTES:END -->

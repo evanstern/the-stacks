@@ -1,5 +1,9 @@
 # the-stacks — Milestones
 
+> **History only (2026-12-10, D36).** The M0–M9 ladder below is superseded. The current ladder is
+> R1, RP, R2–R8 and Later: see [replan-2026-11/plan-of-action.md](replan-2026-11/plan-of-action.md) §5
+> (D21) as amended by [replan-2026-12/board-rework-map.md](replan-2026-12/board-rework-map.md) §2 (D36).
+
 **Status:** ratified 2026-09-21 (design session, operator + Claude) — shape and order approved as proposed.
 **Revised 2026-10-25** (re-centre session; decision-0009 to decision-0021, session record
 doc-0004): the ladder after M1 is replaced. M0 and M1 stay as history. The 2026-09-21 ladder

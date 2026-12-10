@@ -1,14 +1,14 @@
 ---
 id: TASK-0082
-title: 'The Dial: tag, public README and demo video'
+title: Tag, public README and demo video
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - release
   - acceptance
-  - 'ws:platform'
+  - ws:platform
 milestone: m-17
 dependencies:
   - TASK-0077

@@ -9,6 +9,7 @@ labels:
   - ws:table-ux
   - design
   - ux
+milestone: m-19
 dependencies: []
 type: spike
 ordinal: 377000

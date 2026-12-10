@@ -1,18 +1,18 @@
 ---
 id: TASK-0083
-title: 'Memory and Pacing: campaign memory projections'
+title: Campaign memory projections
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:18'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-25 20:18
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - memory
   - dm
   - session
-  - 'ws:memory'
+  - ws:memory
 milestone: m-16
 dependencies:
-  - TASK-0082
+  - TASK-0280
 references:
   - docs/design/architecture.md
 priority: medium

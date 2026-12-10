@@ -4,9 +4,11 @@ title: Polish intent pill wording and labels (T116 minor findings, spec 091 part
 status: To Do
 assignee: []
 created_date: '2026-11-29T10:26:40Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - web
   - ux
+milestone: m-19
 dependencies: []
 ordinal: 354000
 ---

@@ -1,17 +1,16 @@
 ---
 id: TASK-0056
-title: 'The Codex: content contracts for NPC, PC, location, encounter and item'
+title: Content contracts for NPC, PC, location, encounter and item
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:13'
-updated_date: '2026-11-10 03:11'
+created_date: 2026-10-25 20:13
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - codex
   - contracts
-  - 'ws:codex'
+  - ws:codex
 milestone: m-11
-dependencies:
-  - TASK-0053
+dependencies: []
 references:
   - docs/design/architecture.md
 priority: medium

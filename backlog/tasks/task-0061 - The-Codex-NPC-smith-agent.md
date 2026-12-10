@@ -1,15 +1,15 @@
 ---
 id: TASK-0061
-title: 'The Codex: NPC-smith agent'
+title: NPC-smith agent
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:16'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:16
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - codex
   - ai
   - agent
-  - 'ws:generators'
+  - ws:generators
 milestone: m-15
 dependencies:
   - TASK-0057
