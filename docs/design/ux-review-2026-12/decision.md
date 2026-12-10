@@ -1,8 +1,7 @@
 # TASK-0397 decision record: UI and UX review, round 1
 
-Status: **decided in part.** Four questions in section 7 are open for the operator.
-Date: 2026-12-10. Decided by: the operator.
-Next step: the operator answers section 7. Each card in section 8 then gets its own spec.
+Status: decided. Date: 2026-12-10. Decided by: the operator.
+Next step: each card in section 8 gets its own spec when it is swept.
 
 ## 1. Decision
 
@@ -10,15 +9,15 @@ The operator accepted all eight proposals of round 1, with the options and chang
 
 | # | Proposal | Chosen | Option file | Card |
 |---|---|---|---|---|
-| 1 | Beats, not rows | **A · Beat card** | `round-1/p1-beats.html` | TASK-0406 |
-| 2 | Turn banner and targeting | **B · On the composer** (see 7.1) | `round-1/p2-turn.html` | TASK-0407 |
-| 3 | Where am I | Zone graph, and a room block after a move | `round-1/p3-where.html` | TASK-0408 |
+| 1 | Beats, not rows | **A · Beat card**, and one paragraph for a monster round | `round-1/p1-beats.html` | TASK-0406, TASK-0419 |
+| 2 | Turn banner and targeting | **B · On the composer** (confirmed, see 7.1) | `round-1/p2-turn.html` | TASK-0407 |
+| 3 | Where am I | One Where panel: short at rest, the zone graph when opened. A room block after a move. | `round-1/p3-where.html` | TASK-0408 |
 | 4 | Table shelf and first scene | Shelf cards, the New table slide-out, run-throughs in their own group | `round-1/p4-shelf.html` | TASK-0410 |
 | 5 | Shell diet | **A · Icon rail**, with a one-line header and one Table menu | `round-1/p5-shell.html` | TASK-0411 |
 | 6 | Waiting made legible | The activity row, **and the variant** | `round-1/p6-waiting.html` | TASK-0412, TASK-0413 |
 | 7 | Goal, clock and endings | Scene card, public clock, marks, closing block | `round-1/p7-goal.html` | TASK-0414 to TASK-0417 |
 | 8 | Ledger for people | Accepted | `round-1/p8-ledger.html` | TASK-0418 |
-| 9 | The margin | It must fit. Short Where panel. Goal, then party. | `round-1/r2-margin.html` | TASK-0409 |
+| 9 | The margin | It must fit. Short Where panel. Goal, then party. Panels fold, and fold themselves on overflow. | `round-1/r2-margin.html` | TASK-0409 |
 
 Published copy of the option files: https://claude.ai/artifact/PBJzXhouKv5LVBi5ZCpRU8
 
@@ -33,6 +32,8 @@ Published copy of the option files: https://claude.ai/artifact/PBJzXhouKv5LVBi5Z
    sections 1, 3 and 4 of this record.
 4. **Round 2, one frame.** `round-1/r2-margin.html` shows the margin the operator chose and
    measures it. Its numbers are in section 7.1.
+5. **Rulings.** The operator answered the four questions that frame raised, on the same day.
+   They are section 7.
 
 ## 3. Rejected
 
@@ -43,7 +44,7 @@ rejected option would have kept or cost, so that a later editor does not restore
 |---|---|---|
 | P1-B, ledger gutter | P1-A | B kept roll numbers on paper. A needs the design-system change in section 5. |
 | P1-C, prose first | P1-A | C needed no design-system change. |
-| P2-A, banner and track under the header | P2-B | See 7.1: A is the only option measured to fit the margin with every panel open. This rejection may be reversed there. |
+| P2-A, banner and track under the header | P2-B | A is the only option measured to fit the margin with every panel open. The operator saw the numbers and kept B with panels that fold themselves (7.1). |
 | P5-B, no sidebar at the table | P5-A, icon rail | B gave the stream the most room. With A the bottom nav stays at 390 px. |
 | Hiding run-through seeds from players (asked on the proposal 4 page) | Grouping them | "Run-throughs in own group." |
 | A margin that scrolls | A margin that fits | "I accept but the margin must fit." |
@@ -85,7 +86,7 @@ request merges, and that pull request edits the named source.
 | B5b, materials: end caps only on room blocks and stat blocks; mottle for tight parchment blocks | The closing block is a new framed mottled-parchment block with no end caps. No rule is broken; one surface is added. | Acceptance of P7 | TASK-0417 |
 | Spec 066, MUD-UX OQ4, the TASK-0188 decision: every line gets the quiet window and a confirm | An Intent that parses whole skips both. Speech keeps both. | "Allow the variant" | TASK-0413 |
 | Trackers are DM-only | A tracker is public unless a seed or the DM hides it. | "Clock public with DM option to hide"; "Card the tracker change" | TASK-0414, TASK-0416 |
-| Spec 090 (turn order in the margin), the status strip, spec 134 (target list order) | Life words merge into the Turn order panel. The Life state panel goes. The target list groups by reach. | **Not yet explicit.** See 7.2. | TASK-0407 |
+| Spec 090 (turn order in the margin), the status strip, spec 134 (target list order) | Life words merge into the Turn order panel. The Life state panel goes. The target list groups by reach. | "Allow both" (7.2) | TASK-0407 |
 
 ## 6. Binding constraints
 
@@ -103,46 +104,42 @@ Every card in section 8 is checked against these.
 - **No raw monster HP** in any player-facing row (spec 134).
 - **No CDN.** Fonts and textures ship with the app.
 - **WCAG AA**, at 1280 px and 390 px, in light and dark.
-- **The margin fits** at 1280 by 800 in a seven-combatant fight (operator, this record).
+- **The margin fits** at 1280 by 800 in a seven-combatant fight. Party and Turn order fold
+  themselves when it would not (operator, this record).
 
-## 7. Open questions
+## 7. Rulings on the round-2 questions, and what the specs owe
 
-### For the operator
+### Ruled by the operator, 2026-12-10
 
-**7.1 Option B does not fit the margin as chosen.** Measured in `round-1/r2-margin.html`, at
-1280 by 800, round 4 of the live fight, seven combatants:
+**7.1 Option 2-B stays, and the margin folds itself.** Measured in
+`round-1/r2-margin.html`, at 1280 by 800, round 4 of the live fight, seven combatants, a
+party of three and one public clock:
 
 | Margin | Needs | Has | |
 |---|---|---|---|
 | 2-B, every panel open | 769 px | 590 px | 179 px over |
 | 2-B, Turn order folded to the current player | 606 px | 590 px | 16 px over |
 | 2-B, Turn order and Party both folded | 531 px | 590 px | fits, 59 px spare |
+| 2-B, every panel open, Where opened to the zone graph | 971 px | 590 px | 381 px over |
 | 2-A, every panel open | 531 px | 549 px | fits, 18 px spare |
 | 2-A, Open map as a full-width button on its own row | 576 px | 549 px | 27 px over |
 
-Option B fits only when Party and Turn order are both folded. Option A fits with every
-panel open. The numbers assume a party of three and one public clock. Each further public
-clock adds 54 px, which is more than option A has to spare; so the fold rule is
-needed in some state under either option. The operator rules one of:
+Each further public clock adds 54 px. The operator was shown these numbers and ruled:
+"Keep 2-B, auto-fold." Party and Turn order fold themselves when the margin would overflow.
 
-- keep B, and the margin folds Turn order and Party by itself when it would overflow; or
-- switch to A.
+**7.2 Proposal 2's amendments are allowed.** Specs 090 and 134 change as section 5 says.
+"Allow both."
 
-*Derived, not confirmed:* the "folds by itself" rule is the review's reading of "must fit"
-and "panels fold". The operator has not stated it.
+**7.3 Proposal 1's engine half is carded.** One narration paragraph for a whole monster
+round: TASK-0419. "Card it."
 
-**7.2 Proposal 2's amendments.** The operator accepted proposal 2 but did not say "allow"
-for its changes to specs 090 and 134, as was said for proposal 6. Confirm, or hold the
-ratified rule.
-
-**7.3 Proposal 1's engine half.** One narration paragraph for a whole monster round, in
-place of one per monster. Card it, or drop it. No card exists.
-
-**7.4 The Where panel's two states.** The operator accepted "zone graph in margin" and
-"use the short Where panel". This record reads them as one panel: short at rest, the graph
-when opened, and the graph large in the Open map slide-out. Confirm.
+**7.4 The Where panel is one panel with two states.** Short at rest, the zone graph when
+opened, and the graph large in the Open map slide-out. "Yes, one panel."
 
 ### For the specs
+
+- **The fold rule.** Which panel folds first. What the margin does when the player opens a
+  panel the rule folded, and when the Where panel is opened to the graph (971 px). TASK-0409.
 
 - **Marks.** Round 1 showed two marks. The TASK-0417 spec owes the full list and a frame of
   each, and says what "special ceremony" is for a critical hit.
@@ -178,6 +175,7 @@ All in RP Polish Pass (m-19), as decision-0048 (D36) rules for this round's prop
 | TASK-0416 | DM hides or shows a clock from the Table menu | TASK-0411, TASK-0414 |
 | TASK-0417 | P7 marks and closing block | TASK-0406 |
 | TASK-0418 | P8 ledger in table language | TASK-0393 |
+| TASK-0419 | P1 engine half: one narration paragraph for a whole monster round | – |
 
 **Maybes**, on the trigger register TASK-0399, each with its trigger:
 - layout customisation: pin, unpin and reorder Table-menu items, and reorder margin panels;
