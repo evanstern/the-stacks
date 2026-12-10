@@ -1,0 +1,250 @@
+diff --git a/.claude/hooks/no-shell-push-lib.mjs b/.claude/hooks/no-shell-push-lib.mjs
+index 2dc5dac..b7d79ac 100644
+--- a/.claude/hooks/no-shell-push-lib.mjs
++++ b/.claude/hooks/no-shell-push-lib.mjs
+@@ -2,6 +2,10 @@
+ // all GitHub writes go through the Paperclip GitHub connector tools, never
+ // shell `git push` or `gh` write commands. Reuses the quote-aware scanner so a
+ // `git push` inside a quoted commit message or heredoc is not a violation.
++// D35 (decision-0047): a Claude Desktop session has no Paperclip connector, so
++// `isDesktopSession`/`desktopAllows` below carve out a narrow set of shell
++// forms (own-branch push, fast-forward push, `gh pr create|edit|comment`,
++// `gh pr merge --merge`) for that case only — see desktopAllows.
+ import { scanCommand } from './shell-scan.mjs';
+ 
+ export const GUIDANCE =
+@@ -9,7 +13,9 @@ export const GUIDANCE =
+   '(push-files, create-or-update-file, delete-file, create-branch, create-pull-request, ' +
+   'update-pull-request, merge-pull-request, ...). Never shell `git push` (any form) or `gh` ' +
+   'write commands (`gh pr create|merge|edit|comment`, non-GET `gh api`). If the connector lacks ' +
+-  'access, request it via connections_search/connection_request and block on the card.';
++  'access, request it via connections_search/connection_request and block on the card. ' +
++  'D35: a Claude Desktop session (no Paperclip connector) may instead run the narrow carve-out ' +
++  'in `desktopAllows` — own-branch/fast-forward push, `gh pr create|edit|comment`, `gh pr merge --merge`.';
+ 
+ const WRAPPERS = new Set(['env', 'command', 'sudo', 'exec', 'nohup', 'time', 'nice', 'builtin']);
+ const SHELLS = new Set(['sh', 'bash', 'zsh', 'dash']);
+@@ -104,3 +110,88 @@ export function classifyCommand(command, depth = 0) {
+   }
+   return null;
+ }
++
++// --- D35 (decision-0047): Claude Desktop carve-out ------------------------
++// A desktop session has no Paperclip connector, so it may shell: push its own
++// branch (no force), fast-forward push to main, and `gh pr create|edit|comment`
++// / `gh pr merge --merge`. Never force-push, squash, rebase, or delete.
++
++/** @returns {boolean} true when running as a Claude Desktop session. */
++export function isDesktopSession(env = process.env) {
++  return env.CLAUDE_CODE_ENTRYPOINT === 'claude-desktop';
++}
++
++// Short-flag clusters (e.g. `-fu`, `-df`) that bundle a force/delete letter
++// with another boolean short flag — git push still honors the bundled form.
++const GIT_PUSH_FORCE_OR_DELETE_CLUSTER = /^-[A-Za-z]{2,}$/;
++
++function gitPushArgs(gitArgs) {
++  for (let i = 0; i < gitArgs.length; i++) {
++    const a = gitArgs[i];
++    if (GIT_OPTS_WITH_VALUE.has(a)) { i++; continue; }
++    if (a.startsWith('-')) continue;
++    return gitArgs.slice(i + 1); // a is the 'push' subcommand itself
++  }
++  return [];
++}
++
++function gitPushDesktopAllowed(gitArgs) {
++  const pushArgs = gitPushArgs(gitArgs);
++  for (const a of pushArgs) {
++    if (a === '-f' || a === '--force') return false;
++    if (a.startsWith('--force-with-lease')) return false;
++    if (a.startsWith('--force-if-includes')) return false;
++    if (a === '--mirror') return false;
++    if (a === '--all') return false;
++    if (a === '--delete' || a === '-d') return false;
++    if (a === '--prune') return false;
++    if (a === '--no-verify') return false;
++    if (GIT_PUSH_FORCE_OR_DELETE_CLUSTER.test(a) && /[fd]/.test(a.slice(1))) return false;
++    if (!a.startsWith('-')) {
++      // Positional refspec: `+ref` forces, `:ref` deletes the remote ref.
++      if (a.startsWith('+') || a.startsWith(':')) return false;
++    }
++  }
++  return true;
++}
++
++function ghPrMergeDesktopAllowed(args) {
++  if (!args.includes('--merge')) return false;
++  const DENY = new Set(['--squash', '-s', '--rebase', '-r', '--admin']);
++  for (const a of args) if (DENY.has(a)) return false;
++  return true; // --delete-branch / -d allowed: it only removes the session's own PR head branch
++}
++
++function ghDesktopAllowed(args) {
++  const pos = ghPositionals(args);
++  if (pos[0] !== 'pr') return false; // gh api, release, issue, repo, workflow, ... never allowed
++  if (pos[1] === 'create' || pos[1] === 'edit' || pos[1] === 'comment') return true;
++  if (pos[1] === 'merge') return ghPrMergeDesktopAllowed(args);
++  return false;
++}
++
++function segmentDesktopAllowed(rawTokens) {
++  const tokens = stripPrefix(rawTokens);
++  if (tokens.length === 0) return true;
++  const head = tokens[0].split('/').pop();
++  if (SHELLS.has(head) || head === 'xargs') return false; // no nested forms in the carve-out
++  if (head === 'git') return gitPushDesktopAllowed(tokens.slice(1));
++  if (head === 'gh') return ghDesktopAllowed(tokens.slice(1));
++  return false;
++}
++
++/**
++ * @returns {boolean} true only when every flagged segment of `command` falls
++ * inside the D35 desktop carve-out. Callers must also check `isDesktopSession`.
++ */
++export function desktopAllows(command) {
++  const scan = scanCommand(command);
++  if (!scan.ok) return false; // can't verify safety of an unparseable command
++  for (const segment of scan.segments) {
++    const rawTokens = segment.map((t) => t.value);
++    const hit = classifyTokens(rawTokens, 0);
++    if (!hit) continue; // not flagged by the base classifier; nothing to carve out
++    if (!segmentDesktopAllowed(rawTokens)) return false;
++  }
++  return true;
++}
+diff --git a/.claude/hooks/no-shell-push-hook.mjs b/.claude/hooks/no-shell-push-hook.mjs
+index bc0592a..7c8ed3a 100644
+--- a/.claude/hooks/no-shell-push-hook.mjs
++++ b/.claude/hooks/no-shell-push-hook.mjs
+@@ -1,7 +1,10 @@
+ // no-shell-push-hook.mjs — Claude Code PreToolUse(Bash) guard (INF-39, rule 13).
+-// Exit 2 + stderr message when the command is a shell GitHub write.
++// Exit 2 + stderr message when the command is a shell GitHub write. D35
++// (decision-0047): a Claude Desktop session is let through for the narrow
++// carve-out in `desktopAllows` (own-branch/fast-forward push, `gh pr
++// create|edit|comment`, `gh pr merge --merge`).
+ import { readFileSync } from 'node:fs';
+-import { classifyCommand, GUIDANCE } from './no-shell-push-lib.mjs';
++import { classifyCommand, GUIDANCE, isDesktopSession, desktopAllows } from './no-shell-push-lib.mjs';
+ 
+ function main() {
+   let command;
+@@ -12,7 +15,7 @@ function main() {
+   }
+   if (typeof command !== 'string') return;
+   const hit = classifyCommand(command);
+-  if (hit) {
++  if (hit && !(isDesktopSession() && desktopAllows(command))) {
+     process.stderr.write(`no-shell-push: blocked \`${hit}\`.\n${GUIDANCE}\n`);
+     process.exit(2);
+   }
+diff --git a/.claude/hooks/no-shell-push-hook.test.mjs b/.claude/hooks/no-shell-push-hook.test.mjs
+index 4a7507e..8ca1884 100644
+--- a/.claude/hooks/no-shell-push-hook.test.mjs
++++ b/.claude/hooks/no-shell-push-hook.test.mjs
+@@ -2,11 +2,19 @@ import { test } from 'node:test';
+ import assert from 'node:assert/strict';
+ import { spawnSync } from 'node:child_process';
+ import { fileURLToPath } from 'node:url';
+-import { classifyCommand } from './no-shell-push-lib.mjs';
++import { classifyCommand, isDesktopSession, desktopAllows } from './no-shell-push-lib.mjs';
+ 
+ const HOOK = fileURLToPath(new URL('./no-shell-push-hook.mjs', import.meta.url));
+-const run = (command) =>
+-  spawnSync('node', [HOOK], { input: JSON.stringify({ tool_input: { command } }), encoding: 'utf8' });
++// Tests must not inherit this process's own CLAUDE_CODE_ENTRYPOINT (it may
++// already be 'claude-desktop' when this suite runs inside a desktop session):
++// every spawn below passes an explicit env.
++const BASE_ENV = { ...process.env };
++delete BASE_ENV.CLAUDE_CODE_ENTRYPOINT;
++const NON_DESKTOP_ENV = { ...BASE_ENV };
++const DESKTOP_ENV = { ...BASE_ENV, CLAUDE_CODE_ENTRYPOINT: 'claude-desktop' };
++
++const run = (command, env = NON_DESKTOP_ENV) =>
++  spawnSync('node', [HOOK], { input: JSON.stringify({ tool_input: { command } }), encoding: 'utf8', env });
+ 
+ const BLOCKED = [
+   'git push', 'git push -u origin HEAD', 'git push --force-with-lease', 'git -C /x push origin main',
+@@ -34,5 +42,44 @@ test('hook exits 2 with connector guidance on git push', () => {
+ });
+ test('hook exits 0 on benign command and on bad stdin', () => {
+   assert.equal(run('git status').status, 0);
+-  assert.equal(spawnSync('node', [HOOK], { input: 'nope' }).status, 0);
++  assert.equal(spawnSync('node', [HOOK], { input: 'nope', env: NON_DESKTOP_ENV }).status, 0);
++});
++
++// --- D35 (decision-0047): Claude Desktop carve-out ------------------------
++
++const DESKTOP_ALLOWED = [
++  'git push -u origin task-1', 'git -C /x push origin main', 'git push', 'git push origin main',
++  'git push -n origin main',
++  'gh pr create --title x', 'gh pr edit 5', 'gh pr comment 5 -b hi',
++  'gh pr merge 5 --merge', 'gh pr merge 5 --merge --delete-branch', 'gh pr merge 5 --merge -d',
++];
++const DESKTOP_BLOCKED = [
++  'git push --force', 'git push -f', 'git push --force-with-lease', 'git push origin +main',
++  'git push origin :old', 'git push --delete origin x', 'git push --no-verify', 'git push --mirror',
++  'git push -fu origin x', 'git push -df origin x',
++  'gh pr merge 5 --squash', 'gh pr merge 5', 'gh pr merge 5 --rebase', 'gh pr merge 5 --merge --admin',
++  'gh api -X POST x', 'gh release create v1', 'gh issue comment 3',
++  'bash -c "git push"', 'echo x | xargs git push', 'git push && gh pr merge 5 --squash',
++];
++
++for (const c of DESKTOP_ALLOWED) test(`desktopAllows true: ${c}`, () => assert.equal(desktopAllows(c), true, c));
++for (const c of DESKTOP_BLOCKED) test(`desktopAllows false: ${c}`, () => assert.equal(desktopAllows(c), false, c));
++
++test('isDesktopSession', () => {
++  assert.equal(isDesktopSession({ CLAUDE_CODE_ENTRYPOINT: 'claude-desktop' }), true);
++  assert.equal(isDesktopSession({ CLAUDE_CODE_ENTRYPOINT: 'claude-code' }), false);
++  assert.equal(isDesktopSession({}), false);
++});
++
++test('hook: desktop session allows own-branch push, blocks force-push', () => {
++  const allowed = run('git push -u origin x', DESKTOP_ENV);
++  assert.equal(allowed.status, 0, allowed.stderr);
++  const forced = run('git push --force', DESKTOP_ENV);
++  assert.equal(forced.status, 2);
++  assert.match(forced.stderr, /connector tools/);
++});
++
++test('hook: non-desktop session still blocks own-branch push', () => {
++  const r = run('git push -u origin x', NON_DESKTOP_ENV);
++  assert.equal(r.status, 2);
+ });
+diff --git a/.githooks/pre-push b/.githooks/pre-push
+index feff228..2083a89 100644
+--- a/.githooks/pre-push
++++ b/.githooks/pre-push
+@@ -1,7 +1,30 @@
+ #!/bin/sh
+ # Harness-agnostic backstop for rule 13 (INF-39): agents never push from the
+-# shell; GitHub writes go through the Paperclip GitHub connector tools.
++# shell; GitHub writes go through the Paperclip GitHub connector tools. D35
++# (decision-0047): a Claude Desktop session (CLAUDE_CODE_ENTRYPOINT=claude-desktop,
++# no Paperclip connector) may push its own branch or fast-forward a remote
++# ref, but never delete a remote branch or push anything that is not a
++# fast-forward (no force-push).
+ # Installed by `pnpm env:up` (git config core.hooksPath .githooks).
++
++if [ "$CLAUDE_CODE_ENTRYPOINT" = "claude-desktop" ]; then
++  ZERO_SHA=0000000000000000000000000000000000000000
++  while read -r lref lsha rref rsha; do
++    if [ "$lsha" = "$ZERO_SHA" ]; then
++      echo "no-shell-push: D35 forbids deleting a remote branch" >&2
++      exit 1
++    fi
++    if [ "$rsha" = "$ZERO_SHA" ]; then
++      continue # new branch at the remote: nothing to fast-forward against
++    fi
++    if ! git merge-base --is-ancestor "$rsha" "$lsha"; then
++      echo "no-shell-push: D35 forbids force-push (or fetch first: remote tip not found locally)" >&2
++      exit 1
++    fi
++  done
++  exit 0
++fi
++
+ cat >&2 <<'MSG'
+ no-shell-push: blocked `git push`.
+ Rule 13 (INF-37): push and open PRs only through the Paperclip GitHub connector tools
