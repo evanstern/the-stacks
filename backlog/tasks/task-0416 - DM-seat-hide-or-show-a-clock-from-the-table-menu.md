@@ -4,6 +4,7 @@ title: 'DM seat: hide or show a clock from the table menu'
 status: To Do
 assignee: []
 created_date: '2026-12-10T07:14:00Z'
+updated_date: '2026-12-10T07:14:00Z'
 labels:
   - web
   - ws:web
@@ -11,7 +12,9 @@ labels:
   - design-round
   - ws:engine
 milestone: m-19
-dependencies: []
+dependencies:
+  - TASK-0411
+  - TASK-0414
 ordinal: 396000
 ---
 
