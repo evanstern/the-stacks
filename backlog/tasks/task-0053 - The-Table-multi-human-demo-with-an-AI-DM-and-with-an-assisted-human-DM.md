@@ -1,10 +1,12 @@
 ---
 id: TASK-0053
-title: 'The Table: multi-human demo with an AI DM and with an assisted human DM'
+title: >-
+  R3 gate: three humans play one adventure with the AI DM, then with a human DM
+  (CP-11)
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:00
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - multiplayer
   - acceptance

@@ -1,6 +1,6 @@
 ---
 id: TASK-0090
-title: 'Solo Campaign: multi-session playtest and auditor'
+title: Multi-session playtest and auditor
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:19

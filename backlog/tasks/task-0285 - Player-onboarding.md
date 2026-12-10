@@ -1,10 +1,10 @@
 ---
 id: TASK-0285
-title: Player onboarding
+title: Player onboarding and account recovery
 status: To Do
 assignee: []
 created_date: 2026-11-07 05:13
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:platform
   - replan-2026-11

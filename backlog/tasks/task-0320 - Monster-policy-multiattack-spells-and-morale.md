@@ -1,6 +1,8 @@
 ---
 id: TASK-0320
-title: 'Monster policy: multiattack, spells and morale'
+title: >-
+  Monster policy: multiattack, spells and morale, with the running-combat
+  research first
 status: To Do
 assignee: []
 created_date: '2026-11-12T18:22:00Z'

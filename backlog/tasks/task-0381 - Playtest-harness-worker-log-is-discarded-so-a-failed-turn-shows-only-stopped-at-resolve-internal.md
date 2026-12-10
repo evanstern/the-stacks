@@ -1,8 +1,6 @@
 ---
 id: TASK-0381
-title: >-
-  Playtest harness: worker log is discarded, so a failed turn shows only
-  'stopped at resolve: internal'
+title: 'Playtest harness: worker log, several human seats and per-turn combat scripts'
 status: To Do
 assignee: []
 created_date: '2026-12-08T21:51:58Z'

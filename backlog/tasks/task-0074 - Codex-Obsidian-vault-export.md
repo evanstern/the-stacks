@@ -1,6 +1,6 @@
 ---
 id: TASK-0074
-title: 'Maps and the Table View: Obsidian vault export of the codex'
+title: Obsidian vault export of the codex
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:18

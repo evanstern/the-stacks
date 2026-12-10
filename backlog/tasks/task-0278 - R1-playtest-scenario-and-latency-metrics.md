@@ -1,10 +1,10 @@
 ---
 id: TASK-0278
-title: R1 playtest scenario and latency metrics
+title: 'R1 gate: combat scenario, latency metrics and the seven exit criteria (CP-7)'
 status: To Do
 assignee: []
 created_date: '2026-11-07T05:13:00Z'
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:tooling
   - replan-2026-11

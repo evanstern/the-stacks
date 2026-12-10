@@ -1,10 +1,10 @@
 ---
 id: TASK-0086
-title: 'Memory and Pacing: milestone demo'
+title: 'R7 gate: a three-session solo run with accurate recaps'
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:19
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - memory
   - acceptance

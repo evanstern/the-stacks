@@ -1,6 +1,6 @@
 ---
 id: TASK-0263
-title: EP-6 R6 Generators
+title: 'R6 gate: a generated five-room dungeon played on the board'
 status: To Do
 assignee: []
 created_date: 2026-11-07 05:08

@@ -1,14 +1,14 @@
 ---
 id: TASK-0089
-title: 'Solo Campaign: assisted fallback when the AI is out of its depth'
+title: Assisted fallback when the AI is out of its depth
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:19'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-25 20:19
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - solo
   - dial
-  - 'ws:dm-console'
+  - ws:dm-console
 milestone: m-16
 dependencies: []
 priority: medium

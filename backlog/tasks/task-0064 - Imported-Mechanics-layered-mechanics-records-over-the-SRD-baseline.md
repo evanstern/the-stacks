@@ -1,10 +1,12 @@
 ---
 id: TASK-0064
-title: 'Imported Mechanics: layered mechanics records over the SRD baseline'
+title: >-
+  Imported mechanics from D&D Beyond exports: layered records, stat-block and
+  spell extraction, review panel
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:17
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - mechanics
   - engine

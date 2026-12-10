@@ -1,6 +1,6 @@
 ---
 id: TASK-0259
-title: EP-2 R2 Living Codex
+title: 'R2 gate: two-session solo run with the knowledge check (CP-10)'
 status: To Do
 assignee: []
 created_date: 2026-11-07 05:07

@@ -1,16 +1,16 @@
 ---
 id: TASK-0062
-title: 'The Codex: encounter builder agent'
+title: Encounter builder agent
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:16'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:16
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - codex
   - ai
   - agent
   - engine
-  - 'ws:generators'
+  - ws:generators
 milestone: m-15
 dependencies:
   - TASK-0061

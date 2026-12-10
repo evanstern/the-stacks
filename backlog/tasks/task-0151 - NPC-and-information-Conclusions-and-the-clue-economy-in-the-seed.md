@@ -1,15 +1,15 @@
 ---
 id: TASK-0151
-title: 'NPC and information: Conclusions and the clue economy in the seed'
+title: Conclusions and the clue economy in the seed
 status: To Do
 assignee: []
-created_date: '2026-10-27 03:59'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-27 03:59
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - dm
   - npc
   - rules-gate
-  - 'ws:notebook'
+  - ws:notebook
 milestone: m-15
 dependencies:
   - TASK-0148

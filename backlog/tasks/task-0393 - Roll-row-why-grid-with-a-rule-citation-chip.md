@@ -1,6 +1,8 @@
 ---
 id: TASK-0393
-title: Roll row why grid with a rule citation chip
+title: >-
+  Roll rows v2: why grid with a rule citation, rendered from Intent facts by one
+  shared renderer
 status: To Do
 assignee: []
 created_date: '2026-12-09T23:20:00Z'

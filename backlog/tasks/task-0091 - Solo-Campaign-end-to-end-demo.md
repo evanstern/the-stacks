@@ -1,10 +1,10 @@
 ---
 id: TASK-0091
-title: 'Solo Campaign: end-to-end demo'
+title: 'R8 gate: a stranger self-hosts and plays a solo campaign end to end (CP-16)'
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:19
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - solo
   - acceptance

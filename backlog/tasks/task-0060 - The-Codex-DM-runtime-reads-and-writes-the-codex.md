@@ -1,10 +1,10 @@
 ---
 id: TASK-0060
-title: 'The Codex: DM runtime reads and writes the codex'
+title: DM runtime reads and writes the codex
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:16
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - codex
   - dm

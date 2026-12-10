@@ -1,6 +1,6 @@
 ---
 id: TASK-0056
-title: 'The Codex: content contracts for NPC, PC, location, encounter and item'
+title: Content contracts for NPC, PC, location, encounter and item
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:13

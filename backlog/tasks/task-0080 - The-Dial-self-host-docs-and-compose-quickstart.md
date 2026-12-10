@@ -1,10 +1,12 @@
 ---
 id: TASK-0080
-title: 'The Dial: self-host docs and compose quickstart'
+title: >-
+  Self-host docs and compose quickstart, with a database that migrates on first
+  up
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:18
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - release
   - docs

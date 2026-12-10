@@ -1,10 +1,12 @@
 ---
 id: TASK-0178
-title: Returning the DM seat to the AI DM settles pending ai:dm proposals
+title: >-
+  DM seat handover: settle pending ai:dm proposals on return, and seat an absent
+  account
 status: To Do
 assignee: []
 created_date: 2026-10-29 05:09
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - play-route
   - proposal-gate

@@ -1,6 +1,8 @@
 ---
 id: TASK-0392
-title: Structured table and stat-block rendering of passage text
+title: >-
+  Structured table and stat-block rendering of passage text, with the SRD Cover
+  table fixed
 status: To Do
 assignee: []
 created_date: '2026-12-09T23:20:00Z'

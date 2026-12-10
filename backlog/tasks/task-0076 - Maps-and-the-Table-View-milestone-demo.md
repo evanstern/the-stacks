@@ -1,6 +1,6 @@
 ---
 id: TASK-0076
-title: 'Maps and the Table View: milestone demo'
+title: 'R5 gate: the cave fight on the board and in text at once'
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:18

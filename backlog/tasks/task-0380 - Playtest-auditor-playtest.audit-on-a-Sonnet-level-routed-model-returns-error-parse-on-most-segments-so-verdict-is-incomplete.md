@@ -1,8 +1,6 @@
 ---
 id: TASK-0380
-title: >-
-  Playtest auditor (playtest.audit on a Sonnet-level routed model) returns
-  'error: parse' on most segments, so verdict is incomplete
+title: 'Playtest auditor: structured output and a correct dice-lines check'
 status: To Do
 assignee: []
 created_date: '2026-12-08T21:51:52Z'

@@ -1,14 +1,14 @@
 ---
 id: TASK-0059
-title: 'The Codex: codex browser UI'
+title: Codex browser UI
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:16'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:16
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - codex
   - ui
-  - 'ws:notebook'
+  - ws:notebook
 milestone: m-13
 dependencies:
   - TASK-0057

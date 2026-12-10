@@ -1,6 +1,6 @@
 ---
 id: TASK-0063
-title: 'The Codex: milestone demo'
+title: 'R4 gate: a co-authored adventure played by the AI DM (CP-12, MVP complete)'
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:16

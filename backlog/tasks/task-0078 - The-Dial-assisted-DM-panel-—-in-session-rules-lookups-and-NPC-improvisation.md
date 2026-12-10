@@ -1,6 +1,6 @@
 ---
 id: TASK-0078
-title: 'The Dial: assisted-DM panel — in-session rules lookups and NPC improvisation'
+title: Assisted-DM panel — in-session rules lookups and NPC improvisation
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:18

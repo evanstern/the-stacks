@@ -1,13 +1,13 @@
 ---
 id: TASK-0375
 title: >-
-  Spec 135 T008b: opportunity-attack offer hook (engine emits the offer per
-  decision-0044)
+  Spec 135 T008b: opportunity-attack offer hook, including Unarmed Strike for
+  weaponless creatures
 status: To Do
 assignee:
   - '@rules-engine-engineer'
 created_date: '2026-11-29T23:57:44Z'
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - ws:engine
   - replan-2026-11

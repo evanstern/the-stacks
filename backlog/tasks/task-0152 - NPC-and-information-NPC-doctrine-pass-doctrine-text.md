@@ -1,6 +1,6 @@
 ---
 id: TASK-0152
-title: 'NPC and information: NPC doctrine pass (doctrine text)'
+title: NPC doctrine pass (doctrine text)
 status: To Do
 assignee: []
 created_date: 2026-10-27 03:59

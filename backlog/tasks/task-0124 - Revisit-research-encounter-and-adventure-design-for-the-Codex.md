@@ -1,10 +1,10 @@
 ---
 id: TASK-0124
-title: 'Revisit: research encounter and adventure design for the Codex'
+title: 'Research: encounter, adventure, reward and house-rule design'
 status: To Do
 assignee: []
 created_date: 2026-10-27 02:06
-updated_date: '2026-12-10T05:01:00Z'
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - research
   - dm

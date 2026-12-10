@@ -1,15 +1,15 @@
 ---
 id: TASK-0058
-title: 'The Codex: PC sheets over the 5e engine'
+title: PC sheets over the 5e engine
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:16'
-updated_date: '2026-11-07 05:24'
+created_date: 2026-10-25 20:16
+updated_date: '2026-12-10T05:02:00Z'
 labels:
   - codex
   - engine
   - ui
-  - 'ws:codex'
+  - ws:codex
 milestone: m-11
 dependencies:
   - TASK-0057

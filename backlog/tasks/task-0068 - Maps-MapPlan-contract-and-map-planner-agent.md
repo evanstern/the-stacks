@@ -1,6 +1,6 @@
 ---
 id: TASK-0068
-title: 'Maps and the Table View: MapPlan contract and map-planner agent'
+title: MapPlan contract and map-planner agent
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:18

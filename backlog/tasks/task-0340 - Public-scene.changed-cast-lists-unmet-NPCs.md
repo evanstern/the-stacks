@@ -1,6 +1,8 @@
 ---
 id: TASK-0340
-title: Public scene.changed cast lists unmet NPCs
+title: >-
+  Unmet and fogged actors: close the remaining leaks (cast list, chronicle,
+  companion transcripts, portrayal text, fogged placement)
 status: To Do
 assignee: []
 created_date: '2026-11-14T05:10:00Z'

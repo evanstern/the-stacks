@@ -1,6 +1,6 @@
 ---
 id: TASK-0077
-title: 'The Dial: per-kind autonomy policy settings'
+title: Per-kind autonomy policy settings
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:18

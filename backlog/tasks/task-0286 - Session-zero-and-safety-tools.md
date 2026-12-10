@@ -1,6 +1,6 @@
 ---
 id: TASK-0286
-title: Session zero and safety tools
+title: Session zero and safety tools, with the table-contract research first
 status: To Do
 assignee: []
 created_date: 2026-11-07 05:13

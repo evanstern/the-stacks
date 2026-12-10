@@ -1,6 +1,6 @@
 ---
 id: TASK-0083
-title: 'Memory and Pacing: campaign memory projections'
+title: Campaign memory projections
 status: To Do
 assignee: []
 created_date: 2026-10-25 20:18
