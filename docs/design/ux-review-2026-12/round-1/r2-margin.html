@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="kit.css">
 <link rel="stylesheet" href="proposed.css">
 <style>
-.fold>summary{list-style:none;cursor:pointer;display:grid;gap:4px}
+.fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
 .fold>summary::-webkit-details-marker{display:none}
 .fold>summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .fold .section-heading{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700}
@@ -18,7 +18,8 @@
 .fold[open]>summary{margin-bottom:6px}
 .fold[open] .sum{display:none}
 .fold .sum{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;white-space:nowrap}
-.fold .sum .cur{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.fold .sum .cur{font-weight:700;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fold .sum .lw{flex:none}
 .fold .sum .lw{font:11.5px/1.5 var(--font-mono);color:var(--muted-foreground)}
 .pc1{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:2px 0;font-size:13px}
 .pc1 b{font-weight:600}.pc1 span{font:11.5px/1.4 var(--font-mono);color:var(--muted-foreground);white-space:nowrap}
@@ -27,9 +28,9 @@
 .wsum .zchips button{all:unset;box-sizing:border-box;cursor:pointer;padding:2px 8px;border:1px solid var(--stone-frame);border-radius:999px;font-size:12px}
 .wsum .zchips button:hover{background:color-mix(in srgb,var(--stone-ink) 12%,transparent)}
 .wsum .lbl{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted-foreground)}
-.maplink{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:2px}
-.maplink .ico{width:14px;height:14px}
-.maplink:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.frame .maplink{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.frame .maplink .ico{width:14px;height:14px}
+.frame .maplink:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
 .openmap{margin-top:8px;padding-top:8px;border-top:1px solid var(--stone-frame)}
 .openmap .btn{width:100%;justify-content:center}
 table.meas{border-collapse:collapse;font-size:14px;margin-top:10px}
@@ -68,13 +69,15 @@ table.meas td.n{font-family:var(--font-mono);font-size:13px}
         <tr><td>2-B, turn order and party folded, Open map on its own row</td><td class="n" data-m="brow-s">–</td><td class="n" data-m="brow-c">–</td><td data-m="brow-v"></td></tr>
       </tbody>
     </table>
-    <p class="small">Pixels. Fight state: round 4 of the live table, rows 126–133. Who stands where is illustrative.</p>
+    <p class="small">Pixels. Fight state: round 4 of the live table, rows 126–133. Who stands where is illustrative. The numbers assume a party of three and one public clock. Each further public clock adds 54 px, which is more than option 2-A has to spare.</p>
   </section>
 
   <section class="ask">
     <h2>Asked of you</h2>
     <ol>
-      <li>Keep 2-B and let the turn order fold itself when the margin would overflow, or switch to 2-A with every panel open.</li>
+      <li>Keep 2-B and let Party and Turn order fold themselves when the margin would overflow, or switch to 2-A with every panel open.</li>
+      <li>Proposal 2 changes specs 090 and 134. Say "allow", as you did for proposal 6, or hold the ratified rule.</li>
+      <li>Proposal 1's engine half, one narration paragraph for a whole monster round: card it, or drop it.</li>
       <li>Confirm that the zone graph is the Where panel's opened state, and the short panel is its resting state.</li>
     </ol>
   </section>

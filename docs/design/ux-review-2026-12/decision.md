@@ -36,17 +36,16 @@ Published copy of the option files: https://claude.ai/artifact/PBJzXhouKv5LVBi5Z
 
 ## 3. Rejected
 
-The operator gave no reasons for these. Where the review recommended the rejected option,
-this record says so, so that a later editor does not restore it.
+The operator gave no reasons for the option choices. The note column says what each
+rejected option would have kept or cost, so that a later editor does not restore it unaware.
 
 | Rejected | In favour of | Note |
 |---|---|---|
-| P1-B, ledger gutter | P1-A | The review recommended B. The operator chose A and its design-system change. |
+| P1-B, ledger gutter | P1-A | B kept roll numbers on paper. A needs the design-system change in section 5. |
 | P1-C, prose first | P1-A | C needed no design-system change. |
-| P2-A, banner and track under the header | P2-B | The review recommended A. See 7.1: A is the only option measured to fit the margin with every panel open. |
-| P5-B, no sidebar at the table | P5-A, icon rail | The review recommended B. The bottom nav stays at 390 px. |
-| Hiding run-through seeds from players | Grouping them | "Run-throughs in own group." |
-| Clocks that stay DM-only | Public clocks | "Clock public with DM option to hide." |
+| P2-A, banner and track under the header | P2-B | See 7.1: A is the only option measured to fit the margin with every panel open. This rejection may be reversed there. |
+| P5-B, no sidebar at the table | P5-A, icon rail | B gave the stream the most room. With A the bottom nav stays at 390 px. |
+| Hiding run-through seeds from players (asked on the proposal 4 page) | Grouping them | "Run-throughs in own group." |
 | A margin that scrolls | A margin that fits | "I accept but the margin must fit." |
 | Open map as a chip in the move row | A control that looks different | "Very hard to distinguish from the location chips." |
 
@@ -115,14 +114,16 @@ Every card in section 8 is checked against these.
 
 | Margin | Needs | Has | |
 |---|---|---|---|
-| 2-B, every panel open | 767 px | 590 px | 177 px over |
-| 2-B, Turn order folded to the current player | 604 px | 590 px | 14 px over |
-| 2-B, Turn order and Party both folded | 530 px | 590 px | fits, 60 px spare |
-| 2-A, every panel open | 529 px | 549 px | fits, 20 px spare |
+| 2-B, every panel open | 769 px | 590 px | 179 px over |
+| 2-B, Turn order folded to the current player | 606 px | 590 px | 16 px over |
+| 2-B, Turn order and Party both folded | 531 px | 590 px | fits, 59 px spare |
+| 2-A, every panel open | 531 px | 549 px | fits, 18 px spare |
 | 2-A, Open map as a full-width button on its own row | 576 px | 549 px | 27 px over |
 
 Option B fits only when Party and Turn order are both folded. Option A fits with every
-panel open. The operator rules one of:
+panel open. The numbers assume a party of three and one public clock. Each further public
+clock adds 54 px, which is more than option A has to spare; so the fold rule is
+needed in some state under either option. The operator rules one of:
 
 - keep B, and the margin folds Turn order and Party by itself when it would overflow; or
 - switch to A.
@@ -151,7 +152,11 @@ when opened, and the graph large in the Open map slide-out. Confirm.
 - **The composer fold.** Asked for; not shown in any frame.
 - **Shelf data.** The list route returns title, role and date. TASK-0410 adds fields or
   waits on TASK-0279.
-- **Seeds.** With public as the default, each seed must mark its secret clocks hidden.
+- **Clock default.** Round 1 drew a clock as public only where the seed or the DM says so.
+  The operator's words, "public with DM option to hide", read as public unless hidden.
+  TASK-0414 takes the operator's words, and checks every seed for a secret clock.
+- **Whole Intents.** The variant frame showed a clicked move only. The TASK-0413 spec says
+  whether a typed attack or a spell also skips the confirm.
 - **Fold state.** Where it is stored, and whether it follows the player across devices.
 
 ## 8. Cards
