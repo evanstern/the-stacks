@@ -1,5 +1,5 @@
 diff --git a/.claude/hooks/no-shell-push-lib.mjs b/.claude/hooks/no-shell-push-lib.mjs
-index 2dc5dac..b7d79ac 100644
+index 2dc5dac..52d5f9f 100644
 --- a/.claude/hooks/no-shell-push-lib.mjs
 +++ b/.claude/hooks/no-shell-push-lib.mjs
 @@ -2,6 +2,10 @@
@@ -24,7 +24,7 @@ index 2dc5dac..b7d79ac 100644
  
  const WRAPPERS = new Set(['env', 'command', 'sudo', 'exec', 'nohup', 'time', 'nice', 'builtin']);
  const SHELLS = new Set(['sh', 'bash', 'zsh', 'dash']);
-@@ -104,3 +110,88 @@ export function classifyCommand(command, depth = 0) {
+@@ -104,3 +110,103 @@ export function classifyCommand(command, depth = 0) {
    }
    return null;
  }
@@ -43,6 +43,26 @@ index 2dc5dac..b7d79ac 100644
 +// with another boolean short flag — git push still honors the bundled form.
 +const GIT_PUSH_FORCE_OR_DELETE_CLUSTER = /^-[A-Za-z]{2,}$/;
 +
++// Long options git push's parse-options rejects without force/delete/prune.
++// git's option parser accepts any UNAMBIGUOUS PREFIX of a long option (see
++// gitcli(7)), so `--forc`, `--no-veri`, `--del`, `--mir` all work exactly
++// like the full spelling — a denylist of exact strings misses those and lets
++// an abbreviated `--force`/`--no-verify` slip past both this hook and the
++// pre-push backstop. isDeniedLongOptPrefix below denies any `--name` (>= 4
++// chars, i.e. at least `--xx`) that is itself a prefix of one of these,
++// matching on the option name only (an `=value` suffix is stripped first).
++// An ambiguous prefix (one that is a prefix of more than one entry) is
++// denied too — failing closed on ambiguity is intentional, not a bug.
++const GIT_PUSH_DENIED_LONG_OPTS = [
++  '--force', '--force-with-lease', '--force-if-includes',
++  '--mirror', '--all', '--delete', '--prune', '--no-verify',
++];
++
++function isDeniedLongOptPrefix(name) {
++  if (name.length < 4) return false; // shorter than the minimal `--xx`
++  return GIT_PUSH_DENIED_LONG_OPTS.some((opt) => opt.startsWith(name));
++}
++
 +function gitPushArgs(gitArgs) {
 +  for (let i = 0; i < gitArgs.length; i++) {
 +    const a = gitArgs[i];
@@ -56,16 +76,11 @@ index 2dc5dac..b7d79ac 100644
 +function gitPushDesktopAllowed(gitArgs) {
 +  const pushArgs = gitPushArgs(gitArgs);
 +  for (const a of pushArgs) {
-+    if (a === '-f' || a === '--force') return false;
-+    if (a.startsWith('--force-with-lease')) return false;
-+    if (a.startsWith('--force-if-includes')) return false;
-+    if (a === '--mirror') return false;
-+    if (a === '--all') return false;
-+    if (a === '--delete' || a === '-d') return false;
-+    if (a === '--prune') return false;
-+    if (a === '--no-verify') return false;
++    if (a === '-f' || a === '-d') return false;
 +    if (GIT_PUSH_FORCE_OR_DELETE_CLUSTER.test(a) && /[fd]/.test(a.slice(1))) return false;
-+    if (!a.startsWith('-')) {
++    if (a.startsWith('--')) {
++      if (isDeniedLongOptPrefix(a.split('=')[0])) return false;
++    } else if (!a.startsWith('-')) {
 +      // Positional refspec: `+ref` forces, `:ref` deletes the remote ref.
 +      if (a.startsWith('+') || a.startsWith(':')) return false;
 +    }
@@ -140,7 +155,7 @@ index bc0592a..7c8ed3a 100644
      process.exit(2);
    }
 diff --git a/.claude/hooks/no-shell-push-hook.test.mjs b/.claude/hooks/no-shell-push-hook.test.mjs
-index 4a7507e..8ca1884 100644
+index 4a7507e..6407576 100644
 --- a/.claude/hooks/no-shell-push-hook.test.mjs
 +++ b/.claude/hooks/no-shell-push-hook.test.mjs
 @@ -2,11 +2,19 @@ import { test } from 'node:test';
@@ -166,7 +181,7 @@ index 4a7507e..8ca1884 100644
  
  const BLOCKED = [
    'git push', 'git push -u origin HEAD', 'git push --force-with-lease', 'git -C /x push origin main',
-@@ -34,5 +42,44 @@ test('hook exits 2 with connector guidance on git push', () => {
+@@ -34,5 +42,47 @@ test('hook exits 2 with connector guidance on git push', () => {
  });
  test('hook exits 0 on benign command and on bad stdin', () => {
    assert.equal(run('git status').status, 0);
@@ -178,7 +193,7 @@ index 4a7507e..8ca1884 100644
 +
 +const DESKTOP_ALLOWED = [
 +  'git push -u origin task-1', 'git -C /x push origin main', 'git push', 'git push origin main',
-+  'git push -n origin main',
++  'git push -n origin main', 'git push --follow-tags origin x', 'git push --set-upstream origin x',
 +  'gh pr create --title x', 'gh pr edit 5', 'gh pr comment 5 -b hi',
 +  'gh pr merge 5 --merge', 'gh pr merge 5 --merge --delete-branch', 'gh pr merge 5 --merge -d',
 +];
@@ -186,6 +201,9 @@ index 4a7507e..8ca1884 100644
 +  'git push --force', 'git push -f', 'git push --force-with-lease', 'git push origin +main',
 +  'git push origin :old', 'git push --delete origin x', 'git push --no-verify', 'git push --mirror',
 +  'git push -fu origin x', 'git push -df origin x',
++  // Abbreviated long options: git's parse-options accepts any unambiguous
++  // prefix of a long option, so these are equivalent to the full spelling.
++  'git push --forc origin x', 'git push --no-veri origin x', 'git push --del origin x', 'git push --mir',
 +  'gh pr merge 5 --squash', 'gh pr merge 5', 'gh pr merge 5 --rebase', 'gh pr merge 5 --merge --admin',
 +  'gh api -X POST x', 'gh release create v1', 'gh issue comment 3',
 +  'bash -c "git push"', 'echo x | xargs git push', 'git push && gh pr merge 5 --squash',
