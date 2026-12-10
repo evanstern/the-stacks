@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Stacks UX review, round 1</title>
+<meta name="claude:search" content="Round 1 of a UI and UX review of the-stacks, a web app for playing tabletop RPG scenes with an AI dungeon master. Eight proposals, each an HTML prototype beside today's table, with a thesis, a risk and what is asked of the operator. Parchment and stone materials, light and dark.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+.plist{display:grid;gap:0;border-top:2px solid var(--rubric);list-style:none;margin:0;padding:0}
+.plist li{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,2fr) minmax(0,1fr);gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--border);align-items:baseline}
+.plist .n{font:600 26px/1 var(--font-serif);color:var(--rubric)}
+.plist h3{margin:0;font:600 20px/1.25 var(--font-serif)}
+.plist h3 a{color:var(--foreground);text-decoration-color:var(--frame);text-underline-offset:3px}
+.plist p{margin:0;font-size:15px;line-height:1.5}
+.plist .meta{font-size:13.5px;color:var(--muted-foreground);line-height:1.5}
+.plist .meta b{color:var(--rubric);font-weight:600}
+@media (max-width:860px){.plist li{grid-template-columns:36px minmax(0,1fr)}.plist li>:nth-child(n+3){grid-column:2}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px 32px}
+.how p{margin:0;font-size:15px}
+.how h3{margin:0 0 3px;font:600 16px/1.3 var(--font-sans)}
+</style>
+</head>
+<body class="doc">
+<main class="doc-main">
+  <div class="lede">
+    <p class="count">TASK-0397 · design round 1 · 10 December 2026</p>
+    <h1>Eight proposals for the table</h1>
+    <p class="thesis">I played one scene of The Bell at Greyhollow Ford on the dev deploy, start to the end of a fight, and logged what got in the way. Each proposal below is a prototype built from that table's own words and numbers, shown beside the table as it is today.</p>
+  </div>
+
+  <section>
+    <h2>The proposals</h2>
+    <ol class="plist">
+      <li><span class="n">1</span><h3><a href="p1-beats.html">Beats, not rows</a></h3><p>A turn is one unit: who did what, what the dice said, what changed, then the prose. One check writes seven rows today.</p><p class="meta">Three options. Extends roll rows; <b>amends</b> how the State line shows.</p></li>
+      <li><span class="n">2</span><h3><a href="p2-turn.html">Turn banner and targeting</a></h3><p>One banner for round, turn, pips and your vitals. A track that marks the dead. A target list that leads with foes in reach.</p><p class="meta">Two options. <b>Amends</b> turn-order placement, the status strip and target order.</p></li>
+      <li><span class="n">3</span><h3><a href="p3-where.html">Where am I</a></h3><p>The row of zone names becomes a small graph: who is where, you are here, click to draft a move.</p><p class="meta">One direction. Extends zone chips.</p></li>
+      <li><span class="n">4</span><h3><a href="p4-shelf.html">Table shelf and first scene</a></h3><p>Table cards that say what each table is and whether it waits on you. One slide-out to make a table and start its scene.</p><p class="meta">One direction. New surface.</p></li>
+      <li><span class="n">5</span><h3><a href="p5-shell.html">Shell diet</a></h3><p>At the table the sidebar becomes a rail or goes away. The header is one line and the title never truncates.</p><p class="meta">Two options. Amends nothing ratified.</p></li>
+      <li><span class="n">6</span><h3><a href="p6-waiting.html">Waiting made legible</a></h3><p>One activity row says what the DM is doing. Facts land where they stay; prose streams into its final block.</p><p class="meta">One direction, one variant. The variant <b>amends</b> the quiet window and confirm.</p></li>
+      <li><span class="n">7</span><h3><a href="p7-goal.html">Goal, clock and endings</a></h3><p>The goal and a public clock in the margin. A mark for a crit and a kill. A closing block when the fight ends.</p><p class="meta">One direction. The public clock is new.</p></li>
+      <li><span class="n">8</span><h3><a href="p8-ledger.html">Ledger for people</a></h3><p>The Ledger panel lists rolls and changes in table language, filtered by who and what.</p><p class="meta">One direction. Extends TASK-0393.</p></li>
+      <li><span class="n">+</span><h3><a href="margin.html">The margin, combined</a></h3><p>Proposals 2, 3 and 7 all claim the same 240 px column. One frame shows them together.</p><p class="meta">A check, not a proposal.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>After your selection</h2>
+    <ol class="plist">
+      <li><span class="n">→</span><h3><a href="r2-margin.html">The chosen margin</a></h3><p>You chose the banner on the composer and ruled that the margin must fit. This frame shows that margin with folding panels, and measures it. Option B fits only with Party and Turn order both folded. You kept it, with panels that fold themselves.</p><p class="meta">Round 2, one frame. Four questions asked and ruled, 2026-12-10.</p></li>
+    </ol>
+    <p class="small" style="margin-top:10px">Your selection is recorded in <code>docs/design/ux-review-2026-12/decision.md</code>. The cards are TASK-0406 to TASK-0419.</p>
+  </section>
+
+  <section>
+    <h2>How to read a page</h2>
+    <div class="how">
+      <div><h3>The stage</h3><p>Switch between Today and each option. Switch the state. Switch between Desktop 1280 and Phone 390; the phone view puts every option side by side. Light and Dark are at the top right.</p></div>
+      <div><h3>The copy is real</h3><p>Every line in a frame comes from the live table or a fixture. Where a frame shows something the table did not, such as who stands in which zone, the page says so.</p></div>
+      <div><h3>Extends or amends</h3><p>A proposal that changes something you already ratified says which rule, and shows the evidence. Those are yours to allow or hold.</p></div>
+      <div><h3>The system</h3><p>All frames use the B5b tokens and materials as built. Two changes to the system are asked for: numbers on stone inside a beat (P1-A), and a framed closing block (P7).</p></div>
+    </div>
+  </section>
+
+  <section class="ask">
+    <h2>Asked of you</h2>
+    <ol>
+      <li>For each of the eight: accept, reject or change.</li>
+      <li>For 1, 2 and 5: which option.</li>
+      <li>For the amendments in 2 and 6: allow, or hold the ratified rule.</li>
+      <li>For the three that reach past the web app: card the engine half or not. They are one paragraph per monster round (1), skipping the confirm on a whole Intent (6), and a public clock (7).</li>
+    </ol>
+    <p class="small" style="margin-top:12px">Findings, evidence and screenshots: <code>docs/design/ux-review-2026-12/</code> on branch <code>task-0397-ux-design-round</code>.</p>
+  </section>
+</main>
+<script src="kit.js"></script>
+</body>
+</html>

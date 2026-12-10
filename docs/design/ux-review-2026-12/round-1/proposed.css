@@ -1,0 +1,72 @@
+/*
+ * TASK-0397 round 1 — pieces proposed in this round that more than one page shows.
+ * P2: turn banner, initiative track, merged turn-order panel, grouped target list.
+ * P3: zone graph. P7: scene card. Each proposal page says which of these it asks for.
+ */
+.res{white-space:nowrap;font-weight:600}
+.res.hit{color:var(--ok)}.res.miss{color:var(--muted-foreground)}.res.cost{color:var(--proc)}.res.refused{color:var(--destructive)}
+.num{font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+
+/* P2 turn banner (paper, as B5b assigns it) */
+.banner{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:7px 24px;font-size:13.5px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--card) 82%,transparent)}
+.banner .rnd{font-family:var(--font-mono);font-size:12.5px;color:var(--muted-foreground)}
+.banner .turn{font-weight:700}
+.banner .turn.you{color:var(--primary)}
+.banner .pips{display:flex;gap:12px}
+.banner .me{font-family:var(--font-mono);font-size:12.5px;margin-left:auto}
+.banner .btn{min-height:28px}
+[data-w="390"] .banner{padding:6px 12px;gap:4px 10px}
+.dock .banner{border-bottom:0;border-top:0}
+/* P2-A initiative track */
+.track{display:flex;gap:6px;align-items:center;padding:6px 24px 8px;overflow-x:auto;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--card) 82%,transparent);scrollbar-width:none;list-style:none;margin:0}
+[data-w="390"] .track{padding:5px 12px 7px}
+.track li{flex:none;display:inline-flex;align-items:baseline;gap:5px;padding:2px 9px;border:1px solid var(--border);border-radius:999px;font-size:12.5px;background:var(--card);white-space:nowrap}
+.track li.act{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary);font-weight:700}
+.track li.done{color:var(--muted-foreground)}
+.track li.dead{text-decoration:line-through;color:var(--muted-foreground);background:transparent;border-style:dashed}
+.track li small{font-size:10.5px;text-decoration:none;display:inline-block}
+.track li.foe{border-color:var(--entity-monster)}
+.track li.act.foe{background:var(--entity-monster);border-color:var(--entity-monster)}
+/* P2-B merged turn order: order, life word and next mark in one stone panel */
+.ord2{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.ord2 li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:6px;align-items:baseline;padding:2px 4px;border-radius:3px}
+.ord2 li.act{background:var(--primary);color:var(--primary-foreground);font-weight:700}
+.ord2 li.dead .nm{text-decoration:line-through}
+.ord2 li.dead{color:var(--muted-foreground)}
+.ord2 .mk{font-size:11px;text-align:center}
+.ord2 .lw{font:11.5px/1.4 var(--font-mono)}
+.ord2 li.act .lw{color:inherit}
+.ord2 .foe .nm::before{content:"◆ ";font-size:8px;vertical-align:2px;color:var(--entity-monster)}
+.ord2 li.act.foe .nm::before{color:inherit}
+/* P2 grouped target list: an autocomplete dropdown above the composer, never a modal */
+.tlist{position:absolute;left:290px;bottom:74px;width:400px;max-height:420px;overflow:auto;background:var(--popover);border:1px solid var(--input);border-radius:6px;box-shadow:var(--lift);padding:4px 0;z-index:3;font-size:13px}
+[data-w="390"] .tlist{left:12px;right:12px;width:auto;bottom:118px;max-height:330px}
+.tlist .gh{padding:6px 12px 2px;font-size:12px;font-weight:700;color:var(--muted-foreground)}
+.tlist [role=option]{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:5px 12px;align-items:baseline}
+.tlist [role=option][aria-selected=true]{background:var(--accent)}
+.tlist [role=option] .bd{font:11.5px/1.4 var(--font-mono);color:var(--muted-foreground)}
+.tlist [role=option] .hw{font:11.5px/1.4 var(--font-mono)}
+.tlist .off{color:var(--muted-foreground)}
+.tlist .flat [role=option]{grid-template-columns:minmax(0,1fr)}
+/* P3 zone graph (stone: live state) */
+.zg{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:12.5px}
+.zg li{display:grid;grid-template-columns:var(--ind,0px) minmax(0,1fr);align-items:start}
+.zg .elbow{color:color-mix(in srgb,currentColor 62%,transparent);font-family:var(--font-mono);font-size:12px;line-height:1.7;white-space:pre}
+.zg button{all:unset;box-sizing:border-box;display:block;width:100%;padding:3px 7px;border:1px solid transparent;border-radius:4px;cursor:pointer}
+.zg button:hover,.zg button:focus-visible{border-color:var(--stone-frame);background:var(--c1)}
+.zg button:focus-visible{outline:3px solid var(--ring);outline-offset:1px}
+.zg .here>button{border-color:var(--primary);background:var(--c1)}
+.zg .zn{font-weight:600}
+.zg .here .zn::after{content:" ⌖ you are here";font-weight:600;font-size:11px;color:var(--primary)}
+.zg .who{display:block;font-size:11.5px;color:var(--muted-foreground)}
+.zg .step{font:11px/1.4 var(--font-mono);color:var(--muted-foreground);float:right}
+.zg .unseen{padding:1px 7px;font-size:11.5px;color:var(--muted-foreground);font-style:italic}
+.zg.big{font-size:14px;gap:4px}.zg.big .who{font-size:13px}
+/* P7 scene card: the goal is words (parchment); the clock is live state (stone) */
+.scard{padding:10px 12px}
+.scard .goal{font:400 13.5px/1.5 var(--font-serif);margin:0}
+.clock{margin-top:8px;padding:6px 8px;display:grid;gap:3px;font-size:12px}
+.clock .segs{display:flex;gap:3px;align-items:center}
+.clock .segs i{width:16px;height:8px;border:1.5px solid var(--stone-cap);border-radius:2px;display:block}
+.clock .segs i.on{background:var(--rubric);border-color:var(--rubric)}
+.clock .segs span{font:11.5px/1 var(--font-mono);margin-left:6px}

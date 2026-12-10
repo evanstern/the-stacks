@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waiting made legible</title>
+<meta name="claude:search" content="Proposal 6 of the-stacks UX review, round 1. One activity row that shows what an AI dungeon master is doing while a tabletop RPG player waits: reading, ruling, rolling, narrating. Step through six wait states and compare with today, at desktop and phone widths.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+.wait{padding:4px 16px 0 76px;font-size:13px;color:var(--muted-foreground);display:flex;gap:10px;align-items:center}
+[data-w="390"] .wait{padding-left:12px}
+.bar{width:90px;height:4px;border-radius:2px;background:var(--muted);overflow:hidden;flex:none}
+.bar i{display:block;height:100%;background:var(--primary)}
+.confirm .acts,.act .acts{display:flex;gap:8px;margin-top:6px}
+.rollq{display:flex;gap:10px;align-items:center;font-size:13.5px}
+/* proposed: one activity row at the tail of the stream */
+.act{position:sticky;bottom:0;border:1px solid var(--input);border-radius:6px;background:var(--card);padding:9px 12px;display:grid;gap:7px;box-shadow:0 -6px 12px -8px var(--shadow)}
+.steps{display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;margin:0;padding:0;font-size:12.5px;color:var(--muted-foreground)}
+.steps li.now{color:var(--primary);font-weight:700}
+.steps li.skip{text-decoration:line-through}
+.act .msg{font-size:14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.act .tag{font-size:11.5px;border:1px solid var(--border);border-radius:3px;padding:0 5px}
+.narr.live::after{content:"▍";font-style:normal;color:var(--muted-foreground);margin-left:2px}
+.variant{font-size:12px;font-weight:700;color:var(--rubric);border:1px solid var(--rubric);border-radius:3px;padding:1px 6px;width:max-content}
+</style>
+</head>
+<body class="doc">
+<main class="doc-main">
+  <div class="lede">
+    <p class="count">Proposal 6 of 8</p>
+    <h1>Waiting made legible</h1>
+    <p class="thesis">In free mode a check takes 15 to 25 seconds from Send to prose. During that time the table speaks from five places: a line over the composer, the Send button's label, a confirm row, a roll prompt and a narrating block that rearranges itself when it settles. One activity row at the tail of the stream says what the DM is doing. Facts land where they will stay, and the prose streams into its final block.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Risk</dt><dd>The row must never hide the last line of the stream; it sits under it and leaves when the turn settles. The variant changes a ratified rule and needs its own ruling.</dd></div>
+    <div><dt>Extends or amends</dt><dd>The row extends spec 066 (the table read) and W-104, W-106. <span class="amend">The variant amends</span> MUD-UX OQ4 and TASK-0188: a move that is complete as typed skips the quiet window and the confirm. The click still only drafts; Enter still sends.</dd></div>
+    <div><dt>Lands on</dt><dd>The row: RP Polish Pass. The variant: its own card against spec 066, if you allow it.</dd></div>
+  </dl>
+
+  <section>
+    <h2>Compare</h2>
+    <div class="stage" id="stage"></div>
+    <p class="small" style="margin-top:8px">Step through the states in order. Today's states are rebuilt from shots 04–09. The seven-second wait on a clicked move is finding F22.</p>
+  </section>
+
+  <section>
+    <h2>What changes</h2>
+    <div class="notes">
+      <div><h3>One place to look</h3><ul><li>Four steps: reading, ruling, rolling, narrating. The current one is named and bold.</li><li>The quiet-window count, the confirm and the roll all happen in that row.</li><li>Send keeps its label. A hint says a new line interrupts.</li></ul></div>
+      <div><h3>Nothing jumps</h3><ul><li>The roll row appears once, in its final place.</li><li>Prose streams into the block that will hold it.</li><li>Machine lines arrive after the prose, in the order they keep.</li></ul></div>
+      <div><h3>The variant</h3><ul><li>A move with a known zone needs no reading and no confirm.</li><li>Today a clicked move waits about seven seconds, then asks the player to confirm what they just sent.</li><li>It applies only to an Intent that parses whole. Speech keeps the quiet window.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="ask">
+    <h2>Asked of you</h2>
+    <ol>
+      <li>Accept, reject or change the single activity row.</li>
+      <li>Allow the variant (a whole Intent skips the quiet window and the confirm), or hold the ratified rule.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script>
+(() => {
+  const { today, esc } = KIT, C = DATA.scenes.check;
+  const talk = C.rows.slice(0, 3), settled = C.rows.slice(3);
+  const deedText = "Tamsin climbs the bell tower to examine the cut rope up close.";
+  const roll = { k: "roll", sum: "Tamsin Vale — Investigation 14 ✓ success at a cost", d: ["d20: 14", "Total 14 vs DC 15", "Success at a cost (14 vs DC 15)"] };
+  const partial = "Tamsin ducks past Wenna into the ferry-house, boots scuffing through drifted silt and old nets. She traces the frayed rope up to its mooring post, finds gouges where…";
+  const stream = (inner) => `<div class="stream" role="log" aria-label="Table stream" tabindex="0">${inner}</div>`;
+  const R = (rows) => rows.map(today.row).join("");
+  const sc = (id, label, src, x = {}) => Object.assign({}, C, { id, label, src }, x);
+  const move = { rows: [{ k: "own", t: "/move #causeway" }] };
+
+  const T = {
+    quiet: (s, w) => today.app(s, w, { stream: stream(R(talk)), mid: `<div class="wait">The DM reads the table in 8 s. Keep talking to wait.<span class="bar"><i style="width:80%"></i></span></div>` }),
+    reading: (s, w) => today.app(s, w, { stream: stream(R(talk)), mid: `<div class="wait">The DM is reading the table…</div>`, send: "Send — interrupts the DM" }),
+    confirm: (s, w) => today.app(s, w, { stream: stream(R(talk) + `<article class="confirm"><div class="k">The DM asks</div>${deedText}<span class="tag">Check</span><div class="acts"><button class="btn">👍 Yes</button><button class="btn">Not quite</button></div></article>`) }),
+    roll: (s, w) => today.app(s, w, { stream: stream(R(talk) + R([{ k: "confirm", t: deedText, tag: "Check", st: "Confirmed" }]) + `<div class="rollq">Tamsin Vale: roll Investigation.<button class="btn">Roll it</button></div>`) }),
+    narrating: (s, w) => today.app(s, w, { stream: stream(R(talk) + R([{ k: "confirm", t: deedText, tag: "Check", st: "Confirmed" }]) + `<article class="narr parchment-fibre"><div class="label">The DM is narrating</div><div class="raw">Deed: Tamsin Vale: /check investigation #ferry-house<br>Tamsin Vale — /check investigation #ferry-house: 1d20 → 14 = 14 vs DC 15: success at a cost<br>DM ruling: accept: Searching the ferry house for clues is plausible; clutter and faded traces make it a fair challenge.<br>Difficulty: medium<br>State: Anyone may act.</div><p style="margin-top:6px">${esc(partial)}</p></article>`) }),
+    settled: (s, w) => today.app(s, w, { stream: stream(R(talk) + R(settled)) }),
+    move: (s, w) => today.app(s, w, { stream: stream(R(move.rows)), mid: `<div class="wait">The DM reads the table in 8 s. Keep talking to wait.<span class="bar"><i style="width:80%"></i></span></div>` })
+  };
+
+  const steps = (now, skip = []) => `<ol class="steps" aria-label="What the DM is doing">${["Reading", "Ruling", "Rolling", "Narrating"].map((n, i) => `<li class="${i === now ? "now" : skip.includes(i) ? "skip" : ""}"${i === now ? ' aria-current="step"' : ""}>${i < now && !skip.includes(i) ? "✓ " : i === now ? "● " : ""}${n}</li>`).join("")}</ol>`;
+  const act = (now, msg, skip) => `<div class="act" role="status">${steps(now, skip)}<div class="msg">${msg}</div></div>`;
+  const confirmed = `<article class="confirm">${deedText}<span class="tag">Check</span><span class="st">Confirmed</span></article>`;
+  const P = {
+    quiet: (s, w) => today.app(s, w, { stream: stream(R(talk) + act(0, `The DM reads the table in 8 s. Keep talking and the DM waits.<span class="bar"><i style="width:80%"></i></span>`)) }),
+    reading: (s, w) => today.app(s, w, { stream: stream(R(talk) + act(0, `The DM is reading the table.`)), mid: `<div class="wait">A new line now interrupts the DM.</div>` }),
+    confirm: (s, w) => today.app(s, w, { stream: stream(R(talk) + act(1, `<span><b>The DM asks:</b> ${deedText} <span class="tag">Check</span></span><span class="acts" style="margin:0"><button class="btn primary">👍 Yes</button><button class="btn">Not quite</button></span>`)) }),
+    roll: (s, w) => today.app(s, w, { stream: stream(R(talk) + confirmed + R([Object.assign({}, roll, { sum: "Tamsin Vale — Investigation: rolling…" })]) + act(2, `Rolling Investigation for Tamsin Vale.`)) }),
+    narrating: (s, w) => today.app(s, w, { stream: stream(R(talk) + confirmed + R([roll]) + `<article class="narr parchment-fibre live"><p style="display:inline">${esc(partial)}</p></article>` + act(3, `The DM is narrating.`)) }),
+    settled: (s, w) => today.app(s, w, { stream: stream(R(talk) + confirmed + R([roll]) + R(settled.slice(2))) }),
+    move: (s, w) => today.app(s, w, { stream: stream(R(move.rows) + `<span class="variant">Variant · changes the table-read rule</span>` + `<article class="narr parchment-fibre live"><p style="display:inline">The planks shift and groan with the river's pull beneath her boots. Wenna follows her with her eyes, boathook gripped tight…</p></article>` + act(3, `The DM is narrating. No read and no confirm: the move was complete as sent.`, [0, 1, 2])) })
+  };
+
+  KIT.stage({
+    el: "#stage", start: "p",
+    options: [
+      { id: "today", label: "Today", note: "Watch where the news appears: over the composer, on the Send button, in the stream, in a block that reorders on settle.", render: (s, w) => T[s.id](s, w) },
+      { id: "p", label: "Proposed", note: "One row at the tail of the stream carries every step.", render: (s, w) => P[s.id](s, w) }
+    ],
+    scenes: [
+      sc("quiet", "1 Quiet window", "shot 04"), sc("reading", "2 Reading", "shot 05"), sc("confirm", "3 Confirm", "shot 06"), sc("roll", "4 Roll", "shot 07"), sc("narrating", "5 Narrating", "shot 08"), sc("settled", "6 Settled", "rows 6–15"),
+      sc("move", "A clicked move", "rows 16–17 and finding F22", { margin: C.margin })
+    ]
+  });
+})();
+</script>
+</body>
+</html>

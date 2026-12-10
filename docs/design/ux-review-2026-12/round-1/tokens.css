@@ -1,0 +1,224 @@
+/*
+ * GENERATED for TASK-0397 round 1 from apps/web/app/app.css and
+ * apps/web/app/styles/textures.css at the commit of this round. Do not hand-edit.
+ * The B5b palette and texture tokens, unchanged. Asset paths are relative so the
+ * round opens from disk, from a static server, or as a published artifact.
+ */
+@font-face{font-family:"Literata";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/Literata-Regular.woff2") format("woff2")}
+@font-face{font-family:"Literata";font-style:italic;font-weight:400;font-display:swap;src:url("assets/fonts/Literata-Italic.woff2") format("woff2")}
+@font-face{font-family:"Literata";font-style:normal;font-weight:600;font-display:swap;src:url("assets/fonts/Literata-SemiBold.woff2") format("woff2")}
+:root {
+  --radius: 4px;
+  --radius-material: 6px;
+  --background: #faf8f4;
+  --foreground: #1f1c18;
+  --card: #fffdf8;
+  --card-foreground: #1f1c18;
+  --popover: #fffdf8;
+  --popover-foreground: #1f1c18;
+  --primary: #1d4f8c;
+  --primary-foreground: #ffffff;
+  --secondary: #efebe3;
+  --secondary-foreground: #1f1c18;
+  --muted: #efebe3;
+  --muted-foreground: #5a544b;
+  --accent: #efebe3;
+  --accent-foreground: #1f1c18;
+  --destructive: #9b2c1c;
+  --destructive-surface: #fbe7e2;
+  --ok: #276039;
+  --ok-surface: #e3f3e8;
+  --proc: #754d09;
+  --proc-surface: #fbeecb;
+  --queued-surface: #efebe3;
+  --border: #dcd5c8;
+  --input: #857d70;
+  --ring: #1d4f8c;
+  --mark: #f3e3b5;
+  --mark-foreground: #1f1c18;
+  --sidebar: #fffdf8;
+  --sidebar-foreground: #1f1c18;
+  --sidebar-primary: #1d4f8c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efebe3;
+  --sidebar-accent-foreground: #1f1c18;
+  --sidebar-border: #dcd5c8;
+  --sidebar-ring: #1d4f8c;
+  --link: #1d4f8c;
+  --rubric: #8c2f1f;
+  --parchment: #f5f0e6;
+  --stone: #e6e9eb;
+  --frame: #b9ab95;
+  --stone-frame: #a0a9b1;
+  --cap: #8f7a5a;
+  --stone-cap: #7f8992;
+  --cell: #efe7d8;
+  --cell2: #ebe1cf;
+  --stone-cell: #dde2e5;
+  --stone-cell2: #dbe0e3;
+  --parchment-vignette: rgba(90, 60, 25, 0.09);
+  --stone-vignette: rgba(30, 45, 60, 0.1);
+  --shadow: rgba(60, 40, 20, 0.18);
+  --lift: 0 4px 10px var(--shadow);
+  --entity-spell: #5a3ea6;
+  --entity-condition: #425d08;
+  --entity-action: #15613b;
+  --entity-rule: #6f5005;
+  --entity-item: #7a4320;
+  --entity-monster: #a1261b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --background: #1b1916;
+    --foreground: #ece6db;
+    --card: #24211d;
+    --card-foreground: #ece6db;
+    --popover: #24211d;
+    --popover-foreground: #ece6db;
+    --primary: #9cc2f2;
+    --primary-foreground: #10233b;
+    --secondary: #2c2924;
+    --secondary-foreground: #ece6db;
+    --muted: #2c2924;
+    --muted-foreground: #b0a899;
+    --accent: #2c2924;
+    --accent-foreground: #ece6db;
+    --destructive: #f2a493;
+    --destructive-surface: #3a1f1a;
+    --ok: #93d3a7;
+    --ok-surface: #1c3327;
+    --proc: #e3b553;
+    --proc-surface: #3a2f14;
+    --queued-surface: #2c2924;
+    --border: #38332c;
+    --input: #9a9080;
+    --ring: #9cc2f2;
+    --mark: #4a3d1c;
+    --mark-foreground: #ece6db;
+    --sidebar: #24211d;
+    --sidebar-foreground: #ece6db;
+    --sidebar-primary: #9cc2f2;
+    --sidebar-primary-foreground: #10233b;
+    --sidebar-accent: #2c2924;
+    --sidebar-accent-foreground: #ece6db;
+    --sidebar-border: #38332c;
+    --sidebar-ring: #9cc2f2;
+    --link: #9cc2f2;
+    --rubric: #ec9a85;
+    --parchment: #38312a;
+    --stone: #2e3235;
+    --frame: #6b5c45;
+    --stone-frame: #5a636b;
+    --cap: #8a7656;
+    --stone-cap: #6c7680;
+    --cell: #3f372d;
+    --cell2: #423a2f;
+    --stone-cell: #353a3e;
+    --stone-cell2: #363b3f;
+    --parchment-vignette: rgba(0, 0, 0, 0.28);
+    --stone-vignette: rgba(0, 0, 0, 0.28);
+    --shadow: rgba(0, 0, 0, 0.55);
+    --lift: 0 4px 10px var(--shadow);
+    --entity-spell: #bba8f6;
+    --entity-condition: #b6d16b;
+    --entity-action: #82d3a6;
+    --entity-rule: #e2bf5e;
+    --entity-item: #dcaa7f;
+    --entity-monster: #f39d8f;
+  }
+}
+
+:root[data-theme="dark"] {
+  --background: #1b1916;
+  --foreground: #ece6db;
+  --card: #24211d;
+  --card-foreground: #ece6db;
+  --popover: #24211d;
+  --popover-foreground: #ece6db;
+  --primary: #9cc2f2;
+  --primary-foreground: #10233b;
+  --secondary: #2c2924;
+  --secondary-foreground: #ece6db;
+  --muted: #2c2924;
+  --muted-foreground: #b0a899;
+  --accent: #2c2924;
+  --accent-foreground: #ece6db;
+  --destructive: #f2a493;
+  --destructive-surface: #3a1f1a;
+  --ok: #93d3a7;
+  --ok-surface: #1c3327;
+  --proc: #e3b553;
+  --proc-surface: #3a2f14;
+  --queued-surface: #2c2924;
+  --border: #38332c;
+  --input: #9a9080;
+  --ring: #9cc2f2;
+  --mark: #4a3d1c;
+  --mark-foreground: #ece6db;
+  --sidebar: #24211d;
+  --sidebar-foreground: #ece6db;
+  --sidebar-primary: #9cc2f2;
+  --sidebar-primary-foreground: #10233b;
+  --sidebar-accent: #2c2924;
+  --sidebar-accent-foreground: #ece6db;
+  --sidebar-border: #38332c;
+  --sidebar-ring: #9cc2f2;
+  --link: #9cc2f2;
+  --rubric: #ec9a85;
+  --parchment: #38312a;
+  --stone: #2e3235;
+  --frame: #6b5c45;
+  --stone-frame: #5a636b;
+  --cap: #8a7656;
+  --stone-cap: #6c7680;
+  --cell: #3f372d;
+  --cell2: #423a2f;
+  --stone-cell: #353a3e;
+  --stone-cell2: #363b3f;
+  --parchment-vignette: rgba(0, 0, 0, 0.28);
+  --stone-vignette: rgba(0, 0, 0, 0.28);
+  --shadow: rgba(0, 0, 0, 0.55);
+  --lift: 0 4px 10px var(--shadow);
+  --entity-spell: #bba8f6;
+  --entity-condition: #b6d16b;
+  --entity-action: #82d3a6;
+  --entity-rule: #e2bf5e;
+  --entity-item: #dcaa7f;
+  --entity-monster: #f39d8f;
+}
+:root {
+  --tex-fibre:
+    url("assets/tex/c3f68270b0ee.webp"), url("assets/tex/f7132f42b4f6.webp");
+  --tex-fibre-lf: url("assets/tex/619cca1a704e.webp");
+  --tex-parchment-mottle: url("assets/tex/fc6180b429dc.webp");
+  --tex-parchment-mottle-lf: url("assets/tex/37ecede236ea.webp");
+  --tex-stone-mottle: url("assets/tex/20cf2b091cf1.webp");
+  --tex-stone-mottle-lf: url("assets/tex/69daa52e9674.webp");
+  --tex-page: url("assets/tex/0b38512da68f.webp");
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tex-fibre:
+      url("assets/tex/717229692c6e.webp"), url("assets/tex/f12a6ce5ffb1.webp");
+    --tex-fibre-lf: url("assets/tex/d507f6e25b3f.webp");
+    --tex-parchment-mottle: url("assets/tex/0c93439d0add.webp");
+    --tex-parchment-mottle-lf: url("assets/tex/bdd8f9dcd40b.webp");
+    --tex-stone-mottle: url("assets/tex/09ab71af9c27.webp");
+    --tex-stone-mottle-lf: url("assets/tex/656fa74214de.webp");
+    --tex-page: url("assets/tex/cd0ca87fe6ad.webp");
+  }
+}
+
+:root[data-theme="dark"] {
+  --tex-fibre:
+    url("assets/tex/717229692c6e.webp"), url("assets/tex/f12a6ce5ffb1.webp");
+  --tex-fibre-lf: url("assets/tex/d507f6e25b3f.webp");
+  --tex-parchment-mottle: url("assets/tex/0c93439d0add.webp");
+  --tex-parchment-mottle-lf: url("assets/tex/bdd8f9dcd40b.webp");
+  --tex-stone-mottle: url("assets/tex/09ab71af9c27.webp");
+  --tex-stone-mottle-lf: url("assets/tex/656fa74214de.webp");
+  --tex-page: url("assets/tex/cd0ca87fe6ad.webp");
+}
+:root{--font-serif:"Literata",ui-serif,"Iowan Old Style",Charter,"Bitstream Charter",Cambria,Georgia,serif;--font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}

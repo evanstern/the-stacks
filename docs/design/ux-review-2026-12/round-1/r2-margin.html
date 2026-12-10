@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The chosen margin</title>
+<meta name="claude:search" content="Round 2 frame for the-stacks UX review. Shows the table margin the operator chose after round 1: goal, then party, a turn order that folds to the current player, a short Where panel and a separate Open map button. Measures whether it fits a 1280 by 800 window with panels open and folded.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="proposed.css">
+<style>
+.fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.fold .section-heading{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700}
+.fold .section-heading::after{content:"▾";font-size:11px;font-variant-caps:normal}
+.fold:not([open]) .section-heading::after{content:"▸"}
+.fold[open]>summary{margin-bottom:6px}
+.fold[open] .sum{display:none}
+.fold .sum{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;white-space:nowrap}
+.fold .sum .cur{font-weight:700;flex:none}
+.fold .sum .lw{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.fold .sum .lw{font:11.5px/1.5 var(--font-mono);color:var(--muted-foreground)}
+.pc1{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:2px 0;font-size:13px}
+.pc1 b{font-weight:600}.pc1 span{font:11.5px/1.4 var(--font-mono);color:var(--muted-foreground);white-space:nowrap}
+.wsum{display:grid;gap:4px;font-size:12.5px}
+.wsum .here{font-weight:700;font-size:13.5px}
+.wsum .zchips button{all:unset;box-sizing:border-box;cursor:pointer;padding:2px 8px;border:1px solid var(--stone-frame);border-radius:999px;font-size:12px}
+.wsum .zchips button:hover{background:color-mix(in srgb,var(--stone-ink) 12%,transparent)}
+.wsum .lbl{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted-foreground)}
+.frame .maplink{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.frame .maplink .ico{width:14px;height:14px}
+.frame .maplink:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.openmap{margin-top:8px;padding-top:8px;border-top:1px solid var(--stone-frame)}
+.openmap .btn{width:100%;justify-content:center}
+table.meas{border-collapse:collapse;font-size:14px;margin-top:10px}
+table.meas th,table.meas td{text-align:left;padding:5px 18px 5px 0;border-bottom:1px solid var(--border)}
+table.meas td.n{font-family:var(--font-mono);font-size:13px}
+#live{font:13px/1.5 var(--font-mono);margin-top:8px}
+</style>
+</head>
+<body class="doc">
+<main class="doc-main">
+  <div class="lede">
+    <p class="count">Round 2 · after your selection</p>
+    <h1>The chosen margin</h1>
+    <p class="thesis">You chose the banner on the composer (2-B), which keeps the turn order in the margin. You also ruled that the margin must fit, with the short Where panel, goal first and party second, and panels that fold. This frame shows that margin and measures it. Click any panel heading to fold or open it.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>What you chose</dt><dd>Goal, then Party, then Turn order, then Where. Party folds away. Turn order folds to the current player. Where folds to the zone name. Open map is a link with a map icon on the label row, apart from the move chips. A full-width button on its own row costs about 46 px; the table shows what that does.</dd></div>
+    <div><dt>What the table below shows</dt><dd>The numbers are measured in this page. They answered one question: does 2-B fit with every panel open, or only once panels fold?</dd></div>
+    <div><dt>Ruled, 2026-12-10</dt><dd>You kept 2-B. Party and Turn order fold themselves when the margin would overflow.</dd></div>
+  </dl>
+
+  <section>
+    <h2>The frame</h2>
+    <div class="stage" id="stage"></div>
+    <p id="live" role="status"></p>
+    <table class="meas">
+      <thead><tr><th>Margin at 1280 × 800, seven combatants</th><th>Needs</th><th>Has</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>2-B, every panel open</td><td class="n" data-m="bopen-s">–</td><td class="n" data-m="bopen-c">–</td><td data-m="bopen-v"></td></tr>
+        <tr><td>2-B, turn order folded to the current player</td><td class="n" data-m="bturn-s">–</td><td class="n" data-m="bturn-c">–</td><td data-m="bturn-v"></td></tr>
+        <tr><td>2-B, turn order and party folded</td><td class="n" data-m="bmin-s">–</td><td class="n" data-m="bmin-c">–</td><td data-m="bmin-v"></td></tr>
+        <tr><td>2-B, every panel open, Where opened to the zone graph</td><td class="n" data-m="bgraph-s">–</td><td class="n" data-m="bgraph-c">–</td><td data-m="bgraph-v"></td></tr>
+        <tr><td>2-A (turn order under the header), every panel open</td><td class="n" data-m="aopen-s">–</td><td class="n" data-m="aopen-c">–</td><td data-m="aopen-v"></td></tr>
+        <tr><td>2-A, every panel open, Open map as a full-width button on its own row</td><td class="n" data-m="arow-s">–</td><td class="n" data-m="arow-c">–</td><td data-m="arow-v"></td></tr>
+        <tr><td>2-B, turn order and party folded, Open map on its own row</td><td class="n" data-m="brow-s">–</td><td class="n" data-m="brow-c">–</td><td data-m="brow-v"></td></tr>
+      </tbody>
+    </table>
+    <p class="small">Pixels. Fight state: round 4 of the live table, rows 126–133. Who stands where is illustrative. The numbers assume a party of three and one public clock. Each further public clock adds 54 px, which is more than option 2-A has to spare.</p>
+  </section>
+
+  <section class="ask">
+    <h2>Your rulings, 2026-12-10</h2>
+    <ol>
+      <li>2-B stays. Party and Turn order fold themselves when the margin would overflow.</li>
+      <li>Proposal 2 may change specs 090 and 134.</li>
+      <li>Proposal 1's engine half, one narration paragraph for a whole monster round, is carded as TASK-0419.</li>
+      <li>The Where panel is one panel: short at rest, the zone graph when opened.</li>
+    </ol>
+    <p class="small">The specs still owe the fold rule: which panel folds first, and what happens when you open one by hand.</p>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script src="proposed.js"></script>
+<script>
+(() => {
+  const { today, esc, ico } = KIT, S = Object.assign({}, PRO.scenes.r4, { id: "r4", label: "Round 4", src: "rows 126–133" });
+  const pl = PRO.places.camp, m = S.margin, f = S.fight;
+  const chips = { chips: S.dock.chips.filter((c) => c !== "End turn"), hint: S.dock.hint };
+  const fold = (title, sum, body, open) => `<details class="stone fold"${open ? " open" : ""}><summary><span class="section-heading">${title}</span>${sum ? `<span class="sum">${sum}</span>` : ""}</summary>${body}</details>`;
+  const cur = f.order.find((x) => x.act), nxt = f.order.find((x) => x.next);
+  const party = (open) => fold("Party", "", m.party.map((p) => `<div class="pc1"><b>${esc(p.n)}</b><span>${p.hp} · AC ${p.ac}</span></div>`).join(""), open);
+  const order = (open) => fold(`Turn order · round ${f.round}`, `<span class="cur">▶ ${esc(cur.n)}${cur.you ? " (you)" : ""}</span><span class="lw">next: ${esc(nxt.n)}</span>`, PRO.orderPanel(f).match(/<ol[\s\S]*<\/ol>/)[0], open);
+  const whereShort = (row) => `<div class="wsum"><span class="here"><span aria-hidden="true">⌖</span> Reed camp</span><span>With you: Kestrel, Brother Odo, Snag. Three dead.</span><span class="lbl">Move to${row ? "" : `<button class="maplink" data-open-map>${ico.map}Open map</button>`}</span><div class="zchips"><button data-move="causeway">Causeway · 2 steps</button><button data-move="near-bank">Near bank · 3 steps</button></div></div>`;
+  const openMap = `<div class="openmap"><button class="btn" data-open-map>${ico.map}Open map</button></div>`;
+  const where = (open, graph, o = {}) => fold("Where", `<span class="cur"><span aria-hidden="true">⌖</span> Reed camp</span>`, (graph ? PRO.zoneGraph(pl) + openMap : whereShort(o.row) + (o.row ? openMap : "")), open);
+  const margin = (o, withOrder) => today.aside(PRO.sceneCard() + party(o.party) + (withOrder ? order(o.order) : "") + where(true, o.graph, o));
+  const mini = `<div class="strip stone">▶ Tamsin (you) › Snag › Odo › Kestrel ✓  ·  ⌖ Reed camp  ·  Full dark 0/4</div>`;
+  const B = (o) => (s, w) => `${today.sidebar()}<div class="app">${today.header(s, { bare: true })}<div class="body">${today.stream(s.rows)}${margin(o, true)}</div>${today.dock(chips, w, { pre: (w === 390 ? mini : "") + PRO.banner(f) })}${today.bnav()}</div>`;
+  const A = (o) => (s, w) => `${today.sidebar()}<div class="app"><div>${today.header(s, { bare: true })}${PRO.banner(f)}${PRO.track(f)}</div><div class="body">${today.stream(s.rows)}${margin(o, false)}</div>${today.dock(Object.assign({}, chips, w === 390 ? { strip: "⌖ Reed camp  ·  Full dark 0/4" } : {}), w)}${today.bnav()}</div>`;
+  const V = { bopen: B({ party: true, order: true }), bturn: B({ party: true, order: false }), bmin: B({ party: false, order: false }), bgraph: B({ party: true, order: true, graph: true }), aopen: A({ party: true }), arow: A({ party: true, row: true }), brow: B({ party: false, order: false, row: true }) };
+
+  const need = (mg) => { const last = mg.lastElementChild; return Math.round(last.getBoundingClientRect().bottom - mg.getBoundingClientRect().top + mg.scrollTop + parseFloat(getComputedStyle(mg).paddingBottom)); };
+  const verdict = (n, c) => n > c ? `scrolls, ${n - c} px over` : `fits, ${c - n} px spare`;
+  const measure = () => {
+    const host = document.createElement("div"); host.style.cssText = "position:absolute;left:-9999px;top:0";
+    document.body.appendChild(host);
+    Object.entries(V).forEach(([id, fn]) => {
+      host.innerHTML = `<div class="frame" data-w="1280">${fn(S, 1280)}</div>`;
+      const mg = host.querySelector(".mg"), n = need(mg), set = (k, v) => { const el = document.querySelector(`[data-m="${id}-${k}"]`); if (el) el.textContent = v; };
+      set("s", n); set("c", mg.clientHeight); set("v", verdict(n, mg.clientHeight));
+    });
+    host.remove();
+  };
+  document.fonts && document.fonts.ready ? document.fonts.ready.then(measure) : measure();
+
+  const live = () => {
+    const fr = document.querySelector("#stage .frame[data-w='1280']"), mg = fr && fr.querySelector(".mg"), out = document.getElementById("live");
+    if (!mg || !mg.offsetParent) { out.textContent = ""; return; }
+    const k = fr.getBoundingClientRect().width / fr.offsetWidth || 1, last = mg.lastElementChild;
+    const n = Math.round((last.getBoundingClientRect().bottom - mg.getBoundingClientRect().top) / k + mg.scrollTop + parseFloat(getComputedStyle(mg).paddingBottom));
+    out.textContent = `This frame as folded now: needs ${n} px, has ${mg.clientHeight} px. It ${verdict(n, mg.clientHeight)}.`;
+  };
+  document.addEventListener("toggle", (e) => { if (e.target.closest && e.target.closest(".mg")) live(); }, true);
+  const sheet = `<section class="sheet" aria-label="Map"><button class="x" aria-label="Close">×</button><h3 class="section-heading">Where everyone is</h3>${PRO.zoneGraph(pl, { big: true })}</section>`;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open-map]"), fr = b && b.closest(".frame");
+    if (fr && !fr.querySelector(".sheet")) fr.insertAdjacentHTML("beforeend", sheet);
+  });
+
+  const opt = (id, label, note) => ({ id, label, note, render: V[id], after: () => setTimeout(live, 60) });
+  KIT.stage({
+    el: "#stage", start: "bmin",
+    options: [
+      opt("bopen", "2-B, all open", "Goal, Party, Turn order with seven rows, Where."),
+      opt("bturn", "2-B, turn order folded", "Turn order shows the current player and who is next."),
+      opt("bmin", "2-B, party folded too", "Party is a heading only."),
+      opt("bgraph", "2-B, Where opened", "The Where panel opened to the zone graph."),
+      opt("aopen", "2-A, all open", "Turn order sits under the header as a track. The banner moves there with it.")
+    ],
+    scenes: [S]
+  });
+})();
+</script>
+</body>
+</html>

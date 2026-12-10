@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beats, not rows</title>
+<meta name="claude:search" content="Proposal 1 of the-stacks UX review, round 1. Three ways to group a tabletop RPG turn into one unit in the table stream: a beat card, a ledger gutter, and prose first with fact chips. Switch between today and each option, four scenes, desktop and phone, light and dark.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+/* Shared by A, B and C: result word with a glyph, the state line, the why. */
+.res{white-space:nowrap;font-weight:600;font-family:var(--font-sans)}
+.res.hit{color:var(--ok)}.res.miss{color:var(--muted-foreground)}.res.cost{color:var(--proc)}.res.refused{color:var(--destructive)}
+.num{font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+.lbl{white-space:normal}
+.state{font-size:12.5px;color:var(--muted-foreground)}
+.youtag{font-size:10.5px;font-weight:600;border:1px solid currentColor;border-radius:3px;padding:0 4px;margin-left:6px;color:var(--primary);vertical-align:1px}
+.why{font-family:var(--font-sans)}
+.why summary{cursor:pointer;font-size:12px;color:var(--link);width:max-content}
+.why ul{margin:4px 0 0;padding-left:16px;font:12px/1.55 var(--font-mono);color:var(--muted-foreground)}
+.initrow{border:1px solid var(--border);border-radius:4px;background:color-mix(in srgb,var(--card) 60%,transparent);font-size:13px}
+.initrow summary{padding:6px 10px;cursor:pointer}
+.initrow .k{font-variant-caps:all-small-caps;letter-spacing:.06em;font-weight:700;margin-right:8px}
+.initrow i{font:normal 12px var(--font-mono);color:var(--muted-foreground)}
+.initrow .sep{color:var(--muted-foreground);margin:0 5px}
+.initrow .d{padding:0 10px 8px 26px;font:12px/1.55 var(--font-mono);color:var(--muted-foreground)}
+.note{font-size:13px;color:var(--muted-foreground)}
+.prose{font:italic 400 15px/1.62 var(--font-serif)}
+.prose p+p{margin-top:2px}.prose .part+.part{margin-top:10px}
+.refusal{font-size:13.5px;line-height:1.5}
+.fl{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.fl .fw{font-weight:600}
+.chg{font-weight:600}
+
+/* A — beat card: a stone plate for the numbers, set into the parchment that holds the prose. */
+.beat.a{padding:10px 12px 12px;display:grid;gap:10px}
+.beat.a.paper{border:1px solid var(--border);border-radius:4px;background:color-mix(in srgb,var(--card) 60%,transparent)}
+.beat.a .plate{padding:8px 10px;display:grid;gap:5px;font-size:13.5px;font-style:normal;font-family:var(--font-sans)}
+.beat.a .ph b{margin-right:6px}
+.beat.a .prose{padding:0 4px}
+.beat.a .refusal{padding:0 4px}
+
+/* B — ledger gutter: mono facts in a slim left column that scrolls with the prose. One stream. */
+.stream.b{gap:0;padding-left:0}
+.stream.b>*{max-width:960px;width:100%}
+.brow{display:grid;grid-template-columns:212px minmax(0,1fr)}
+.brow .gut{padding:7px 14px 7px 24px;border-right:1px solid var(--frame);font:12.5px/1.5 var(--font-mono);display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.brow .gut b{font:600 13px/1.4 var(--font-sans)}
+.brow .gut .res{font-size:12.5px}
+.brow .main{padding:7px 0 7px 16px;display:grid;gap:6px;align-content:start}
+.brow .main .deed{font-size:13.5px}
+[data-w="390"] .stream.b{padding:10px 12px}
+[data-w="390"] .brow{grid-template-columns:minmax(0,1fr)}
+[data-w="390"] .brow .gut{border-right:0;border-bottom:1px solid var(--frame);padding:6px 0 5px;flex-direction:row;flex-wrap:wrap;gap:2px 10px;align-items:baseline}
+[data-w="390"] .brow .main{padding:7px 0 10px}
+
+/* C — prose first: the paragraph leads; facts follow as flat stone chips. */
+.beat.c{display:grid;gap:6px}
+.beat.c .who{font:600 12.5px/1.4 var(--font-sans);font-style:normal;margin-bottom:3px}
+.beat.c .cchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.beat.c .cchip{padding:3px 8px;font-size:12.5px;line-height:1.45}
+.beat.c .paperline{font-size:13.5px}
+</style>
+</head>
+<body class="doc">
+<main class="doc-main">
+  <div class="lede">
+    <p class="count">Proposal 1 of 8</p>
+    <h1>Beats, not rows</h1>
+    <p class="thesis">A turn is one unit: who did what, what the dice said, what changed, then the prose. Today one check writes seven rows and a three-goblin round writes nineteen. Each option below folds the machine lines into the turn they belong to.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Risk</dt><dd>Folding can hide the why. Every option keeps it one click away. The streaming block must settle in place, in the order shown here.</dd></div>
+    <div><dt>Extends or amends</dt><dd>Extends roll rows, W-404 (one intent, one card) and W-410 (monster turns batch). <span class="amend">Amends</span> how the W-105 <code>State:</code> line shows: it becomes the beat's last line, still text in the stream. Option A also moves roll numbers from paper to stone, a design-system change.</dd></div>
+    <div><dt>Lands on</dt><dd>RP Polish Pass: TASK-0393 (roll rows), TASK-0372 (intent wording). One prose paragraph per monster round is a DM-runtime change and needs its own card; the web half only groups rows.</dd></div>
+  </dl>
+
+  <section>
+    <h2>Compare</h2>
+    <div class="stage" id="stage"></div>
+  </section>
+
+  <section>
+    <h2>What differs</h2>
+    <div class="notes">
+      <div><h3>A · Beat card</h3><p>The turn is one object. A stone plate carries actor, roll and change; the prose sits under it on the same parchment. Easiest to scan for "what happened". Heaviest on the page: every turn is a framed block.</p></div>
+      <div><h3>B · Ledger gutter</h3><p>Facts run down a slim left column beside the prose, like a ledger margin. The eye can read only the column to follow a fight. It costs about 210 px of stream width at desktop and becomes a one-line strip at 390.</p></div>
+      <div><h3>C · Prose first</h3><p>The story leads. Facts follow as small stone chips under each paragraph. Closest to today and lightest to build. The numbers are the easiest to miss.</p></div>
+      <div><h3>Shared by all three</h3><ul><li>Initiative is one row. The dice open on click.</li><li>A monster round is one beat with one line per attack.</li><li>A refusal says what to do next. The engine code moves into Why.</li><li>Slash text and raw ids leave the stream. They stay in Why.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="ask">
+    <h2>Asked of you</h2>
+    <ol>
+      <li>Accept, reject or change the idea of beats.</li>
+      <li>Pick A, B or C, or name a mix.</li>
+      <li>For A: allow roll numbers on stone inside a beat, or keep them on paper.</li>
+      <li>Card the runtime half (one paragraph per monster round), or leave three paragraphs grouped.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script>
+(() => {
+  const { esc, today } = KIT, S = DATA.scenes;
+  const G = { hit: "✓", miss: "✕", cost: "◐", refused: "⊘", dead: "†", hurt: "▾" };
+  const res = (f) => `<span class="res ${f.g}"><span aria-hidden="true">${G[f.g]}</span> ${esc(f.res)}</span>`;
+  const fact = (f) => `${f.who ? `<span class="fw">${esc(f.who)}</span> ` : ""}${f.label ? `<span class="lbl">${esc(f.label)}${f.target ? " → " + esc(f.target) : ""}</span> ` : ""}${f.total ? `<span class="num">${f.total} vs ${f.vs}</span> ` : ""}${res(f)}${f.dmg ? ` <span class="num">${f.dmg} damage</span>` : ""}`;
+  const chg = (c) => `<span class="chg"><span aria-hidden="true">${G[c.g]}</span> ${esc(c.t)}</span>`;
+  const why = (b) => `<details class="why"><summary>Why</summary><ul>${b.why.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>`;
+  const paras = (p) => p.map((x) => `<p>${esc(x)}</p>`).join("");
+  const prose = (b) => b.narrParts ? `<div class="prose">${b.narrParts.map((p) => `<div class="part">${paras(p)}</div>`).join("")}</div>` : b.narr ? `<div class="prose">${paras(b.narr)}</div>` : "";
+  const state = (b) => b.state ? `<p class="state">State: ${esc(b.state)}</p>` : "";
+  const says = (b) => b.says ? today.row({ k: "talk", who: b.who, t: b.says }) : "";
+  /* "Kestrel puts an arrow…" → "puts an arrow…", so the name is not said twice. */
+  const deed = (b) => { const first = b.who.split(" ")[0]; let d = b.deed; for (const n of [b.who, first]) if (d.startsWith(n + " ")) { d = d.slice(n.length + 1); break; } return esc(d); };
+  const you = (b) => b.you ? `<span class="youtag">you</span>` : "";
+  const init = (b) => `<details class="initrow"><summary><span class="k">Initiative</span>${b.order.map(([n, v]) => `${esc(n)} <i>${v}</i>`).join('<span class="sep" aria-hidden="true">›</span>')}</summary><div class="d">${b.why.map(esc).join("<br>")}</div></details>`;
+  const common = (b, sceneBlock) => b.k === "talk" ? today.row(b) : b.k === "init" ? init(b) : b.k === "note" ? `<p class="note">${esc(b.t)}</p>` : b.k === "scene" ? sceneBlock(b) : null;
+
+  /* A */
+  const A = (b) => common(b, (x) => `<article class="narr parchment-fibre">${paras(x.narr)}</article>${state(x)}`) ?? `${says(b)}<article class="beat a ${prose(b) ? "parchment-fibre" : "paper"}">
+      <div class="plate stone-chip"><div class="ph"><b>${esc(b.who)}</b>${you(b)} <span class="deed">${deed(b)}</span></div>
+      <ul class="fl">${b.facts.map((f) => `<li>${fact(f)}</li>`).join("")}${b.changes.map((c) => `<li>${chg(c)}</li>`).join("")}</ul>${why(b)}</div>
+      ${b.refusal ? `<p class="refusal">${esc(b.refusal)}</p>` : ""}${prose(b)}</article>${state(b)}`;
+
+  /* B */
+  const brow = (gut, main) => `<div class="brow"><div class="gut">${gut}</div><div class="main">${main}</div></div>`;
+  const B = (b) => {
+    if (b.k === "talk") return brow(`<b>${esc(b.who)}</b>`, `<p class="talk">${esc(b.t)}</p>`);
+    if (b.k === "init") return brow(`<b>Initiative</b>`, init(b));
+    if (b.k === "note") return brow("", `<p class="note">${esc(b.t)}</p>`);
+    if (b.k === "scene") return brow(`<b>The scene</b>`, `<article class="narr parchment-fibre">${paras(b.narr)}</article>${state(b)}`);
+    const g = `<b>${esc(b.who)}${you(b)}</b>${b.facts.map((f) => `<span>${fact(f)}</span>`).join("")}${b.changes.map((c) => `<span>${chg(c)}</span>`).join("")}${why(b)}`;
+    const m = `${b.says ? `<p class="talk">${esc(b.says)}</p>` : ""}<p class="deed">${esc(b.who)} ${deed(b)}</p>${b.refusal ? `<p class="refusal">${esc(b.refusal)}</p>` : ""}${prose(b) ? `<article class="parchment-fibre">${prose(b)}</article>` : ""}${state(b)}`;
+    return brow(g, m);
+  };
+
+  /* C */
+  const C = (b) => common(b, (x) => `<article class="narr parchment-fibre">${paras(x.narr)}</article>${state(x)}`) ?? `${says(b)}<div class="beat c">
+      ${prose(b) ? `<article class="parchment-fibre"><div class="who">${esc(b.who)}${you(b)}</div>${prose(b)}</article>` : `<p class="paperline"><b>${esc(b.who)}</b>${you(b)} ${deed(b)}</p>`}
+      <div class="cchips">${b.facts.map((f) => `<span class="cchip stone-chip">${fact(f)}</span>`).join("")}${b.changes.map((c) => `<span class="cchip stone-chip">${chg(c)}</span>`).join("")}${why(b)}</div>
+      ${b.refusal ? `<p class="refusal">${esc(b.refusal)}</p>` : ""}${state(b)}</div>`;
+
+  const streamOf = (cls, fn) => (s, w) => today.app(s, w, { stream: `<div class="stream ${cls}" role="log" aria-label="Table stream" tabindex="0">${s.beats.map(fn).join("")}</div>` });
+
+  KIT.stage({
+    el: "#stage", start: "a", sceneWord: "Scene",
+    options: [
+      { id: "today", label: "Today", note: "The stream as it renders on vm-104. Scroll it: the machine lines sit between the prose blocks.", render: (s, w) => today.app(s, w) },
+      { id: "a", label: "A · Beat card", note: "One framed unit per turn. Numbers on a stone plate, prose under it.", render: streamOf("a", A) },
+      { id: "b", label: "B · Ledger gutter", note: "Facts in a left column, prose on the right. One stream, no second pane.", render: streamOf("b", B) },
+      { id: "c", label: "C · Prose first", note: "The paragraph leads. Facts follow as chips.", render: streamOf("c", C) }
+    ],
+    scenes: Object.entries(S).map(([id, s]) => ({ id, label: s.label, src: s.src, ...s }))
+  });
+})();
+</script>
+</body>
+</html>

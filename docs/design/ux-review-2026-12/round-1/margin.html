@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The margin, combined</title>
+<meta name="claude:search" content="Combined frame for the-stacks UX review, round 1. Shows the table margin of a tabletop RPG app with three proposals accepted together: the merged turn order, the zone graph and the scene card, at desktop and phone widths.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="proposed.css">
+<style>
+.pc1{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:2px 0;font-size:13px}
+.pc1 b{font-weight:600}.pc1 span{font:11.5px/1.4 var(--font-mono);color:var(--muted-foreground);white-space:nowrap}
+.wsum{display:grid;gap:3px;font-size:12.5px}
+.wsum .here{font-weight:700;font-size:13.5px}
+.wsum .zchips button{all:unset;box-sizing:border-box;cursor:pointer;padding:2px 8px;border:1px solid var(--stone-frame);border-radius:999px;font-size:12px}
+.wsum .zchips button:hover{background:color-mix(in srgb,var(--stone-ink) 12%,transparent)}
+table.meas{border-collapse:collapse;font-size:14px;margin-top:10px}
+table.meas th,table.meas td{text-align:left;padding:5px 18px 5px 0;border-bottom:1px solid var(--border)}
+table.meas td.n{font-family:var(--font-mono);font-size:13px}
+</style>
+</head>
+<body class="doc">
+<main class="doc-main">
+  <div class="lede">
+    <p class="count">Proposals 2, 3 and 7 together</p>
+    <h1>The margin, combined</h1>
+    <p class="thesis">Three proposals put things in the same 240 px column. Shown together they do not fit an 800 px window. Today's margin does not fit either in a seven-combatant fight. One variant below does fit, and it costs the zone graph its place in the margin.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>What must fit</dt><dd>The goal and a clock (P7), the party, the turn order (P2), where everyone is (P3), and conditions. In an 800 px window, in a seven-combatant fight.</dd></div>
+    <div><dt>What the frames show</dt><dd>The zone graph is the tall part: 379 px of a 550 to 590 px margin. With it, every combination scrolls. Without it, P2-A fits.</dd></div>
+    <div><dt>At 390</dt><dd>The margin is hidden. One strip carries the order; one chip opens a bottom sheet with the goal, the clock and the zone graph.</dd></div>
+  </dl>
+
+  <section>
+    <h2>Compare</h2>
+    <div class="stage" id="stage"></div>
+    <p class="small" style="margin-top:8px">Fight state: round 4 of the live table, rows 126–133. Who stands where is illustrative.</p>
+    <table class="meas">
+      <thead><tr><th>Margin at 1280 × 800</th><th>Content</th><th>Visible</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Today</td><td class="n" data-m="today-s">–</td><td class="n" data-m="today-c">–</td><td data-m="today-v"></td></tr>
+        <tr><td>P2-B + P3 + P7</td><td class="n" data-m="b-s">–</td><td class="n" data-m="b-c">–</td><td data-m="b-v"></td></tr>
+        <tr><td>P2-A + P3 + P7</td><td class="n" data-m="a-s">–</td><td class="n" data-m="a-c">–</td><td data-m="a-v"></td></tr>
+        <tr><td>P2-A, short Where, P7</td><td class="n" data-m="fit-s">–</td><td class="n" data-m="fit-c">–</td><td data-m="fit-v"></td></tr>
+      </tbody>
+    </table>
+    <p class="small">Measured in this page when it loads, in pixels.</p>
+  </section>
+
+  <section class="ask">
+    <h2>Asked of you</h2>
+    <ol>
+      <li>If you accept all three, say whether the margin may scroll, or must fit.</li>
+      <li>If it must fit: accept the short Where panel, with the zone graph in the Open map slide-out only.</li>
+      <li>Say what leads the margin: the goal, or the party.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script src="proposed.js"></script>
+<script>
+(() => {
+  const { today } = KIT, P = today.panels, S = Object.assign({}, PRO.scenes.r4, { id: "r4", label: "Round 4", src: "rows 126–133" });
+  const pl = PRO.places.camp, m = S.margin;
+  const chips = { chips: S.dock.chips.filter((c) => c !== "End turn"), hint: S.dock.hint };
+  const mini = `<div class="strip stone">▶ Tamsin (you) › Snag › Odo › Kestrel ✓  ·  ⌖ Reed camp  ·  Full dark 0/4</div>`;
+  const sheet = `<div class="scrim"></div><section class="sheet" aria-label="Scene"><button class="x" aria-label="Close">×</button>${PRO.sceneCard()}<h3 class="section-heading">Where everyone is</h3>${PRO.zoneGraph(pl, { big: true })}</section>`;
+  const B = (s, w) => `${today.sidebar()}<div class="app">${today.header(s, { bare: true })}<div class="body">${today.stream(s.rows)}${today.aside(PRO.sceneCard() + P.party(m) + PRO.orderPanel(s.fight) + PRO.zonePanel(pl) + P.cond(m))}</div>${today.dock(chips, w, { pre: (w === 390 ? mini : "") + PRO.banner(s.fight) })}${today.bnav()}</div>`;
+  const A = (s, w) => `${today.sidebar()}<div class="app"><div>${today.header(s, { bare: true })}${PRO.banner(s.fight)}${PRO.track(s.fight)}</div><div class="body">${today.stream(s.rows)}${today.aside(PRO.sceneCard() + P.party(m) + PRO.zonePanel(pl) + P.cond(m))}</div>${today.dock(Object.assign({}, chips, w === 390 ? { strip: "⌖ Reed camp  ·  Full dark 0/4" } : {}), w)}${today.bnav()}</div>`;
+
+  const party1 = `<section class="stone"><h4 class="section-heading">Party</h4>${m.party.map((p) => `<div class="pc1"><b>${KIT.esc(p.n)}</b><span>${p.hp} · AC ${p.ac}</span></div>`).join("")}</section>`;
+  const where1 = `<section class="stone"><h4 class="section-heading">Where</h4><div class="wsum"><span class="here"><span aria-hidden="true">⌖</span> Reed camp</span><span>With you: Kestrel, Brother Odo, Snag. Three dead.</span><div class="zchips"><button data-move="causeway">Causeway · 2 steps</button><button data-move="near-bank">Near bank · 3 steps</button><button data-open-map>Open map</button></div></div></section>`;
+  const F = (s, w) => `${today.sidebar()}<div class="app"><div>${today.header(s, { bare: true })}${PRO.banner(s.fight)}${PRO.track(s.fight)}</div><div class="body">${today.stream(s.rows)}${today.aside(PRO.sceneCard() + party1 + where1)}</div>${today.dock(Object.assign({}, chips, w === 390 ? { strip: "⌖ Reed camp  ·  Full dark 0/4" } : {}), w)}${today.bnav()}</div>`;
+  const measure = () => {
+    const host = document.createElement("div"); host.style.cssText = "position:absolute;left:-9999px;top:0";
+    document.body.appendChild(host);
+    [["today", (s, w) => today.app(s, w)], ["b", B], ["a", A], ["fit", F]].forEach(([id, fn]) => {
+      host.innerHTML = `<div class="frame" data-w="1280">${fn(S, 1280)}</div>`;
+      const mg = host.querySelector(".mg"), set = (k, v) => { const el = document.querySelector(`[data-m="${id}-${k}"]`); if (el) el.textContent = v; };
+      const last = mg.lastElementChild, need = Math.round(last.getBoundingClientRect().bottom - mg.getBoundingClientRect().top + mg.scrollTop + parseFloat(getComputedStyle(mg).paddingBottom));
+      set("s", need); set("c", mg.clientHeight); set("v", need > mg.clientHeight ? `scrolls, ${need - mg.clientHeight} px over` : `fits, ${mg.clientHeight - need} px spare`);
+    });
+    host.remove();
+  };
+  document.fonts && document.fonts.ready ? document.fonts.ready.then(measure) : measure();
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open-map]"), f = b && b.closest(".frame");
+    if (f && !f.querySelector(".sheet")) f.insertAdjacentHTML("beforeend", sheet);
+  });
+
+  KIT.stage({
+    el: "#stage", start: "b",
+    options: [
+      { id: "today", label: "Today", note: "Party, Turn order, Life state, Zones, Conditions. Life state runs off the bottom.", render: (s, w) => today.app(s, w) },
+      { id: "b", label: "P2-B + P3 + P7", note: "Goal, Party, merged Turn order, Where, Conditions. The margin scrolls: Where and Conditions start below the fold.", render: B },
+      { id: "a", label: "P2-A + P3 + P7", note: "Turn order sits under the header. The margin still scrolls: the zone graph runs past the fold.", render: A },
+      { id: "fit", label: "Fits: P2-A, short Where", note: "Party on one line each. Where is three lines and move chips; the graph opens in the slide-out. No Conditions panel when there are none.", render: F },
+      { id: "sheet", label: "390: scene sheet", note: "At 390 the chip in the strip opens this bottom sheet. At 1280 it is the Open map slide-out.", render: (s, w) => B(s, w) + sheet }
+    ],
+    scenes: [S]
+  });
+})();
+</script>
+</body>
+</html>

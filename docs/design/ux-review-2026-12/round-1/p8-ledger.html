@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ledger for people</title>
+<meta name="claude:search" content="Proposal 8 of the-stacks UX review, round 1. A ledger panel for a tabletop RPG table that lists rolls and changes in plain table language, filterable by actor and kind, in place of raw event records. Compare with a screenshot of today's panel.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="proposed.css">
+<style>
+.shot{grid-column:1/-1;width:100%;height:100%;object-fit:cover;object-position:right top;display:block}
+.lg{display:grid;gap:0}
+.lg h4{margin:10px 0 2px;font:700 12px/1.4 var(--font-sans);color:var(--muted-foreground)}
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:7px 2px;border-bottom:1px solid var(--border);font-size:13.5px}
+.lrow .what b{font-weight:600}
+.lrow .nums{grid-column:1/-1;font:12.5px/1.5 var(--font-mono);color:var(--muted-foreground)}
+.lrow .chg{grid-column:1/-1;font-weight:600;font-size:13px}
+.lrow a{font-size:12px;white-space:nowrap}
+.lfil{display:flex;flex-wrap:wrap;gap:6px}
+.lfil .pill{cursor:pointer}
+.lfil .pill[aria-pressed="true"]{background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)}
+.sheet.wide{width:460px}
+</style>
+</head>
+<body class="doc">
+<main class="doc-main">
+  <div class="lede">
+    <p class="count">Proposal 8 of 8</p>
+    <h1>Ledger for people</h1>
+    <p class="thesis">The Ledger panel prints the engine's records as raw text: scene ids, keys and braces. It answers "what does the log hold", not "what happened to Kestrel". It becomes a list of rolls and changes in table language, filtered by who and what, each row a link back to its moment in the stream.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Risk</dt><dd>A second place that renders rolls drifts from the stream unless both use one renderer. This proposal depends on that shared renderer.</dd></div>
+    <div><dt>Extends or amends</dt><dd>Extends TASK-0393 (roll rows v2, one shared renderer). The raw record stays reachable for the operator on the debug page.</dd></div>
+    <div><dt>Lands on</dt><dd>RP Polish Pass, after TASK-0393.</dd></div>
+  </dl>
+
+  <section>
+    <h2>Compare</h2>
+    <div class="stage" id="stage"></div>
+    <p class="small" style="margin-top:8px">"Today" is shot 20, a screenshot of an older live table with the panel open. The proposed rows are ten rolls from this review's fight, from the evidence file. Round numbers after round 1 are worked out from the turn order.</p>
+  </section>
+
+  <section>
+    <h2>What changes</h2>
+    <div class="notes">
+      <div><h3>Each row</h3><ul><li>Who did what to whom, and the result as a word with a glyph.</li><li>The numbers on a second line, in mono.</li><li>What changed: HP before and after, or a death.</li></ul></div>
+      <div><h3>Finding things</h3><ul><li>Filter by actor and by kind: attacks, checks, healing, deaths.</li><li>Rows group by round.</li><li>"In stream" scrolls the table to that moment.</li></ul></div>
+      <div><h3>At 390</h3><ul><li>The same list in the bottom sheet the panel already uses.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="ask">
+    <h2>Asked of you</h2>
+    <ol>
+      <li>Accept, reject or change the readable ledger.</li>
+      <li>Say whether players should still reach the raw record, or only the operator.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script src="proposed.js"></script>
+<script>
+(() => {
+  const { today, esc } = KIT, S = Object.assign({}, PRO.scenes.r4, { mode: "Free mode", turn: null, dock: { strip: "Tamsin Vale · HP 13/13 · AC 16 · Conditions: none · Turn: free play", hint: "" } });
+  const G = { hit: "✓", miss: "✕", crit: "✦" };
+  const rows = [
+    ["Round 1", [
+      ["Kestrel", "Shortbow", "Goblin lookout", "hit", "21 vs AC 12 · 9 damage", "† Goblin lookout is dead"],
+      ["Tamsin Vale", "Longsword", "Goblin with a pot-helm", "hit", "19 vs AC 15 · 4 damage", ""],
+      ["Goblin with a pot-helm", "Scimitar", "Kestrel", "miss", "7 vs AC 14", ""],
+      ["Snag", "Scimitar", "Kestrel", "miss", "7 vs AC 14", ""],
+      ["Goblin by the fire", "Dagger", "Kestrel", "hit", "18 vs AC 14 · 5 damage", "Kestrel HP 9 → 4"],
+      ["Brother Odo", "Healing word", "Kestrel", "heal", "d4: 3, 1 +3 = 7", "Kestrel HP 4 → 9"]
+    ]],
+    ["Round 2", [
+      ["Kestrel", "Shortsword", "Goblin with a pot-helm", "hit", "15 vs AC 15 · 9 damage", "† Goblin with a pot-helm is dead"],
+      ["Goblin by the fire", "Dagger", "Kestrel", "crit", "24 vs AC 14 · 6 damage", "Kestrel HP 9 → 3"]
+    ]],
+    ["Round 4", [
+      ["Kestrel", "Shortsword", "Goblin by the fire", "crit", "25 vs AC 12 · 11 damage", "† Goblin by the fire is dead"],
+      ["Tamsin Vale", "Longsword", "Snag", "hit", "16 vs AC 15 · 10 damage", "† Snag is dead"]
+    ]]
+  ];
+  const word = { hit: "hit", miss: "miss", crit: "critical hit", heal: "healed" };
+  const res = (r) => r === "heal" ? `<span class="res hit">+ healed</span>` : `<span class="res ${r === "miss" ? "miss" : "hit"}"><span aria-hidden="true">${G[r]}</span> ${word[r]}</span>`;
+  const ledger = () => `<div class="scrim"></div><section class="sheet wide" aria-label="Ledger"><button class="x" aria-label="Close ledger">×</button><h3 class="section-heading">Ledger</h3>
+    <div class="lfil" role="group" aria-label="Filter"><button class="pill" aria-pressed="true">Everyone</button><button class="pill" aria-pressed="false">Tamsin Vale</button><button class="pill" aria-pressed="false">Kestrel</button><button class="pill" aria-pressed="false">Brother Odo</button><button class="pill" aria-pressed="false">Foes</button></div>
+    <div class="lfil" role="group" aria-label="Kind"><button class="pill" aria-pressed="true">All</button><button class="pill" aria-pressed="false">Attacks</button><button class="pill" aria-pressed="false">Checks</button><button class="pill" aria-pressed="false">Healing</button><button class="pill" aria-pressed="false">Deaths</button></div>
+    <div class="lg">${rows.map(([r, list]) => `<h4>${r}</h4>${list.map(([who, w, t, rr, nums, chg]) => `<div class="lrow"><span class="what"><b>${esc(who)}</b> · ${esc(w)} → ${esc(t)} · ${res(rr)}</span><a href="#">In stream</a><span class="nums">${nums}</span>${chg ? `<span class="chg">${esc(chg)}</span>` : ""}</div>`).join("")}`).join("")}</div></section>`;
+
+  KIT.stage({
+    el: "#stage", start: "p",
+    options: [
+      { id: "today", label: "Today (screenshot)", note: "The panel on the right edge prints scene and event records as raw text.", render: (s, w) => w === 390 ? `<div style="grid-column:1/-1;align-self:center;padding:24px"><p class="plain">No phone screenshot of today's Ledger panel was taken. Switch to Desktop 1280 to see shot 20.</p></div>` : `<img class="shot" src="assets/shots/20-ledger-panel-1440.jpg" alt="Today's Ledger panel: raw record text beside the table">` },
+      { id: "p", label: "Proposed", note: "Rolls and changes in table language, grouped by round.", render: (s, w) => today.app(s, w) + ledger() }
+    ],
+    scenes: [Object.assign({}, S, { id: "l", label: "Ledger open", src: "rows 34–135 of the live table" })]
+  });
+})();
+</script>
+</body>
+</html>

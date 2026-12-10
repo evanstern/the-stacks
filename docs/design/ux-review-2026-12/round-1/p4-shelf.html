@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table shelf and first scene</title>
+<meta name="claude:search" content="Proposal 4 of the-stacks UX review, round 1. A shelf of table cards that show scene, party, last line and state, and one slide-out that creates a table and starts its first scene. Compare with today's table list and empty table at desktop and phone widths.">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="kit.css">
+<style>
+.pg{overflow-y:auto;padding:28px 40px;min-width:0}
+[data-w="390"] .pg{padding:18px 16px}
+.pg h1{margin:0 0 16px;font:700 24px/1.2 var(--font-sans)}
+.pg h2{margin:18px 0 8px;font:600 15px/1.3 var(--font-sans)}
+.pgwrap{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;height:100%}
+/* today */
+.tl{max-width:720px;display:grid;gap:10px}
+.tl .big{justify-content:center;min-height:38px;width:100%}
+.tl .join{display:flex;gap:8px}.tl .join .inp{flex:1;padding:8px 12px;border:1px solid var(--input);border-radius:4px;color:var(--muted-foreground);background:var(--card)}
+.tl .row{border:1px solid var(--border);border-radius:4px;padding:10px 14px;background:color-mix(in srgb,var(--card) 60%,transparent)}
+.tl .row b{display:block}.tl .row span{color:var(--muted-foreground);font-size:13px}
+/* proposed shelf */
+.shelfhead{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:16px}
+.shelfhead h1{margin:0 auto 0 0}
+.shelfhead .inp{padding:7px 12px;border:1px solid var(--input);border-radius:4px;color:var(--muted-foreground);background:var(--card);width:220px;font-size:13.5px}
+.shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:980px}
+[data-w="390"] .shelf{grid-template-columns:minmax(0,1fr)}
+.tcard{border:1px solid var(--border);border-radius:6px;background:var(--card);padding:14px 16px;display:grid;gap:9px;align-content:start}
+.tcard h3{margin:0;font:600 18px/1.25 var(--font-serif)}
+.tcard .sub{font-size:12.5px;color:var(--muted-foreground)}
+.tcard .st{display:inline-flex;gap:6px;align-items:center;padding:3px 9px;font-size:12.5px;font-weight:600;width:max-content;max-width:100%}
+.tcard .st.turn{border-color:var(--primary);color:var(--primary)}
+.tcard .pty{font:12.5px/1.5 var(--font-mono)}
+.tcard .last{padding:8px 12px;font:italic 14px/1.5 var(--font-serif);box-shadow:none}
+.tcard .foot{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted-foreground)}
+.tcard .foot .btn{margin-left:auto}
+.older{max-width:980px;display:grid;gap:0;border-top:1px solid var(--border)}
+.older div{display:flex;gap:12px;justify-content:space-between;padding:7px 2px;border-bottom:1px solid var(--border);font-size:13.5px}
+.older span{color:var(--muted-foreground);font-size:12.5px;white-space:nowrap}
+details.tests{max-width:980px;margin-top:14px;font-size:13.5px}
+details.tests summary{cursor:pointer;color:var(--muted-foreground)}
+/* new-table slide-out */
+.seed{border:1px solid var(--border);border-radius:6px;padding:10px 12px;display:grid;gap:4px;background:var(--card);text-align:left;cursor:pointer;width:100%}
+.seed[aria-pressed="true"]{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.seed b{font:600 15px/1.3 var(--font-serif)}
+.seed .pre{font:13.5px/1.5 var(--font-serif)}
+.seed .seats{font-size:12.5px;color:var(--muted-foreground)}
+.sheet label{font-size:13px;font-weight:600;display:grid;gap:4px}
+.sheet .sel{padding:7px 10px;border:1px solid var(--input);border-radius:4px;background:var(--card);font-weight:400;display:flex;justify-content:space-between}
+.sheet .sel.focus{border-color:var(--ring);outline:2px solid var(--ring)}
+/* empty table */
+.first{max-width:560px;padding:16px 18px;display:grid;gap:8px}
+.first h3{margin:0;font:600 18px/1.3 var(--font-serif)}
+.first p{font:14.5px/1.55 var(--font-serif)}
+.filters{display:flex;gap:6px}
+</style>
+</head>
+<body class="doc">
+<main class="doc-main">
+  <div class="lede">
+    <p class="count">Proposal 4 of 8</p>
+    <h1>Table shelf and first scene</h1>
+    <p class="thesis">The table list shows fifteen rows. Most share one title and differ only by a timestamp. A new table opens empty, and the way to begin is a small header button. The list becomes a shelf of cards that say what each table is and whether it waits on you. Making a table and starting its scene is one slide-out.</p>
+  </div>
+
+  <dl class="facts">
+    <div><dt>Risk</dt><dd>A card needs the scene, party, last line and state. The list route returns title, role and date today. Test seeds need a label so they stay off a player's shelf.</dd></div>
+    <div><dt>Extends or amends</dt><dd>Extends W-1101 (invite, lobby, table). A new surface: nothing ratified covers the list. The slide-out follows the no-modal rule.</dd></div>
+    <div><dt>Lands on</dt><dd>Web half: RP Polish Pass. The card data rides TASK-0279 (campaign, table and session records, R2). Onboarding copy is TASK-0285 (R3).</dd></div>
+  </dl>
+
+  <section>
+    <h2>Compare</h2>
+    <div class="stage" id="stage"></div>
+    <p class="small" style="margin-top:8px">The two full cards use states seen on two real tables: this review's table, and the older table in shot 20. Titles and dates in the list are from the live deploy; seed names and the premise are from <code>apps/server/seeds/</code>. Seats per seed are read from each seed's title.</p>
+  </section>
+
+  <section>
+    <h2>What changes</h2>
+    <div class="notes">
+      <div><h3>The shelf</h3><ul><li>A card per table: scene, state, party, last line, when.</li><li>"Your turn" is a word on the card, not a colour.</li><li>Older tables fold to one-line rows.</li><li>Run-throughs and tests sit in their own folded group.</li></ul></div>
+      <div><h3>New table</h3><ul><li>One slide-out: pick an adventure, pick who plays, start.</li><li>Each adventure shows its premise, its seats and its AI companions.</li><li>Today this takes a button, a page load, a second button and a panel.</li></ul></div>
+      <div><h3>An empty table</h3><ul><li>The stream itself says what to do next.</li><li>A player who cannot start the scene is told who can.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="ask">
+    <h2>Asked of you</h2>
+    <ol>
+      <li>Accept, reject or change the shelf of cards.</li>
+      <li>Accept, reject or change the single New table slide-out.</li>
+      <li>Say whether run-through seeds should be hidden from players, or only grouped.</li>
+    </ol>
+  </section>
+</main>
+
+<script src="data.js"></script>
+<script src="kit.js"></script>
+<script>
+(() => {
+  const { today, esc } = KIT;
+  const rows = [["Greyhollow Ford: the last stand (R1 run-through scenario B)", "12/8/2026, 8:52:02 PM"], ["The Bell at Greyhollow Ford", "11/15/2026, 8:37:09 AM"], ["The Bell at Greyhollow Ford", "11/15/2026, 8:35:27 AM"], ["The Bell at Greyhollow Ford", "11/13/2026, 9:23:26 PM"], ["The Bell at Greyhollow Ford", "11/10/2026, 9:16:05 PM"], ["The Bell at Greyhollow Ford", "11/9/2026, 11:15:40 AM"], ["The Bell at Greyhollow Ford", "11/9/2026, 10:00:59 AM"]];
+  const seeds = [
+    { t: "The Bell at Greyhollow Ford", seats: "1 player · AI companions: Brother Odo, Kestrel", sel: true },
+    { t: "Greyhollow Ford (two players)", seats: "2 players · 1 AI companion" },
+    { t: "Greyhollow Ford (three players)", seats: "3 players" }
+  ];
+  const tests = ["Greyhollow Ford: the reed-camp (runbook A scenario)", "Greyhollow Ford: the reed-camp, solo (R1 run-through Scenario A, AI companions)", "Greyhollow Ford: the last stand (R1 run-through scenario B)"];
+  const shell = (main, extra = "") => `${today.sidebar()}<div class="pgwrap"><div class="pg">${main}</div>${today.bnav()}</div>${extra}`;
+
+  /* today */
+  const listToday = () => shell(`<div class="tl"><h1>Table</h1><button class="btn primary big">Start a new table</button><h2>Join a table</h2><div class="join"><div class="inp">Paste a table link or id</div><button class="btn">Join</button></div><h2>Your tables</h2>${rows.map(([t, d]) => `<div class="row"><b>${esc(t)}</b><span>Player&nbsp; ${d}</span></div>`).join("")}<p class="plain">8 more rows follow.</p></div>`);
+  const emptyHeader = (btn) => `<header class="th"><div class="ttl"><b>No scene yet</b></div><span class="pill"><span class="dot"></span><b>AI DM</b><i>DM</i></span><span class="pill"><span class="dot"></span><b>operator</b><i>Observer</i></span><span class="pill mode">Free mode</span><span class="conn">Connected</span><button class="btn round">Party ‹</button><button class="btn round">Ledger ‹</button>${btn ? `<button class="btn round">Start scene</button>` : ""}</header>`;
+  const emptyMargin = today.aside(`<section class="stone"><h4 class="section-heading">Party</h4>No party yet.</section><section class="stone">Not in combat.</section><section class="stone"><h4 class="section-heading">Conditions</h4>Conditions: none.</section>`);
+  const emptyDock = `<footer class="dock"><div class="strip stone">Turn: free play</div><div class="composer"><span class="seat">You (out of charac…</span><div class="inp">Say something</div><button class="btn primary">Send</button></div><div class="hint">You control no party character, so you cannot send a line.</div></footer>`;
+  const filters = `<div class="filters"><span class="pill mode">All</span><span class="pill">In character</span><span class="pill">Table talk</span><span class="pill">Rules</span></div>`;
+  const emptyToday = (sheet) => `${today.sidebar()}<div class="app">${emptyHeader(true)}<div class="body"><div class="stream" data-top>${filters}<p class="plain">Nothing said yet.</p></div>${emptyMargin}</div>${emptyDock}${today.bnav()}</div>${sheet ? `<div class="scrim"></div><section class="sheet" aria-label="Start scene"><button class="x" aria-label="Close">×</button><h3 class="section-heading">Start scene</h3><label>Seed<span class="sel focus">The Bell at Greyhollow Ford (greyhollow-ford)<span aria-hidden="true">⌄</span></span></label><label>Tamsin Vale<span class="sel">Choose a player<span aria-hidden="true">⌄</span></span></label><p class="plain">AI companions: Brother Odo, Kestrel.</p><button class="btn primary" style="justify-content:center">Start</button></section>` : ""}`;
+
+  /* proposed */
+  const card = (c) => `<article class="tcard"><div><h3>${esc(c.t)}</h3><div class="sub">${esc(c.sub)}</div></div><span class="st stone-chip${c.turn ? " turn" : ""}">${c.st}</span><div class="pty">${c.pty}</div><blockquote class="last parchment-mottle" style="margin:0">${esc(c.last)}</blockquote><div class="foot"><span>${c.when}</span><button class="btn${c.turn ? " primary" : ""}">Open table</button></div></article>`;
+  const shelf = (sheet) => shell(`<div class="shelfhead"><h1>Your tables</h1><div class="inp">Paste a table link or id to join</div><button class="btn primary">New table</button></div>
+    <div class="shelf">${card({ t: "The Bell at Greyhollow Ford", sub: "Greyhollow Ford · you play Tamsin Vale", st: "At rest · the fight is over", pty: "Tamsin Vale 13/13 · Brother Odo 10/10 · Kestrel 3/9", last: "\"By the old water, it's done,\" she whispers.", when: "Played 12/10/2026" })}${card({ t: "The Bell at Greyhollow Ford", sub: "Greyhollow Ford · you play Tamsin Vale", st: "† You are down · fight, round 139", turn: false, pty: "Tamsin Vale 0/13 stable · Brother Odo † · Kestrel †", last: "By the dying fire, another shape stirs, waiting its turn.", when: "Played in November 2026" })}</div>
+    <h2>Older tables</h2><div class="older">${rows.slice(2).map(([t, d]) => `<div>${esc(t)}<span>${d.split(",")[0]}</span></div>`).join("")}</div>
+    <details class="tests"><summary>Run-throughs and tests</summary><div class="older"><div>${esc(rows[0][0])}<span>12/8/2026</span></div></div></details>`,
+    sheet ? `<div class="scrim"></div><section class="sheet" aria-label="New table"><button class="x" aria-label="Close">×</button><h3 class="section-heading">New table</h3><p class="small" style="margin:0">Pick an adventure.</p>${seeds.map((s) => `<button class="seed" aria-pressed="${!!s.sel}"><b>${esc(s.t)}</b>${s.sel ? `<span class="pre">${esc(DATA.goal)}</span>` : ""}<span class="seats">${s.seats}</span></button>`).join("")}<details class="tests" style="margin-top:0"><summary>Run-throughs and tests (${tests.length})</summary><ul class="small" style="margin:6px 0 0;padding-left:18px">${tests.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details><label>Who plays Tamsin Vale<span class="sel">operator (you)<span aria-hidden="true">⌄</span></span></label><button class="btn primary" style="justify-content:center;min-height:38px">Start the scene</button></section>` : "");
+  const emptyNew = () => `${today.sidebar()}<div class="app">${emptyHeader(false)}<div class="body"><div class="stream" data-top><article class="first parchment-fibre"><h3>No scene yet</h3><p>This table is empty. Pick an adventure and the DM opens the scene.</p><div><button class="btn primary">Choose an adventure</button></div><p class="small" style="font-family:var(--font-sans)">A player sees: "Waiting for the DM seat to start the scene."</p></article></div>${emptyMargin}</div>${emptyDock}${today.bnav()}</div>`;
+
+  KIT.stage({
+    el: "#stage", start: "p",
+    options: [
+      { id: "today", label: "Today", note: "Most of the fifteen rows share one title. A new table opens with \"Nothing said yet.\" and a Start scene button in the header.", render: (s) => s.id === "list" ? listToday() : emptyToday(s.id === "new") },
+      { id: "p", label: "Proposed", note: "Cards for live tables, rows for old ones, one slide-out to begin.", render: (s) => s.id === "list" ? shelf(false) : s.id === "new" ? shelf(true) : emptyNew() }
+    ],
+    scenes: [{ id: "list", label: "Table list", src: "/play, shot 23" }, { id: "new", label: "Starting a table", src: "the Start scene panel, shot 02" }, { id: "empty", label: "An empty table", src: "a new table, shot 01" }]
+  });
+})();
+</script>
+</body>
+</html>
