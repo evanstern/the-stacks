@@ -4,13 +4,17 @@ title: Margin panels fold, and the margin fits at 1280 by 800
 status: To Do
 assignee: []
 created_date: '2026-12-10T07:13:00Z'
+updated_date: '2026-12-10T07:14:00Z'
 labels:
   - web
   - ws:web
   - ux
   - design-round
 milestone: m-19
-dependencies: []
+dependencies:
+  - TASK-0407
+  - TASK-0408
+  - TASK-0415
 ordinal: 389000
 ---
 
