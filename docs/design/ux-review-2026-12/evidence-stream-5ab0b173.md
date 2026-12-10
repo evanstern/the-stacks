@@ -134,6 +134,7 @@ Shapes not shown above:
 050 [turn divider] DM'S TURN
 051 [narration] (one parchment block per monster turn; rows 51, 57, 63)
 054 [plain line] State: It is Snag's turn.
+055 [roll row] Snag — Scimitar vs Kestrel: miss | d20: 3 | Modifier +4, total 7 vs AC 14 | Miss (7 vs AC 14)
 060 [roll row] Goblin by the fire — Dagger vs Kestrel: hit | d20: 14 | Modifier +4, total 18 vs AC 14 | Hit (18 vs AC 14) | Damage: d4: 3 = 5
 061 [plain line] Kestrel: HP 9 → 4 (damage).
 062 [turn divider] BROTHER ODO'S TURN
@@ -141,11 +142,16 @@ Shapes not shown above:
 067 [action card] Brother Odo | by Brother Odo | Resolved | /cast healing-word @kestrel slot=1 -- Odo murmurs a quick prayer, sending warmth into Kestrel's wound even from across the hollow. | Committed by Brother Odo. Outcome: applied
 068 [roll row] Kestrel — healing 7 | d4: 3, 1 | Modifier +3, total 7
 069 [plain line] Kestrel: HP 4 → 9 (healing).
+075 [roll row] Kestrel — Shortsword vs Goblin with a pot-helm: hit | d20: 10 | Modifier +5, total 15 vs AC 15 | Hit (15 vs AC 15) | Damage: d6: 6 = 9
 076 [plain line] Goblin with a pot-helm is dead.
 081 [turn divider] TAMSIN VALE IS AWAY; THE TURN PASSES TO DM.
 087 [roll row] Goblin by the fire — Dagger vs Kestrel: critical hit | d20: 20 | Modifier +4, total 24 vs AC 14 | Critical hit (24 vs AC 14) | Damage: d4: 3, 1 = 6
+088 [plain line] Kestrel: HP 9 → 3 (damage).
+089 [turn divider] BROTHER ODO'S TURN
+090 [narration] The goblin by the fire finally breaks, no longer waiting its turn among the dead. | It darts in low, firelight sliding off its crooked blade, and drives the dagger up under Kestrel's ribs with brutal, perfect aim — no glancing blow this time, but a strike that finds everything soft. | Kestrel staggers, knees buckling as the wound tears deep, reeling from the weight of it before she catches herself against the mud. | Snag shrieks delight from the reeds, clapper-strap jouncing. | "Snag counts true! | Big-feet falls soon!" | Beyond the firelight Wenna's voice cracks sharp with fear — "Pell, get back, by the old water!" | — and Pell answers, too loud, trying to sound brave: "She's still standing, Gran! | She's still standing!"
 107 [turn divider] TAMSIN VALE IS AWAY; THE TURN PASSES TO DM.
 128 [roll row] Kestrel — Shortsword vs Goblin by the fire: critical hit | d20: 20 | Modifier +5, total 25 vs AC 12 | Critical hit (25 vs AC 12) | Damage: d6: 2, 6 = 11
+129 [plain line] Goblin by the fire is dead.
 ```
 
 Rows 81–133 are two full rounds that ran while the browser tab was on the debug page. The

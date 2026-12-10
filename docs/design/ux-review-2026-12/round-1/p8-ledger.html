@@ -96,7 +96,7 @@
   KIT.stage({
     el: "#stage", start: "p",
     options: [
-      { id: "today", label: "Today (screenshot)", note: "The panel on the right edge prints scene and event records as raw text.", render: () => `<img class="shot" src="assets/shots/20-ledger-panel-1440.jpg" alt="Today's Ledger panel: raw record text beside the table">` },
+      { id: "today", label: "Today (screenshot)", note: "The panel on the right edge prints scene and event records as raw text.", render: (s, w) => w === 390 ? `<div style="grid-column:1/-1;align-self:center;padding:24px"><p class="plain">No phone screenshot of today's Ledger panel was taken. Switch to Desktop 1280 to see shot 20.</p></div>` : `<img class="shot" src="assets/shots/20-ledger-panel-1440.jpg" alt="Today's Ledger panel: raw record text beside the table">` },
       { id: "p", label: "Proposed", note: "Rolls and changes in table language, grouped by round.", render: (s, w) => today.app(s, w) + ledger() }
     ],
     scenes: [Object.assign({}, S, { id: "l", label: "Ledger open", src: "rows 34–135 of the live table" })]

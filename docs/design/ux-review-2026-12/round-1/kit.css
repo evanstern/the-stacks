@@ -176,7 +176,8 @@ code,.mono{font-family:var(--font-mono);font-size:.92em}
 [data-w="390"] .sheet{top:auto;left:0;width:auto;max-height:78%;border-left:0;border-top:1px solid var(--border);border-radius:14px 14px 0 0;box-shadow:0 -8px 24px var(--shadow)}
 .sheet h3{margin:0;font-size:14px}
 .sheet .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:18px;cursor:pointer}
-.scrim{position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:4}
+/* today's panels do not dim the page (shot 20); a slide-out is not a modal */
+.scrim{display:none}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 

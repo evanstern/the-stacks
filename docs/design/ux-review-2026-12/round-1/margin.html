@@ -11,7 +11,7 @@
 <style>
 .pc1{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:2px 0;font-size:13px}
 .pc1 b{font-weight:600}.pc1 span{font:11.5px/1.4 var(--font-mono);color:var(--muted-foreground);white-space:nowrap}
-.wsum{display:grid;gap:6px;font-size:12.5px}
+.wsum{display:grid;gap:3px;font-size:12.5px}
 .wsum .here{font-weight:700;font-size:13.5px}
 .wsum .zchips button{all:unset;box-sizing:border-box;cursor:pointer;padding:2px 8px;border:1px solid var(--stone-frame);border-radius:999px;font-size:12px}
 .wsum .zchips button:hover{background:color-mix(in srgb,var(--stone-ink) 12%,transparent)}
@@ -74,7 +74,7 @@ table.meas td.n{font-family:var(--font-mono);font-size:13px}
   const A = (s, w) => `${today.sidebar()}<div class="app"><div>${today.header(s, { bare: true })}${PRO.banner(s.fight)}${PRO.track(s.fight)}</div><div class="body">${today.stream(s.rows)}${today.aside(PRO.sceneCard() + P.party(m) + PRO.zonePanel(pl) + P.cond(m))}</div>${today.dock(Object.assign({}, chips, w === 390 ? { strip: "⌖ Reed camp  ·  Full dark 0/4" } : {}), w)}${today.bnav()}</div>`;
 
   const party1 = `<section class="stone"><h4 class="section-heading">Party</h4>${m.party.map((p) => `<div class="pc1"><b>${KIT.esc(p.n)}</b><span>${p.hp} · AC ${p.ac}</span></div>`).join("")}</section>`;
-  const where1 = `<section class="stone"><h4 class="section-heading">Where</h4><div class="wsum"><span class="here"><span aria-hidden="true">⌖</span> Reed camp</span><span>With you: Kestrel, Brother Odo, Snag. Three dead.</span><div class="zchips"><button data-move="causeway">Causeway · 2 steps</button><button data-move="near-bank">Near bank · 3 steps</button></div></div><button class="btn ghost" style="margin-top:2px;width:100%;justify-content:center" data-open-map>${KIT.ico.map}Open map</button></section>`;
+  const where1 = `<section class="stone"><h4 class="section-heading">Where</h4><div class="wsum"><span class="here"><span aria-hidden="true">⌖</span> Reed camp</span><span>With you: Kestrel, Brother Odo, Snag. Three dead.</span><div class="zchips"><button data-move="causeway">Causeway · 2 steps</button><button data-move="near-bank">Near bank · 3 steps</button><button data-open-map>Open map</button></div></div></section>`;
   const F = (s, w) => `${today.sidebar()}<div class="app"><div>${today.header(s, { bare: true })}${PRO.banner(s.fight)}${PRO.track(s.fight)}</div><div class="body">${today.stream(s.rows)}${today.aside(PRO.sceneCard() + party1 + where1)}</div>${today.dock(Object.assign({}, chips, w === 390 ? { strip: "⌖ Reed camp  ·  Full dark 0/4" } : {}), w)}${today.bnav()}</div>`;
   const measure = () => {
     const host = document.createElement("div"); host.style.cssText = "position:absolute;left:-9999px;top:0";
@@ -82,11 +82,16 @@ table.meas td.n{font-family:var(--font-mono);font-size:13px}
     [["today", (s, w) => today.app(s, w)], ["b", B], ["a", A], ["fit", F]].forEach(([id, fn]) => {
       host.innerHTML = `<div class="frame" data-w="1280">${fn(S, 1280)}</div>`;
       const mg = host.querySelector(".mg"), set = (k, v) => { const el = document.querySelector(`[data-m="${id}-${k}"]`); if (el) el.textContent = v; };
-      set("s", mg.scrollHeight); set("c", mg.clientHeight); set("v", mg.scrollHeight > mg.clientHeight + 1 ? "scrolls" : "fits");
+      const last = mg.lastElementChild, need = Math.round(last.getBoundingClientRect().bottom - mg.getBoundingClientRect().top + mg.scrollTop + parseFloat(getComputedStyle(mg).paddingBottom));
+      set("s", need); set("c", mg.clientHeight); set("v", need > mg.clientHeight ? `scrolls, ${need - mg.clientHeight} px over` : `fits, ${mg.clientHeight - need} px spare`);
     });
     host.remove();
   };
   document.fonts && document.fonts.ready ? document.fonts.ready.then(measure) : measure();
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-open-map]"), f = b && b.closest(".frame");
+    if (f && !f.querySelector(".sheet")) f.insertAdjacentHTML("beforeend", sheet);
+  });
 
   KIT.stage({
     el: "#stage", start: "b",

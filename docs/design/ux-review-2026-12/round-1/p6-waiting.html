@@ -84,7 +84,7 @@
     roll: (s, w) => today.app(s, w, { stream: stream(R(talk) + R([{ k: "confirm", t: deedText, tag: "Check", st: "Confirmed" }]) + `<div class="rollq">Tamsin Vale: roll Investigation.<button class="btn">Roll it</button></div>`) }),
     narrating: (s, w) => today.app(s, w, { stream: stream(R(talk) + R([{ k: "confirm", t: deedText, tag: "Check", st: "Confirmed" }]) + `<article class="narr parchment-fibre"><div class="label">The DM is narrating</div><div class="raw">Deed: Tamsin Vale: /check investigation #ferry-house<br>Tamsin Vale — /check investigation #ferry-house: 1d20 → 14 = 14 vs DC 15: success at a cost<br>DM ruling: accept: Searching the ferry house for clues is plausible; clutter and faded traces make it a fair challenge.<br>Difficulty: medium<br>State: Anyone may act.</div><p style="margin-top:6px">${esc(partial)}</p></article>`) }),
     settled: (s, w) => today.app(s, w, { stream: stream(R(talk) + R(settled)) }),
-    move: (s, w) => today.app(s, w, { stream: stream(R(move.rows)), mid: `<div class="wait">The DM reads the table in 7 s. Keep talking to wait.<span class="bar"><i style="width:70%"></i></span></div>` })
+    move: (s, w) => today.app(s, w, { stream: stream(R(move.rows)), mid: `<div class="wait">The DM reads the table in 8 s. Keep talking to wait.<span class="bar"><i style="width:80%"></i></span></div>` })
   };
 
   const steps = (now, skip = []) => `<ol class="steps" aria-label="What the DM is doing">${["Reading", "Ruling", "Rolling", "Narrating"].map((n, i) => `<li class="${i === now ? "now" : skip.includes(i) ? "skip" : ""}"${i === now ? ' aria-current="step"' : ""}>${i < now && !skip.includes(i) ? "✓ " : i === now ? "● " : ""}${n}</li>`).join("")}</ol>`;
