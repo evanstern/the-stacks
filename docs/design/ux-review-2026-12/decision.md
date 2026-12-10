@@ -86,7 +86,7 @@ request merges, and that pull request edits the named source.
 | B5b, materials: end caps only on room blocks and stat blocks; mottle for tight parchment blocks | The closing block is a new framed mottled-parchment block with no end caps. No rule is broken; one surface is added. | Acceptance of P7 | TASK-0417 |
 | Spec 066, MUD-UX OQ4, the TASK-0188 decision: every line gets the quiet window and a confirm | An Intent that parses whole skips both. Speech keeps both. | "Allow the variant" | TASK-0413 |
 | Trackers are DM-only | A tracker is public unless a seed or the DM hides it. | "Clock public with DM option to hide"; "Card the tracker change" | TASK-0414, TASK-0416 |
-| Spec 090 (turn order in the margin), the status strip, spec 134 (target list order) | Life words merge into the Turn order panel. The Life state panel goes. The target list groups by reach. | "Allow both" (7.2) | TASK-0407 |
+| Spec 090 (turn order in the margin), the status strip, spec 134 FR-004 (the margin's life-state list) and its target list order | Life words merge into the Turn order panel. The separate Life state list goes. The target list groups by reach. Spec 133 FR-001 already puts the banner above the composer, so option B does not amend it. | "Allow both" (7.2) | TASK-0407 |
 
 ## 6. Binding constraints
 
@@ -104,8 +104,9 @@ Every card in section 8 is checked against these.
 - **No raw monster HP** in any player-facing row (spec 134).
 - **No CDN.** Fonts and textures ship with the app.
 - **WCAG AA**, at 1280 px and 390 px, in light and dark.
-- **The margin fits** at 1280 by 800 in a seven-combatant fight. Party and Turn order fold
-  themselves when it would not (operator, this record).
+- **The margin fits in its resting state** at 1280 by 800 in a seven-combatant fight. Party
+  and Turn order fold themselves when it would not (operator, this record). With the Where
+  panel opened to the graph it scrolls; the spec says what happens then.
 
 ## 7. Rulings on the round-2 questions, and what the specs owe
 
@@ -144,8 +145,8 @@ opened, and the graph large in the Open map slide-out. "Yes, one panel."
 - **Marks.** Round 1 showed two marks. The TASK-0417 spec owes the full list and a frame of
   each, and says what "special ceremony" is for a critical hit.
 - **The closing block.** What more it says.
-- **Open map.** A link on the label row fits. A full-width button costs about 46 px and does
-  not fit with option A.
+- **Open map.** The frame draws a link on the label row. A full-width button costs about
+  46 px; under option B with Party and Turn order folded that leaves 13 px spare.
 - **The composer fold.** Asked for; not shown in any frame.
 - **Shelf data.** The list route returns title, role and date. TASK-0410 adds fields or
   waits on TASK-0279.

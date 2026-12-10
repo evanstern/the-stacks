@@ -18,8 +18,8 @@
 .fold[open]>summary{margin-bottom:6px}
 .fold[open] .sum{display:none}
 .fold .sum{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;white-space:nowrap}
-.fold .sum .cur{font-weight:700;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.fold .sum .lw{flex:none}
+.fold .sum .cur{font-weight:700;flex:none}
+.fold .sum .lw{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .fold .sum .lw{font:11.5px/1.5 var(--font-mono);color:var(--muted-foreground)}
 .pc1{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:2px 0;font-size:13px}
 .pc1 b{font-weight:600}.pc1 span{font:11.5px/1.4 var(--font-mono);color:var(--muted-foreground);white-space:nowrap}
@@ -135,7 +135,7 @@ table.meas td.n{font-family:var(--font-mono);font-size:13px}
 
   const opt = (id, label, note) => ({ id, label, note, render: V[id], after: () => setTimeout(live, 60) });
   KIT.stage({
-    el: "#stage", start: "bturn",
+    el: "#stage", start: "bmin",
     options: [
       opt("bopen", "2-B, all open", "Goal, Party, Turn order with seven rows, Where."),
       opt("bturn", "2-B, turn order folded", "Turn order shows the current player and who is next."),
