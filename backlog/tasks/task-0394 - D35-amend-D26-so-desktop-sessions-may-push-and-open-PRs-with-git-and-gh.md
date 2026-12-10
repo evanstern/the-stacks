@@ -4,6 +4,7 @@ title: 'D35: amend D26 so desktop sessions may push and open PRs with git and gh
 status: In Progress
 assignee: []
 created_date: '2026-12-10T01:22:00Z'
+updated_date: '2026-12-10T01:25:00Z'
 labels: []
 dependencies: []
 ordinal: 371000
@@ -17,8 +18,8 @@ Operator ruling 2026-12-09 (chat): amend D26 to allow gh from Claude Desktop ses
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Decision D35 recorded via the backlog CLI, amending D26
-- [ ] #2 AGENTS.md D26 section carries the desktop carve-out
+- [x] #1 Decision D35 recorded via the backlog CLI, amending D26
+- [x] #2 AGENTS.md D26 section carries the desktop carve-out
 <!-- AC:END -->
 
 ## Definition of Done
@@ -26,3 +27,10 @@ Operator ruling 2026-12-09 (chat): amend D26 to allow gh from Claude Desktop ses
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5
+A first dispatch at tier=haiku (pinned cc/claude-haiku-5-5) failed with model_not_found (HTTP 404) before doing any work; the haiku pin is broken on this host. The sonnet dispatch fell back from claude-sonnet-5-5 to claude-sonnet-5 (harness notice). Decision: decision-0047 (D35). Commit d3daf0d5.
+<!-- SECTION:NOTES:END -->
