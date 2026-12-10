@@ -1,10 +1,10 @@
 ---
 id: TASK-0397
 title: 'Design round: UI and UX review of the hosted app, with prototype proposals'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-10T04:54:00Z'
-updated_date: '2026-12-10T07:27:00Z'
+updated_date: '2026-12-10T07:38:00Z'
 labels:
   - ws:table-ux
   - design
@@ -32,8 +32,8 @@ The operator asked on 2026-12-09 for a review of the interface and experience on
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 All tests and checks run green
-- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
+- [x] #1 All tests and checks run green
+- [x] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
 
 ## Implementation Notes
@@ -82,3 +82,9 @@ Asked of the operator: accept, reject or change each of P1 to P8; the option for
 
 2026-12-10, rulings. The operator answered the four round-2 questions: keep 2-B with panels that fold themselves; allow proposal 2's changes to specs 090 and 134; card proposal 1's engine half (TASK-0419); the Where panel is one panel with two states. decision.md is decided in full (section 7). Cards: TASK-0406 to TASK-0419.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Design round complete. A review of the vm-104 deploy logged 37 findings and 16 defects (docs/design/ux-review-2026-12/findings.md). Round 1 showed eight proposals as HTML prototypes; the operator accepted all eight on 2026-12-10 and ruled on four round-2 questions the same day. The decision record is docs/design/ux-review-2026-12/decision.md: P1-A beat card, P2-B banner on the composer with a margin that folds itself, one Where panel with two states, the table shelf, P5-A icon rail with one Table menu, the activity row and its variant, the scene card with public clocks, marks and a closing block, and the ledger in table language. Five amendments to ratified rules are listed there; each takes effect in its own card's pull request. Cards: TASK-0406 to TASK-0419 in RP Polish Pass, two maybes on TASK-0399, defects on TASK-0400 to TASK-0404. No application code changed. Merged as PR #248, merge commit 1b10fddf; all five checks passed. Not verified: the published artifact was never viewed in a browser, and textures were not sampled in the contrast check.
+<!-- SECTION:FINAL_SUMMARY:END -->
