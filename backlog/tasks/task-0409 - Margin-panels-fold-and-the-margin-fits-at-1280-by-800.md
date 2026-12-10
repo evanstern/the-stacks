@@ -4,7 +4,7 @@ title: Margin panels fold, and the margin fits at 1280 by 800
 status: To Do
 assignee: []
 created_date: '2026-12-10T07:13:00Z'
-updated_date: '2026-12-10T07:14:00Z'
+updated_date: '2026-12-10T07:16:00Z'
 labels:
   - web
   - ws:web
@@ -35,6 +35,7 @@ Decision: docs/design/ux-review-2026-12/decision.md. Prototype: docs/design/ux-r
 - [ ] #4 The margin shows goal first and party second
 - [ ] #5 In a seven-combatant fight at 1280 by 800 the margin does not scroll in its default state
 - [ ] #6 A screen reader announces each panel's state
+- [ ] #7 The composer's chip rows fold to one line and open again; the spec says what stays visible
 <!-- AC:END -->
 
 ## Definition of Done
