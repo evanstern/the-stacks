@@ -3,7 +3,7 @@ id: TASK-0378
 title: >-
   R1 run-through automation: Playwright UI-row driver (Part 2) and provider-mode
   A+B run (Part 1)
-status: In Progress
+status: Done
 assignee:
   - '@qa-engineer'
 created_date: '2026-12-08T21:06:32Z'
@@ -45,3 +45,9 @@ Part 1 ran 2026-12-08 on 9router cc/claude-sonnet-5-5 (Evan authorized): spend $
 
 Merged: PR #241 merge commit 2538912c (checks green: check, wiki-freshness, tiers, spec-bridge, scope; no .env in file list). INF-112.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Board status caught up by the 2026-12 rework (TASK-0396): the work landed in PR #241, merged 2026-12-08; all criteria ticked. Criteria left unticked were not re-verified here.
+<!-- SECTION:FINAL_SUMMARY:END -->

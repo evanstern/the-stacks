@@ -1,7 +1,7 @@
 ---
 id: TASK-0360
 title: Add kimi tier to .claude/model-tiers.json (D24 prerequisite)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-27T03:38:07Z'
 updated_date: '2026-12-10T05:02:00Z'
@@ -37,3 +37,9 @@ D24 (decision-0032) prerequisite: add a 'kimi' tier with model kimi/kimi-for-cod
 <!-- SECTION:NOTES:BEGIN -->
 Spec allocated by PM: specs/123-kimi-model-tier (checked vs origin/main + open branches; 122 held by INF-9). Owner: Ops Engineer. Paperclip: INF-11 child.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Board status caught up by the 2026-12 rework (TASK-0396): the work landed in PR #199, merged 2026-11-27. Criteria left unticked were not re-verified here.
+<!-- SECTION:FINAL_SUMMARY:END -->

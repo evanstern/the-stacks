@@ -3,7 +3,7 @@ id: TASK-0371
 title: >-
   Doctrine: main wiki-staleness budget (end of wave, 24h ceiling) and main-stale
   tracker ownership (decision-0041 D29, INF-80)
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-29T06:29:32Z'
 updated_date: '2026-12-10T05:02:00Z'
@@ -42,3 +42,9 @@ INF-80: HOLD RELEASED. Evan ratified D29 items 2 and 3 on 2026-11-29 ("Agree not
 
 INF-81: HOLD RELEASED (Evan ratified D29 items 2+3; decision-0041 amended at 06991c58). Delegated to Ops as INF-85, sequenced after INF-83/TASK-0365 (same AGENTS.md section).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Board status caught up by the 2026-12 rework (TASK-0396): the work landed in PR #230, merged 2026-11-29. Criteria left unticked were not re-verified here.
+<!-- SECTION:FINAL_SUMMARY:END -->
