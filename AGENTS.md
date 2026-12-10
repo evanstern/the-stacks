@@ -199,20 +199,26 @@ Features are specified with GitHub Spec Kit (`specify`) under `specs/NNN-<featur
 <!-- pdlc:peer:spec-kit END -->
 <!-- pdlc:grounding END -->
 
-## GitHub writes go through the connector — never shell `git push` (D26, INF-37)
+## GitHub writes go through the connector — never shell `git push` (D26, INF-37; amended by D35)
 
-- **Push and open PRs only through the GitHub connector tools.** Every write to GitHub —
-  pushing commits (including board-bookkeeping commits to `main`), creating branches,
-  opening/updating PRs, PR replies, merges — uses the Paperclip GitHub connector tools
-  (`push-files`, `create-or-update-file`, `delete-file`, `create-branch`,
-  `create-pull-request`, `update-pull-request`, `merge-pull-request`).
+- **Push and open PRs only through the GitHub connector tools, for Paperclip agents and any
+  session that has the connector.** Every write to GitHub — pushing commits (including
+  board-bookkeeping commits to `main`), creating branches, opening/updating PRs, PR replies,
+  merges — uses the Paperclip GitHub connector tools (`push-files`, `create-or-update-file`,
+  `delete-file`, `create-branch`, `create-pull-request`, `update-pull-request`,
+  `merge-pull-request`).
 - Local `git` is fine for status/diff/log, local commits and worktrees. **Never `git push`
   in any form** (incl. `--force`, `--set-upstream`); never `gh` CLI or raw API for writes
   (`gh pr create`, `gh pr merge`, …).
 - If the connector lacks access or an operation, request it (`connections_search` /
-  `connection_request`) and block — never fall back to the shell.
+  `connection_request`) and block — never fall back to the shell, except under the D35
+  carve-out below.
 - Sub-agent dispatch briefs and runbooks must carry this rule; where they would say
   `git push` / `gh pr create|merge`, name the connector tools instead.
+- **Claude Desktop carve-out (D35).** A desktop session with no Paperclip connector may run
+  `git push -u origin <its own branch>`, a fast-forward `git push origin main` for
+  board-bookkeeping commits, and `gh pr create|edit|comment` and `gh pr merge <n> --merge`.
+  Never force-push, never squash or rebase, never push another owner's branch.
 
 ## Merge method: merge commits only (D27/D29)
 
