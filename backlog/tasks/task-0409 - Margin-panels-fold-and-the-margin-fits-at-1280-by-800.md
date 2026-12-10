@@ -4,7 +4,7 @@ title: Margin panels fold, and the margin fits at 1280 by 800
 status: To Do
 assignee: []
 created_date: '2026-12-10T07:13:00Z'
-updated_date: '2026-12-10T07:16:00Z'
+updated_date: '2026-12-10T07:19:00Z'
 labels:
   - web
   - ws:web
@@ -21,8 +21,8 @@ ordinal: 389000
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
-Operator ruling, 2026-12-10: the margin must fit. Order: goal, then party. Party folds away. Turn order folds to the current player. Where folds to its zone name.
-Measured in r2-margin.html at 1280 by 800 with seven combatants: 2-B with every panel open needs 767 px of 590. 2-B with Turn order folded needs 604. 2-B with Party folded too needs 530 and fits. 2-A with every panel open needs 529 of 549 and fits.
+Operator ruling, 2026-12-10: the margin must fit. Order: goal, then party. Party folds away. Turn order folds to the current player. Where folds to its zone name. The composer folds too.
+Measured in r2-margin.html at 1280 by 800 with seven combatants, a party of three and one public clock: 2-B with every panel open needs 769 px of 590. 2-B with Turn order folded needs 606. 2-B with Party folded too needs 531 and fits. 2-A with every panel open needs 531 of 549 and fits. Each further public clock adds 54 px.
 Open: decision.md section 7, question 1.
 Decision: docs/design/ux-review-2026-12/decision.md. Prototype: docs/design/ux-review-2026-12/round-1/r2-margin.html (branch task-0397-ux-design-round until its PR merges). Binding constraints: decision.md section 6.
 <!-- SECTION:DESCRIPTION:END -->
