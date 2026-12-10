@@ -178,6 +178,8 @@ spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundation
 Hosted-dev redeployed at e22747de (spec 142 complete: Literata, /design specimen), with the operator's go on both announced commands. deploy-dev exit 0; /health ok, commit e22747de; /fonts/literata/Literata-Regular.woff2 returns 200 font/woff2.
 
 spec-bridge sync: Setup — tooling and the texture generator: 5/5 · Foundational — tokens, materials, type tokens: 5/5 · US5 — texture gates, cross-engine, performance: 7/7 · US3 — serif checkpoint: 3/3 · US1 — the stream in B5b materials: 5/5 · US2 — book surfaces: 3/3 · US4 — entity links and possessives: 3/3 · Specimen route and state shots (Gate 4): 2/2 · US3 — the serif ships: 3/3 · Final visual review: 1/1 · Records and the Design System artifact: 4/4 · Close: 2/2 — status In Progress → Done
+
+Merged: PR #245 as merge commit 015a7388 (2026-12-09).
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
