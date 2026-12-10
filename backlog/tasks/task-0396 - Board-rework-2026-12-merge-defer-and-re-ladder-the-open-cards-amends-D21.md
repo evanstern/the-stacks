@@ -1,9 +1,10 @@
 ---
 id: TASK-0396
 title: 'Board rework 2026-12: merge, defer and re-ladder the open cards (amends D21)'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-10T04:54:00Z'
+updated_date: '2026-12-10T04:54:00Z'
 labels:
   - ws:ops
   - board
@@ -35,3 +36,9 @@ The board holds 156 open cards one month after the 2026-11 replan. 33 have no mi
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Claimed 2026-12-09. Worktree: .worktrees/task-0396-board-rework, branch task-0396-board-rework-2026-12. Inline: operator checkpoint 2026-12-09 ('This session, inline'); served=claude-fable-5-2. No implementer dispatch.
+<!-- SECTION:NOTES:END -->
