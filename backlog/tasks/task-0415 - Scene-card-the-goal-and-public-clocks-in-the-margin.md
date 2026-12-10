@@ -4,13 +4,15 @@ title: 'Scene card: the goal and public clocks in the margin'
 status: To Do
 assignee: []
 created_date: '2026-12-10T07:13:00Z'
+updated_date: '2026-12-10T07:14:00Z'
 labels:
   - web
   - ws:web
   - ux
   - design-round
 milestone: m-19
-dependencies: []
+dependencies:
+  - TASK-0414
 ordinal: 395000
 ---
 
