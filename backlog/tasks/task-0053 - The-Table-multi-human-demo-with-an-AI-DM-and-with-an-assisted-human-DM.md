@@ -3,13 +3,14 @@ id: TASK-0053
 title: 'The Table: multi-human demo with an AI DM and with an assisted human DM'
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:00'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:00
+updated_date: '2026-12-10T05:01:00Z'
 labels:
   - multiplayer
   - acceptance
   - revisit
-  - 'ws:dm-console'
+  - ws:dm-console
+  - gate
 milestone: m-12
 dependencies:
   - TASK-0049
@@ -41,7 +42,16 @@ Why: decision-0014 (multiplayer follows solo) and decision-0015 (one pipeline, t
 - [ ] #2 Three humans play a scene to its end with a human DM approving AI proposals under policy ask.
 - [ ] #3 Both runs pass the playtest auditor from TASK-0048, or the demo record lists each failure and its resolution.
 - [ ] #4 The demo record is committed under docs/.
+- [ ] #5 A new player goes from invite link to seated character without operator help
+- [ ] #6 A human DM runs a combat using only console controls and DM-control Intents
+- [ ] #7 Table talk never reaches the narrator (test plus playtest check)
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All tests and checks run green
+- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
+<!-- DOD:END -->
 
 ## Implementation Notes
 
@@ -57,10 +67,6 @@ Operator ruling 2026-10-28 in chat, answering "Should I card F-1, seating a huma
 Operator ruling 2026-11-02, in the M3 sweep session, verbatim: "I want to skip TASK-0053 for now -- revisit it after M3 is done. The 2player run got most of what we need already". Read as: the demo no longer gates M3. Evidence it leans on: alpha run 3 (docs/playtests/2026-11-01-two-browser-alpha-run-3.md, TASK-0163 Done) played the duo seed to the scene goal on hosted dev with the AI DM. Trigger to revisit: the last other m-3 task reaches Done. Milestone cleared so M3 can close without it; the human-DM run (AC #2) and the trio seed (TASK-0176) stay ready.
 
 Rewritten by replan-2026-11. R3 demo: same adventure, AI DM then human DM in the console, sheet and channels in use.
-<!-- SECTION:NOTES:END -->
 
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [ ] #1 All tests and checks run green
-- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
-<!-- DOD:END -->
+Rework 2026-12 (TASK-0396): absorbs TASK-0260 (EP-3 R3 Human Table). Each archived card keeps its record; read it with backlog task view.
+<!-- SECTION:NOTES:END -->

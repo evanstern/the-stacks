@@ -3,10 +3,10 @@ id: TASK-0286
 title: Session zero and safety tools
 status: To Do
 assignee: []
-created_date: '2026-11-07 05:13'
-updated_date: '2026-11-07 05:15'
+created_date: 2026-11-07 05:13
+updated_date: '2026-12-10T05:01:00Z'
 labels:
-  - 'ws:table-ux'
+  - ws:table-ux
   - replan-2026-11
   - ep-3
 milestone: m-12
@@ -30,6 +30,7 @@ Source: docs/design/replan-2026-11/board-rework-map.md (N-21).
 <!-- AC:BEGIN -->
 - [ ] #1 Content limits appear in the narrator's fact sheet.
 - [ ] #2 Any player can pause the table.
+- [ ] #3 Research branch 4: the table contract (session zero, safety, spotlight) (from TASK-0121)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -37,3 +38,9 @@ Source: docs/design/replan-2026-11/board-rework-map.md (N-21).
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Rework 2026-12 (TASK-0396): absorbs TASK-0121 (Research branch 4: the table contract (session zero, safety, spotlight)). Each archived card keeps its record; read it with backlog task view.
+<!-- SECTION:NOTES:END -->

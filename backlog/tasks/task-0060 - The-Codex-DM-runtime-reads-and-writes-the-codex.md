@@ -3,12 +3,12 @@ id: TASK-0060
 title: 'The Codex: DM runtime reads and writes the codex'
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:16'
-updated_date: '2026-11-07 05:24'
+created_date: 2026-10-25 20:16
+updated_date: '2026-12-10T05:01:00Z'
 labels:
   - codex
   - dm
-  - 'ws:codex'
+  - ws:codex
 milestone: m-11
 dependencies:
   - TASK-0057
@@ -39,7 +39,14 @@ Prior scope (superseded): assemble loads codex neighbours for the scene and chro
 - [ ] #5 Interpret and director transcript lines name characters from compiled entities, never user ids, with a test.
 - [ ] #6 Assemble loads the compiled context inside a stated token budget, and a test shows an NPC played from its portrayal.
 - [ ] #7 The playtest harness and Greyhollow scenarios run from codex fixtures.
+- [ ] #8 Remove encounter-start gathering once seeds support an approach (from TASK-0327)
 <!-- AC:END -->
+
+## Definition of Done
+<!-- DOD:BEGIN -->
+- [ ] #1 All tests and checks run green
+- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
+<!-- DOD:END -->
 
 ## Implementation Notes
 
@@ -51,10 +58,6 @@ Merged from TASK-0107 (Revisit: DM-side nodes read NPC secrets (Director motive)
 Merged from TASK-0108 (Revisit: Director and interpret transcript lines name characters, not user ids) by replan-2026-11: Names come from entities in the compiled context.
 
 AC re-authored by replan-2026-11.
-<!-- SECTION:NOTES:END -->
 
-## Definition of Done
-<!-- DOD:BEGIN -->
-- [ ] #1 All tests and checks run green
-- [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
-<!-- DOD:END -->
+Rework 2026-12 (TASK-0396): absorbs TASK-0327 (Remove encounter-start gathering once seeds support an approach). Each archived card keeps its record; read it with backlog task view.
+<!-- SECTION:NOTES:END -->

@@ -3,12 +3,13 @@ id: TASK-0063
 title: 'The Codex: milestone demo'
 status: To Do
 assignee: []
-created_date: '2026-10-25 20:16'
-updated_date: '2026-11-07 05:16'
+created_date: 2026-10-25 20:16
+updated_date: '2026-12-10T05:01:00Z'
 labels:
   - codex
   - acceptance
-  - 'ws:notebook'
+  - ws:notebook
+  - gate
 milestone: m-13
 dependencies:
   - TASK-0058
@@ -40,16 +41,21 @@ Demo: create a campaign; ask for a corrupt harbormaster with a debt; get a compl
 - [ ] #3 The AI DM runs a scene from codex entities in which the NPC appears and speaks in voice.
 - [ ] #4 The scene passes the playtest auditor, or the demo record lists each failure and its resolution.
 - [ ] #5 The demo record is committed under docs/.
+- [ ] #6 Every MVP entity kind has an editor and a readiness lint
+- [ ] #7 Every AI-authored version shows its author, source and status
+- [ ] #8 Backup and restore round-trip one campaign
 <!-- AC:END -->
-
-## Implementation Notes
-
-<!-- SECTION:NOTES:BEGIN -->
-Rewritten by replan-2026-11. R4 demo: co-authored 5-location adventure played by the AI DM.
-<!-- SECTION:NOTES:END -->
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Rewritten by replan-2026-11. R4 demo: co-authored 5-location adventure played by the AI DM.
+
+Rework 2026-12 (TASK-0396): absorbs TASK-0261 (EP-4 R4 Notebook). Each archived card keeps its record; read it with backlog task view.
+<!-- SECTION:NOTES:END -->

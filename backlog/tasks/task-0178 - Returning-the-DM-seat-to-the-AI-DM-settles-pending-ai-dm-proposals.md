@@ -1,14 +1,14 @@
 ---
 id: TASK-0178
-title: 'Returning the DM seat to the AI DM settles pending ai:dm proposals'
+title: Returning the DM seat to the AI DM settles pending ai:dm proposals
 status: To Do
 assignee: []
-created_date: '2026-10-29 05:09'
-updated_date: '2026-11-07 05:18'
+created_date: 2026-10-29 05:09
+updated_date: '2026-12-10T05:01:00Z'
 labels:
   - play-route
   - proposal-gate
-  - 'ws:dm-console'
+  - ws:dm-console
 milestone: m-12
 dependencies:
   - TASK-0177
@@ -28,6 +28,7 @@ Why: spec 062 (TASK-0177) OQ-4 (a) sends only dm.seat and shows a non-blocking w
 <!-- AC:BEGIN -->
 - [ ] #1 Returning the DM seat to the AI DM settles each pending ai:dm proposal on the server, with a DB test
 - [ ] #2 The 029 gate-api.md amendment is ruled by the operator and recorded on this card
+- [ ] #3 Revisit: operator seats an absent account as DM (from TASK-0179)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -35,3 +36,9 @@ Why: spec 062 (TASK-0177) OQ-4 (a) sends only dm.seat and shows a non-blocking w
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Rework 2026-12 (TASK-0396): absorbs TASK-0179 (Revisit: operator seats an absent account as DM). Each archived card keeps its record; read it with backlog task view.
+<!-- SECTION:NOTES:END -->

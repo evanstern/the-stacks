@@ -3,13 +3,13 @@ id: TASK-0124
 title: 'Revisit: research encounter and adventure design for the Codex'
 status: To Do
 assignee: []
-created_date: '2026-10-27 02:06'
-updated_date: '2026-11-07 05:17'
+created_date: 2026-10-27 02:06
+updated_date: '2026-12-10T05:01:00Z'
 labels:
   - research
   - dm
   - revisit
-  - 'ws:generators'
+  - ws:generators
 milestone: m-15
 dependencies: []
 priority: low
@@ -26,6 +26,7 @@ Trigger: revisit when TASK-0060 (Codex wiring) or any M4 Codex spec starts autho
 <!-- AC:BEGIN -->
 - [ ] #1 A vault branch for this topic passes the research branch gate before the Codex schema spec is approved
 - [ ] #2 The Codex spec cites the branch's analysis
+- [ ] #3 Revisit: research rewards and house rules (from TASK-0126)
 <!-- AC:END -->
 
 ## Definition of Done
@@ -33,3 +34,9 @@ Trigger: revisit when TASK-0060 (Codex wiring) or any M4 Codex spec starts autho
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Rework 2026-12 (TASK-0396): absorbs TASK-0126 (Revisit: research rewards and house rules). Each archived card keeps its record; read it with backlog task view.
+<!-- SECTION:NOTES:END -->

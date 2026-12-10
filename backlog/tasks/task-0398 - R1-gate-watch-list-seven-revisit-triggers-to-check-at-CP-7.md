@@ -4,6 +4,7 @@ title: 'R1 gate watch list: seven revisit triggers to check at CP-7'
 status: To Do
 assignee: []
 created_date: '2026-12-10T04:59:00Z'
+updated_date: '2026-12-10T05:01:00Z'
 labels:
   - ws:tooling
   - revisit
@@ -31,3 +32,9 @@ Seven revisit cards sat in R1 and R2 with a trigger that reads 'the CP-7 playtes
 - [ ] #6 TASK-0319 timed attack hits in the CI latency gate: a hosted run shows damage resolution near the 1 s budget
 - [ ] #7 TASK-0343 speech naming the speaker's own fogged zone: a playtest shows the fog rule over-correcting speech
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Rework 2026-12 (TASK-0396): absorbs TASK-0313 (Revisit: stakes on Intents); TASK-0316 (Revisit: quietRing table setting); TASK-0317 (Revisit: withdraw a declared Intent); TASK-0319 (Revisit: time attack hits in the CI latency gate); TASK-0323 (Revisit: durable fact-rows row before narration); TASK-0324 (Revisit: stream talk replies (dm.react)); TASK-0343 (Speech cannot name the fogged zone its speaker stands in). Each archived card keeps its record; read it with backlog task view.
+<!-- SECTION:NOTES:END -->
