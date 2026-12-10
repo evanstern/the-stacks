@@ -4,7 +4,7 @@ title: 'Design round: UI and UX review of the hosted app, with prototype proposa
 status: In Progress
 assignee: []
 created_date: '2026-12-10T04:54:00Z'
-updated_date: '2026-12-10T06:22:00Z'
+updated_date: '2026-12-10T07:20:00Z'
 labels:
   - ws:table-ux
   - design
@@ -27,7 +27,7 @@ The operator asked on 2026-12-09 for a review of the interface and experience on
 - [x] #2 Round 1 shows each proposal as an HTML prototype with a thesis, a risk and the milestone or card it lands on
 - [x] #3 Each prototype uses the B5b tokens and materials and real seed copy, has no modal, and renders at 1280px and 390px in light and dark
 - [ ] #4 A decision record holds the operator's selection, the rejections and the reasons
-- [ ] #5 Each accepted proposal has a board card on the ladder
+- [x] #5 Each accepted proposal has a board card on the ladder
 <!-- AC:END -->
 
 ## Definition of Done
@@ -77,4 +77,6 @@ Checked: 190 views render with no script error and no horizontal overflow (every
 Also this turn: PR #247 merged and main merged into this branch. D10 ruled: the Debug link already opens a new tab; the solo hold is TASK-0400.
 
 Asked of the operator: accept, reject or change each of P1 to P8; the option for P1, P2 and P5; allow or hold the amendments in P2 and P6; card or drop the three engine halves; whether the margin may scroll. No decision record, spec or build before the answer.
+
+2026-12-10, selection. The operator accepted all eight proposals: P1-A beat card; P2-B banner on the composer; P3 zone graph and room block; P4 shelf, slide-out, run-throughs grouped; P5-A icon rail with one Table menu; P6 with its variant; P7 with a public clock, more marks and the closing block; P8 with raw access left as it is. Margin ruling: it must fit, short Where panel, goal then party, panels fold. Record: docs/design/ux-review-2026-12/decision.md. Round 2, one frame: round-1/r2-margin.html measures the chosen margin. Option 2-B fits at 1280 by 800 only with Party and Turn order both folded (531 of 590 px); option 2-A fits with every panel open (531 of 549 px). Cards: TASK-0406 to TASK-0418 in RP Polish Pass; two maybes on the trigger register TASK-0399. AC4 stays open: decision.md section 7 holds four questions for the operator (2-B or 2-A; allow P2's changes to specs 090 and 134; P1's engine half; the Where panel's two states). The pull request waits on those answers. Advisor consulted at design-pre-spec after the record was committed; its findings were adopted (link colour, unsourced claims, question count, fit assumptions). The session cannot read the advisor's served model id, so no Advisor: line is written.
 <!-- SECTION:NOTES:END -->
