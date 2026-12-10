@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T07:07:00Z'
+updated_date: '2026-12-10T07:14:00Z'
 labels:
   - ops
   - gates
@@ -29,7 +30,7 @@ Reported upstream as praxisflux TASK-0153.
 <!-- AC:BEGIN -->
 - [ ] #1 git ls-files -s .githooks/pre-push shows mode 100755
 - [ ] #2 A push from a fresh worktree prints no 'hook was ignored' hint
-- [ ] #3 A forced push from a desktop session is refused by the hook
+- [ ] #3 A non-fast-forward push to a local bare test remote, run with CLAUDE_CODE_ENTRYPOINT=claude-desktop, is refused by the hook. No real remote is force-pushed
 <!-- AC:END -->
 
 ## Definition of Done
