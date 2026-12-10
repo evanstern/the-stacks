@@ -1,0 +1,69 @@
+{
+ "light": {
+  "page": {
+   "p0.5": "#efe9e0",
+   "n": 1792000
+  },
+  "parchment-fibre-narration": {
+   "p0.5": "#ded4c1",
+   "n": 64735
+  },
+  "parchment-fibre-room": {
+   "p0.5": "#ded3c0",
+   "n": 118792
+  },
+  "parchment-fibre-source-card": {
+   "p0.5": "#ddd3bf",
+   "n": 191520
+  },
+  "stone-noun-stat-block": {
+   "p0.5": "#c7ccd2",
+   "n": 101304
+  },
+  "stone-party-panel": {
+   "p0.5": "#c8cdd3",
+   "n": 49776
+  },
+  "stone-statblock-source-card": {
+   "p0.5": "#c8cfd2",
+   "n": 347760
+  }
+ },
+ "dark": {
+  "page": {
+   "p0.5": "#1b1916",
+   "p99.5": "#28221a",
+   "n": 1792000
+  },
+  "parchment-fibre-narration": {
+   "p0.5": "#342d27",
+   "p99.5": "#463a28",
+   "n": 64735
+  },
+  "parchment-fibre-room": {
+   "p0.5": "#352c25",
+   "p99.5": "#473a28",
+   "n": 118792
+  },
+  "parchment-fibre-source-card": {
+   "p0.5": "#322b22",
+   "p99.5": "#473b29",
+   "n": 191520
+  },
+  "stone-noun-stat-block": {
+   "p0.5": "#25292e",
+   "p99.5": "#2e3236",
+   "n": 101304
+  },
+  "stone-party-panel": {
+   "p0.5": "#252b32",
+   "p99.5": "#2e3236",
+   "n": 49776
+  },
+  "stone-statblock-source-card": {
+   "p0.5": "#24292c",
+   "p99.5": "#2e3236",
+   "n": 347760
+  }
+ }
+}

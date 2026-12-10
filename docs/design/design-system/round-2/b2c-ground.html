@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B2c — Ground · TASK-0389 design system round 2</title>
+<style>
+:root{
+ --bg:#efe3c6;--surface:#fffdf8;--sunk:#ebdfc2;--ink:#1f1c18;--muted:#5c564d;--link:#1d4f8c;--accent:#8c2f1f;--accent-fill:#1d4f8c;--on-accent:#ffffff;
+ --ok:#2b6a3f;--proc:#82560a;--danger:#9b2c1c;--ring:#1d4f8c;--input:#857d70;
+ --spell:#5a3ea6;--condition:#4a6809;--action:#16653d;--rule:#7a5806;--item:#7a4320;--monster:#a1261b;
+ --border:#dcd5c8;--ok-surface:#e3f3e8;--proc-surface:#fbeecb;--danger-surface:#fbe7e2;--mark:#f3e3b5;
+ --font-serif:ui-serif,"Iowan Old Style",Charter,"Bitstream Charter",Cambria,Georgia,serif;--font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+ --radius:4px;--parch:#efe3c6;--parch-sunk:#ebdfc2;--parch-rule:#cdb88a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ --bg:#2a241b;--surface:#332c22;--sunk:#3b3327;--ink:#ece6db;--muted:#b0a899;--link:#9cc2f2;--accent:#ec9a85;--accent-fill:#9cc2f2;--on-accent:#10233b;
+ --ok:#93d3a7;--proc:#e3b553;--danger:#f2a493;--ring:#9cc2f2;--input:#878073;
+ --spell:#bba8f6;--condition:#b6d16b;--action:#82d3a6;--rule:#e2bf5e;--item:#dcaa7f;--monster:#f39d8f;
+ --border:#38332c;--ok-surface:#1c3327;--proc-surface:#3a2f14;--danger-surface:#3a1f1a;--mark:#4a3d1c;--parch:#2a241b;--parch-sunk:#3b3327;--parch-rule:#5a4c35;color-scheme:dark}}
+:root[data-theme=dark]{
+ --bg:#2a241b;--surface:#332c22;--sunk:#3b3327;--ink:#ece6db;--muted:#b0a899;--link:#9cc2f2;--accent:#ec9a85;--accent-fill:#9cc2f2;--on-accent:#10233b;
+ --ok:#93d3a7;--proc:#e3b553;--danger:#f2a493;--ring:#9cc2f2;--input:#878073;
+ --spell:#bba8f6;--condition:#b6d16b;--action:#82d3a6;--rule:#e2bf5e;--item:#dcaa7f;--monster:#f39d8f;
+ --border:#38332c;--ok-surface:#1c3327;--proc-surface:#3a2f14;--danger-surface:#3a1f1a;--mark:#4a3d1c;--parch:#2a241b;--parch-sunk:#3b3327;--parch-rule:#5a4c35;color-scheme:dark}
+:root[data-floor]{--font-serif:serif;--font-sans:sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 var(--font-sans)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+button{font:inherit;font-size:.85rem;color:var(--ink);background:var(--surface);border:1px solid var(--input);border-radius:var(--radius);padding:3px 10px;min-height:28px;cursor:pointer}
+button:hover{background:var(--sunk)}
+button[aria-pressed=true]{background:var(--accent-fill);color:var(--on-accent);border-color:var(--accent-fill)}
+mark{background:var(--mark);color:inherit;padding:0 2px;border-radius:2px}
+.num,.mono{font-family:var(--font-mono);font-size:13px;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--font-sans);font-weight:600}
+/* page chrome */
+.chrome{background:var(--surface);border-bottom:1px solid var(--border);padding:8px 16px;display:grid;gap:4px}
+.chrome-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.option-name{font-size:1.05rem;margin:0;font-variant-caps:all-small-caps;letter-spacing:.06em}
+.chrome-link{font-size:.8rem;color:var(--link)}
+.thesis,.risk{margin:0;font-size:.8rem;color:var(--muted);line-height:1.35;max-width:110ch}
+.chrome-controls{display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center}
+.switcher,.toggle-group{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.control-label{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.switcher button,.toggle-group button{padding:1px 8px;font-size:.78rem;min-height:26px}
+/* app shell */
+.view{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;padding:14px 16px;max-width:1280px;margin:0 auto}
+.view-ask{grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+.view-library{grid-template-columns:minmax(0,760px)}
+.stream-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stream{display:flex;flex-direction:column;gap:10px}
+.line,.room,.roll-row,.initiative,.turn-banner{border-radius:var(--radius);padding:6px 10px}
+.speaker{font-weight:700;font-size:.82rem}
+.speaker small{font-weight:400;color:var(--muted);margin-left:6px}
+.line-p{margin:0}
+/* room: surface, hairline, small-caps heading over 2px rule */
+.room{background:var(--surface);border:1px solid var(--border);padding:8px 12px}
+.room-name{font-size:1.05rem;margin:0 0 6px;padding-bottom:3px;border-bottom:2px solid var(--accent);color:var(--ink);font-variant-caps:all-small-caps;letter-spacing:.06em}
+.room p{margin:2px 0}
+.room p:not(.ways){font-family:var(--font-serif);font-size:16.5px;line-height:1.6;max-width:68ch}
+.ways{font-size:.85rem;font-family:var(--font-sans)}
+.way{border:0;background:none;color:var(--link);text-decoration:underline;padding:0;min-height:0;font:inherit;border-radius:2px}
+/* narration: unboxed serif prose, sans DM label */
+.line-narration,.line-dm-voice{background:none;padding:2px 0;max-width:68ch}
+.line-narration .speaker,.line-dm-voice .speaker{font-family:var(--font-sans);font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+.line-narration .speaker small,.line-dm-voice .speaker small{font-size:12px}
+.line-narration .line-p,.line-dm-voice .line-p{font-family:var(--font-serif);font-size:16.5px;line-height:1.6}
+.line-dm-voice .line-p{font-style:italic}
+/* in character: sans speaker, serif italic quotes */
+.line-ic{padding:2px 0}
+.line-ic .speaker{font-family:var(--font-sans);font-weight:700}
+.line-ic .line-p{font-family:var(--font-serif);font-style:italic;font-size:16.5px;line-height:1.6}
+.line-ic .line-p::before{content:"\201C"}.line-ic .line-p::after{content:"\201D"}
+/* table talk */
+.line-ooc{color:var(--muted);padding:2px 0}
+.line-ooc .line-p{font-family:var(--font-sans)}
+.chip{display:inline-block;font-style:normal;font-weight:600;font-size:.7rem;border:1px solid var(--border);border-radius:var(--radius);padding:0 6px;margin-right:6px;color:var(--muted)}
+.line-aside{color:var(--muted);border-left:1px solid var(--border);font-size:13.5px;padding:2px 10px}
+.line-aside .speaker{color:var(--muted)}
+.confirm-row{background:var(--surface);border:1px solid var(--ink);padding:0;overflow:hidden;border-radius:var(--radius)}
+.confirm-head{background:var(--sunk);color:var(--ink);border-bottom:1px solid var(--ink);font-weight:600;font-size:.85rem;font-variant-caps:all-small-caps;letter-spacing:.06em;padding:3px 10px}
+.confirm-body{padding:8px 10px;display:flex;flex-direction:column;gap:8px}
+.confirm-text{margin:0;font-weight:600}
+.confirm-actions{display:flex;gap:8px;flex-wrap:wrap}
+.confirm-actions .confirm-yes{background:var(--accent-fill);color:var(--on-accent);border-color:var(--accent-fill);font-weight:700;padding:5px 16px}
+.confirm-done{color:var(--ok);font-weight:600;font-size:.9rem;margin:0;padding:0 10px}
+.roll-row{background:var(--sunk);border:1px solid var(--border);font-size:.9rem}
+.roll-line{margin:0;font-family:var(--font-sans)}
+.roll-total{font-family:var(--font-mono);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.roll-outcome{font-weight:700;color:var(--ok)}
+.roll-why{margin:6px 0 0;padding:6px 0 0;border-top:1px solid var(--accent);display:grid;grid-template-columns:auto 1fr;gap:3px 14px;color:var(--ink);font-size:.88rem}
+.roll-why dt{font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+.roll-why dd{margin:0}
+.initiative{background:none;border:0;padding:0;font-size:.88rem}
+.initiative h3{margin:0 0 4px;font-size:.9rem;font-variant-caps:all-small-caps;letter-spacing:.06em;color:var(--muted);padding-bottom:2px;border-bottom:1px solid var(--accent)}
+.initiative ol{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.initiative li{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2px 10px}
+.initiative li.now{background:var(--accent-fill);color:var(--on-accent);border-color:var(--accent-fill);font-weight:700}
+.turn-banner{background:var(--surface);border:1px solid var(--border);font-weight:600;margin:0}
+.strip{margin:0;padding:4px 10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-wrap:wrap;gap:2px 14px;font-family:var(--font-sans);font-size:13px}
+.strip b{color:var(--accent)}
+.mini-strip{display:none;margin:0;padding:4px 10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font-sans);font-size:13px;font-variant-numeric:tabular-nums}
+.composer{display:flex;flex-direction:column;gap:6px}
+.composer-row{display:flex;gap:8px;align-items:center}
+.composer input{flex:1;min-width:0;font:inherit;border:1px solid var(--input);border-radius:var(--radius);padding:7px 10px;background:var(--surface);color:var(--ink)}
+.composer input::placeholder{color:var(--muted)}
+.send{background:var(--accent-fill);color:var(--on-accent);border-color:var(--accent-fill);font-weight:700;padding:6px 14px;border-radius:var(--radius)}
+.send:hover{background:var(--accent-fill);filter:brightness(1.1)}
+.refusal{margin:0;padding:6px 10px;border-radius:var(--radius);background:var(--danger-surface);color:var(--danger);border:1px solid var(--danger);font-weight:600;font-size:.9rem}
+.interrupted{border:1px solid var(--proc);background:var(--surface);border-radius:var(--radius);padding:6px 10px;display:flex;flex-direction:column;gap:4px;font-family:var(--font-sans)}
+.interrupted-tag{align-self:flex-start;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:var(--proc-surface);color:var(--proc);border:1px solid var(--proc);border-radius:var(--radius);padding:0 8px}
+.interrupted-note{margin:0;font-size:.85rem;color:var(--muted)}
+.interrupted-actions{display:flex;gap:8px;align-items:center}
+/* margin */
+.margin{display:flex;flex-direction:column;gap:10px}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:.85rem}
+.panel h2{font-size:.9rem;font-variant-caps:all-small-caps;letter-spacing:.06em;color:var(--ink);margin:0 0 4px;padding-bottom:3px;border-bottom:2px solid var(--accent)}
+.panel p{margin:0}
+.party-row{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:3px 0;border-top:1px solid var(--border)}
+.party-row:first-of-type{border-top:0}
+.party-name{font-weight:700}
+.party-role{color:var(--muted);font-size:.78rem;font-weight:400}
+.party-stats{font-family:var(--font-mono);font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+/* entity links */
+.entity{border:0;background:none;padding:0;min-height:0;font:inherit;text-decoration:underline dotted;text-underline-offset:3px;border-radius:2px;color:var(--link);cursor:pointer}
+.entity:hover{background:var(--mark)}
+.entity .glyph{margin-right:.2em;text-decoration:none;display:inline-block}
+.entity-spell{color:var(--spell)}.entity-condition{color:var(--condition)}.entity-action{color:var(--action)}
+.entity-rule{color:var(--rule)}.entity-item{color:var(--item)}.entity-monster{color:var(--monster)}
+.entity-type{color:var(--muted);font-size:.78rem;margin-left:.4em}
+/* citations: superscript numeral, no box */
+.cite{display:inline;vertical-align:super;font-size:.72em;line-height:1;font-family:var(--font-mono);font-weight:700;color:var(--accent);background:none;border:0;border-radius:2px;padding:0 1px;min-height:0;margin:0 1px}
+.cite:hover{background:var(--mark)}
+.cite-text{font-size:.85rem;color:var(--muted);margin-left:4px}
+/* noun expansion + stat blocks */
+.noun-expansion{margin:8px 0 2px;border:1px solid var(--border);border-top:1px solid var(--accent);background:var(--surface);border-radius:var(--radius);padding:6px 12px;font-family:var(--font-sans);font-size:.9rem;color:var(--ink);max-width:520px}
+.statblock-name{margin:0;font-size:1.05rem;font-variant-caps:all-small-caps;letter-spacing:.06em;padding-bottom:2px;border-bottom:1px solid var(--accent)}
+.statblock-meta{margin:2px 0 4px;color:var(--muted);font-size:.85rem;font-style:italic}
+.statblock-line{margin:0;padding:2px 0;font-size:.88rem;border-bottom:1px solid var(--border)}
+.statblock-line .num{font-weight:700}
+.ability-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:6px 0;text-align:center;border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);padding:4px 0}
+.ability{font-size:.82rem}
+.ability b{display:block;font-size:11px;letter-spacing:.06em;color:var(--muted)}
+.ability .num{font-weight:700}
+.statblock-note{margin:4px 0;font-family:var(--font-serif);font-style:italic;font-size:15px}
+.source-line{margin:4px 0 0;font-size:.78rem;color:var(--muted)}
+.statblock-section{margin:10px 0 3px;font-size:.95rem;font-variant-caps:all-small-caps;letter-spacing:.06em;color:var(--ink);border-bottom:1px solid var(--accent)}
+.statblock-action{margin:3px 0;font-size:.88rem;font-family:var(--font-serif);line-height:1.5}
+.statblock-action b{font-style:italic}
+/* ask */
+.ask-page{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ask-title{margin:0;font-size:1.2rem;font-variant-caps:all-small-caps;letter-spacing:.06em;padding-bottom:3px;border-bottom:2px solid var(--accent)}
+.question{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:6px 10px}
+.answer{background:none;border:0;border-left:1px solid var(--border);padding:2px 12px;font-family:var(--font-serif);font-size:16.5px;line-height:1.6;max-width:68ch}
+.answer p{margin:0}
+.status-box{background:var(--sunk);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;color:var(--ink)}
+.status-box p{margin:0}
+.source-pane{display:flex;flex-direction:column;gap:10px;min-width:0}
+.source-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 14px}
+.breadcrumb{margin:0 0 2px;font-size:.82rem;font-variant-caps:all-small-caps;letter-spacing:.06em;color:var(--muted)}
+.passage-kind{display:inline-block;font-family:var(--font-mono);font-size:11px;font-variant-caps:normal;letter-spacing:0;border:1px solid var(--border);border-radius:var(--radius);padding:0 5px;margin-left:6px;color:var(--muted)}
+.passage-title{margin:2px 0 8px;font-size:1.2rem;font-variant-caps:all-small-caps;letter-spacing:.06em;padding-bottom:3px;border-bottom:2px solid var(--accent)}
+.source-card p{margin:0 0 6px;font-family:var(--font-serif);font-size:16.5px;line-height:1.6;max-width:68ch}
+.source-card p.breadcrumb{font-family:var(--font-sans);font-size:.82rem;line-height:1.4}
+.source-card .statblock-meta{font-family:var(--font-sans);font-size:.85rem;line-height:1.4}
+.source-card .statblock-line{font-family:var(--font-sans);font-size:.88rem;line-height:1.45;margin:0}
+.source-card .statblock-action{font-size:15px;line-height:1.5;margin:3px 0}
+.back-link{display:none;border:0;background:none;color:var(--link);text-decoration:underline;padding:0;min-height:0;align-self:flex-start}
+table.passage-table{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-size:13.5px}
+.passage-table th,.passage-table td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.passage-table tbody tr:nth-child(even){background:var(--sunk)}
+.passage-table th{font-weight:600;font-variant-caps:all-small-caps;letter-spacing:.06em;border-bottom:1px solid var(--accent)}
+/* library */
+.library{display:flex;flex-direction:column;gap:10px}
+.library-title{margin:0;font-size:1.3rem;font-variant-caps:all-small-caps;letter-spacing:.06em;padding-bottom:3px;border-bottom:2px solid var(--accent)}
+.library-sub{margin:0;color:var(--muted)}
+.lib-row{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.lib-name{font-weight:700;flex:1;min-width:12ch}
+.pill{font-size:.74rem;font-weight:700;border-radius:var(--radius);padding:0 10px;border:1px solid}
+.pill-ok{background:var(--ok-surface);color:var(--ok);border-color:var(--ok)}
+.pill-proc{background:var(--proc-surface);color:var(--proc);border-color:var(--proc)}
+.pill-danger{background:var(--danger-surface);color:var(--danger);border-color:var(--danger)}
+.stepper{list-style:none;margin:0;padding:0;display:flex;gap:10px;flex-basis:100%;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
+.stepper li[aria-current=step]{font-weight:700;color:var(--proc)}
+.lib-error{flex-basis:100%;margin:0;color:var(--danger);font-size:.85rem;font-weight:600}
+.legend{background:var(--sunk);border:1px solid var(--border);border-radius:var(--radius);padding:8px 12px}
+.legend h2{margin:0 0 4px;font-size:.9rem;font-variant-caps:all-small-caps;letter-spacing:.06em;color:var(--ink);padding-bottom:3px;border-bottom:2px solid var(--accent)}
+.legend ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+/* ---- round 2: parchment marks the world and the books ---- */
+.source-card .breadcrumb{background:var(--parch-sunk);margin:-8px -14px 8px;padding:3px 14px;border-radius:var(--radius) var(--radius) 0 0}
+.passage-table tbody tr:nth-child(even){background:var(--parch-sunk)}
+.ability b{background:var(--parch-sunk);border-radius:2px;padding:1px 0}
+button.cite{display:inline-block;vertical-align:super;background:var(--parch);border:1px solid var(--parch-rule);border-radius:var(--radius);padding:1px 4px;color:var(--accent);line-height:1}
+button.cite:hover{background:var(--mark)}
+.roll-row .cite-text{display:inline-block;background:var(--parch);border:1px solid var(--parch-rule);border-radius:var(--radius);padding:0 6px;color:var(--muted)}
+.line-narration,.line-dm-voice{padding:12px 14px;max-width:68ch}
+.room{padding:12px 14px}
+
+/* B2c: parchment ground; narration/room/panels are sections on it; paper is --surface cards */
+.line-narration,.line-dm-voice{background:none;border:0;border-top:1px solid var(--parch-rule);border-bottom:1px solid var(--parch-rule);padding:10px 2px;border-radius:0}
+.room{background:none;border:0;padding:6px 2px}
+.panel,.strip,.mini-strip,.noun-expansion{background:none;border:0;padding-left:2px;padding-right:2px}
+.mini-strip{padding:4px 2px}
+.source-card{background:var(--parch);border:1px solid var(--parch-rule)}
+.line-ic,.line-ooc,.line-aside{background:var(--surface);border:1px solid var(--border);padding:6px 10px}
+.line-aside{border-left:1px solid var(--border)}
+.roll-row,.status-box,.legend{background:var(--surface)}
+.answer{background:var(--surface);border:1px solid var(--border);padding:8px 12px}
+.composer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:8px}
+.noun-expansion{margin-left:0}
+@media (max-width:700px){
+ .view,.view-ask,.view-library{grid-template-columns:minmax(0,1fr);padding:8px 10px}
+ .margin{display:none}
+ .mini-strip{display:block}
+ .back-link{display:inline-block}
+ .chrome{padding:6px 10px}
+ .thesis,.risk{font-size:.74rem}
+ .ability-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="chrome">
+ <div class="chrome-top">
+  <a class="chrome-link" href="index.html">← Round 1</a>
+  <h1 class="option-name">B2c — Ground</h1>
+ </div>
+ <p class="thesis">Thesis. The whole page ground becomes parchment (#efe3c6). Paper is reserved for the table and the engine: talk, rolls, confirm rows and the composer sit on white paper cards. The inverse of B2b.</p>
+ <p class="risk">Risk. It is the most sourcebook-like but closest to Folio. The table's own rows now look “pasted on”.</p>
+ <div class="chrome-controls">
+  <div class="switcher" role="group" aria-label="Mock state"><span class="control-label">State</span><button type="button" class="state-btn" data-state="1" aria-pressed="true">1 Arrival</button><button type="button" class="state-btn" data-state="2" aria-pressed="false">2 Talk + noun</button><button type="button" class="state-btn" data-state="3" aria-pressed="false">3 Confirm + roll</button><button type="button" class="state-btn" data-state="4" aria-pressed="false">4 Combat</button><button type="button" class="state-btn" data-state="5" aria-pressed="false">5 Interrupted + refusal</button><button type="button" class="state-btn" data-state="6" aria-pressed="false">6 Ask · prose</button><button type="button" class="state-btn" data-state="7" aria-pressed="false">7 Ask · table + stat block</button><button type="button" class="state-btn" data-state="8" aria-pressed="false">8 Ask · refused</button><button type="button" class="state-btn" data-state="9" aria-pressed="false">9 Library</button></div>
+  <div class="toggle-group" role="group" aria-label="Theme"><span class="control-label">Theme</span><button type="button" class="theme-btn" data-theme-set="system" aria-pressed="true">System</button><button type="button" class="theme-btn" data-theme-set="light" aria-pressed="false">Light</button><button type="button" class="theme-btn" data-theme-set="dark" aria-pressed="false">Dark</button></div>
+  <div class="toggle-group" role="group" aria-label="Font floor"><span class="control-label">Font floor</span><button type="button" class="floor-btn" aria-pressed="false">Generic fallback</button></div>
+ </div>
+</header>
+<main>
+<div class="view view-table" data-s="1 2 3 4 5">
+ <section class="stream-col" aria-label="Table">
+  <div class="stream" role="log" aria-label="Table stream">
+   <article class="room" data-s="1 2 3 5" aria-label="Room: Greyhollow Ford ferry-house">
+    <h2 class="room-name">Greyhollow Ford ferry-house</h2>
+    <p>A slate-roofed ferry-house on stilts above a brown, fast river. Its bell rope hangs cut a yard above the floor.</p>
+    <p class="ways">Ways on: <button type="button" class="way">ladder to the loft</button> · <button type="button" class="way">causeway downriver</button> · <button type="button" class="way">ferry</button></p>
+   </article>
+   <div class="line line-narration" data-s="1 2 3">
+    <div class="speaker">DM <small>narration</small></div>
+    <p class="line-p">The party reaches Greyhollow Ford as the light goes amber. The ferry is chained, the ferry-house door hangs open, and the bell that should have rung for them is silent.</p>
+   </div>
+   <div class="line line-ic" data-s="2">
+    <div class="speaker">Tamsin <small>in character</small></div>
+    <p class="line-p">Wenna? We heard the bell's gone quiet. We're here to help.</p>
+   </div>
+   <div class="line line-ooc" data-s="2">
+    <div class="speaker"><span class="chip">table talk</span>Kestrel</div>
+    <p class="line-p">brb, getting tea</p>
+   </div>
+   <div class="line line-narration" data-s="2">
+    <div class="speaker">DM <small>narration</small></div>
+    <p class="line-p">Wenna jerks her chin at the smoke rising from the reeds downriver. “That's <button type="button" class="entity entity-monster" data-expand="expand-snag" aria-expanded="true" aria-controls="expand-snag"><span class="glyph" aria-hidden="true">☠</span>Snag</button>'s lot. They took the clapper off my bell, by the old water.”</p>
+    <div class="noun-expansion" id="expand-snag">
+     <h3 class="statblock-name">Snag — Goblin Boss</h3>
+     <p class="statblock-meta">Small Fey (Goblinoid), Chaotic Neutral</p>
+     <p class="statblock-line"><b>AC</b> <span class="num">17</span> · <b>HP</b> <span class="num">21 (6d6)</span> · <b>Speed</b> <span class="num">30 ft.</span></p>
+     <div class="ability-grid"><div class="ability"><b>STR</b><span class="num">10 +0</span></div><div class="ability"><b>DEX</b><span class="num">15 +2</span></div><div class="ability"><b>CON</b><span class="num">10 +0</span></div><div class="ability"><b>INT</b><span class="num">10 +0</span></div><div class="ability"><b>WIS</b><span class="num">8 −1</span></div><div class="ability"><b>CHA</b><span class="num">10 +0</span></div></div>
+     <p class="statblock-note">Carries a bell clapper on a thong.</p>
+     <p class="source-line">SRD 5.2.1 · Monsters A–Z · p. 290</p>
+    </div>
+   </div>
+   <div class="line confirm-row" data-s="3" role="group" aria-label="DM confirm">
+    <div class="confirm-head">DM · Confirm this action</div>
+    <div class="confirm-body"><p class="confirm-text">Kestrel climbs the ladder to the loft, quietly — Stealth. Is this right?</p><div class="confirm-actions"><button type="button" class="confirm-yes">👍 Yes</button><button type="button" class="confirm-no">Not quite</button></div></div>
+   </div>
+   <p class="confirm-done" data-s="3">✓ Confirmed by Kestrel.</p>
+   <div class="roll-row roll-collapsed" data-s="3"><p class="roll-line">Kestrel — Stealth <span class="roll-total">17</span> · <span class="roll-outcome">Check passed</span></p></div>
+   <div class="line line-aside" data-s="3">
+    <div class="speaker">DM <small>aside</small></div>
+    <p class="line-p">Wenna's line keeps her eyes on the door, not the ladder.</p>
+   </div>
+   <div class="line line-dm-voice" data-s="3">
+    <div class="speaker">Wenna Marsh <small>DM voice</small></div>
+    <p class="line-p">“Who's asking? …Three of you. Fine. Come up slow.”</p>
+   </div>
+   <article class="room" data-s="4" aria-label="Room: The reed-camp">
+    <h2 class="room-name">The reed-camp</h2>
+    <p>A mud island thirty feet across, ringed by reeds; the fire gives <button type="button" class="entity entity-rule"><span class="glyph" aria-hidden="true">§</span>half cover</button> to anyone behind it.</p>
+    <p class="ways">Ways on: <button type="button" class="way">back along the causeway</button> · <button type="button" class="way">into the reeds</button></p>
+   </article>
+   <div class="initiative" data-s="4"><h3>Initiative</h3><ol><li class="now">Kestrel (now)</li><li>Snag (next)</li><li>Tamsin</li><li>Goblin lookout</li><li>Brother Odo</li><li>Goblin with a pot-helm</li><li>Goblin by the fire</li></ol></div>
+   <p class="turn-banner" data-s="4">Round 1 · Kestrel's turn · Action ○ · Bonus ○ · Move 30 ft</p>
+   <div class="roll-row roll-expanded" data-s="4">
+    <p class="roll-line">Kestrel — Shortbow vs Goblin lookout · <span class="roll-total">19</span> · <span class="roll-outcome">Hit</span></p>
+    <dl class="roll-why">
+     <dt>Attack</dt><dd><span class="num">d20 (14) + 5 = 19</span></dd>
+     <dt>Bonus</dt><dd>DEX +3, Proficiency +2</dd>
+     <dt>Target</dt><dd>AC 15 (Goblin Warrior) · no cover</dd>
+     <dt>Damage</dt><dd><span class="num">1d6 (4) + 3 = 7</span> Piercing</dd>
+     <dt>Rule</dt><dd>Ranged attack roll <span aria-hidden="true">⟶</span> <button type="button" class="cite" aria-label="Citation 1: SRD 5.2.1, Weapons, Shortbow, page 91">[1]</button><span class="cite-text">SRD 5.2.1 › Weapons › Shortbow, p. 91</span></dd>
+     <dt>Engine</dt><dd><code class="mono">attack.ranged</code> <span aria-hidden="true">⟶</span> <code class="mono">damage.apply</code></dd>
+    </dl>
+   </div>
+   <div class="line line-narration" data-s="5">
+    <div class="speaker">DM <small>narration</small></div>
+    <p class="line-p">Snag hisses something in Goblin and the lookout drops—</p>
+    <div class="interrupted"><span class="interrupted-tag">Interrupted</span><p class="interrupted-note">The DM stopped mid-narration.</p><div class="interrupted-actions"><button type="button" class="retry">Retry</button></div></div>
+   </div>
+  </div>
+  <p class="strip" role="status" aria-label="Your status"><span><b>Kestrel</b></span><span>HP 9/9</span><span>AC 14</span><span>Conditions: none</span><span data-s="1 2 3 5">Turn: free play</span><span data-s="4">Turn: combat, round 1</span></p>
+  <p class="mini-strip" role="status" aria-label="Party mini-strip">Kestrel 9/9 · Tamsin 13/13 · Odo 10/10 · Order: Kestrel › Snag › …</p>
+  <form class="composer" onsubmit="return false">
+   <p class="refusal" role="alert" data-s="5">Can't do that yet: it isn't your turn. Kestrel acts after Snag.</p>
+   <div class="composer-row"><label class="control-label" for="line-input">Kestrel</label><input id="line-input" type="text" autocomplete="off" placeholder="Say or act as Kestrel…"><button type="button" class="send">Send</button></div>
+  </form>
+ </section>
+ <aside class="margin" aria-label="Party margin">
+  <section class="panel" aria-labelledby="party-h">
+   <h2 id="party-h">Party</h2>
+   <div class="party-row"><span class="party-name">Kestrel <span class="party-role">Rogue · you</span></span><span class="party-stats">HP 9/9 · AC 14</span></div>
+   <div class="party-row"><span class="party-name">Tamsin Vale <span class="party-role">Fighter · human</span></span><span class="party-stats">HP 13/13 · AC 16</span></div>
+   <div class="party-row"><span class="party-name">Brother Odo <span class="party-role">Cleric · AI</span></span><span class="party-stats">HP 10/10 · AC 16</span></div>
+   <div class="party-row"><span class="party-role">Odo spell slots</span><span class="party-stats">1st ×2</span></div>
+  </section>
+  <section class="panel" aria-labelledby="turn-h">
+   <h2 id="turn-h">Turn order &amp; conditions</h2>
+   <p data-s="1 2 3 5">Not in combat. Conditions: none.</p>
+   <p data-s="4">Round 1 · Kestrel now, Snag next. Conditions: none.</p>
+  </section>
+ </aside>
+</div>
+<div class="view view-ask" data-s="6 7 8">
+ <section class="ask-page" id="answer" aria-label="Ask">
+  <h2 class="ask-title">Ask</h2>
+  <div class="question" data-s="6 7"><div class="speaker">Operator <small>question</small></div><p class="line-p">Does the fire give the goblins cover against my shortbow?</p></div>
+  <div class="answer" data-s="6 7" aria-label="Answer"><p>Yes — half cover, if the fire is between you and the goblin. Half cover gives +2 to AC and Dexterity saving throws <button type="button" class="cite" data-cite="7" aria-label="Citation 1: SRD 5.2.1, Playing the Game, Combat, Cover, table">[1]</button>. Cover counts only when the attack comes from the far side of the obstacle <button type="button" class="cite" data-cite="6" aria-label="Citation 2: SRD 5.2.1, Playing the Game, Combat, Cover, prose">[2]</button>. Degrees don't stack; only the most protective applies <button type="button" class="cite" data-cite="6" aria-label="Citation 2: SRD 5.2.1, Playing the Game, Combat, Cover, prose">[2]</button>.</p></div>
+  <div class="question" data-s="8"><div class="speaker">Operator <small>question</small></div><p class="line-p">What's the goblin boss's lair action?</p></div>
+  <div class="status-box" data-s="8" role="status"><p>Nothing in your library covers this. Try rephrasing, or import the book it's from.</p></div>
+  <div class="question" data-s="8"><div class="speaker">Operator <small>question</small></div><p class="line-p">What can a goblin boss do as a bonus action?</p></div>
+  <div class="answer" data-s="8" aria-label="Answer"><p>A Goblin Boss can use Nimble Escape to Disengage or</p><div class="interrupted"><span class="interrupted-tag">Interrupted</span><p class="interrupted-note">Connection lost.</p><div class="interrupted-actions"><button type="button" class="retry">Retry</button></div></div></div>
+ </section>
+ <aside class="source-pane" data-s="6 7" aria-label="Source pane">
+  <button type="button" class="back-link" data-back="answer">← Back to answer</button>
+  <section class="source-card" data-s="6" aria-label="Source [2]">
+   <p class="breadcrumb">SRD 5.2.1 › Playing the Game › Combat › Cover · p. 15<span class="passage-kind">prose</span></p>
+   <h2 class="passage-title">Cover</h2>
+   <p>Walls, trees, creatures, and other obstacles can provide cover, making a target more difficult to harm. As detailed in the Cover table, there are three degrees of cover, each of which gives a different benefit to a target.</p>
+   <p><mark>A target can benefit from cover only when an attack or other effect originates on the opposite side of the cover.</mark> If a target is behind multiple sources of cover, only the most protective degree of cover applies; the degrees aren’t added together. For example, if a target is behind a creature that gives Half Cover and a tree trunk that gives Three-Quarters Cover, the target has Three-Quarters Cover.</p>
+  </section>
+  <section class="source-card" data-s="7" aria-label="Source [1]">
+   <p class="breadcrumb">SRD 5.2.1 › Playing the Game › Combat › Cover · p. 15<span class="passage-kind">table</span></p>
+   <h2 class="passage-title">Cover</h2>
+   <table class="passage-table"><thead><tr><th scope="col">Degree</th><th scope="col">Benefit to Target</th><th scope="col">Offered By …</th></tr></thead><tbody>
+    <tr><td><mark>Half</mark></td><td><mark>+2 bonus to AC and Dexterity saving throws</mark></td><td><mark>Another creature or an object that covers at least half of the target</mark></td></tr>
+    <tr><td>Three-Quarters</td><td>+5 bonus to AC and Dexterity saving throws</td><td>An object that covers at least three-quarters of the target</td></tr>
+    <tr><td>Total</td><td>Can’t be targeted directly</td><td>An object that covers the whole target</td></tr>
+   </tbody></table>
+  </section>
+  <section class="source-card statblock" data-s="7" aria-label="Source: Goblin Boss">
+   <p class="breadcrumb">SRD 5.2.1 › Monsters A–Z › Goblin Boss · p. 290<span class="passage-kind">statBlock</span></p>
+   <h2 class="passage-title">Goblin Boss</h2>
+   <p class="statblock-meta">Small Fey (Goblinoid), Chaotic Neutral</p>
+   <p class="statblock-line"><b>AC</b> <span class="num">17</span> · <b>Initiative</b> <span class="num">+2 (12)</span> · <b>HP</b> <span class="num">21 (6d6)</span> · <b>Speed</b> <span class="num">30 ft.</span></p>
+   <div class="ability-grid"><div class="ability"><b>STR</b><span class="num">10 +0</span></div><div class="ability"><b>DEX</b><span class="num">15 +2</span></div><div class="ability"><b>CON</b><span class="num">10 +0</span></div><div class="ability"><b>INT</b><span class="num">10 +0</span></div><div class="ability"><b>WIS</b><span class="num">8 −1</span></div><div class="ability"><b>CHA</b><span class="num">10 +0</span></div></div>
+   <p class="statblock-line"><b>Skills</b> Stealth +6</p>
+   <p class="statblock-line"><b>Gear</b> Chain Shirt, Scimitar, Shield, Shortbow</p>
+   <p class="statblock-line"><b>Senses</b> Darkvision 60 ft.; Passive Perception 9</p>
+   <p class="statblock-line"><b>Languages</b> Common, Goblin</p>
+   <p class="statblock-line"><b>CR</b> 1 (XP 200; PB +2)</p>
+   <h3 class="statblock-section">Actions</h3>
+   <p class="statblock-action"><b>Multiattack.</b> The goblin makes two attacks, using Scimitar or Shortbow in any combination.</p>
+   <p class="statblock-action"><b>Scimitar.</b> Melee Attack Roll: +4, reach 5 ft. 5 (1d6 + 2) Slashing damage, plus 2 (1d4) Slashing damage if the attack roll had Advantage.</p>
+   <p class="statblock-action"><b>Shortbow.</b> Ranged Attack Roll: +4, range 80/320 ft. 5 (1d6 + 2) Piercing damage, plus 2 (1d4) Piercing damage if the attack roll had Advantage.</p>
+   <h3 class="statblock-section">Bonus Actions</h3>
+   <p class="statblock-action"><b>Nimble Escape.</b> The goblin takes the Disengage or Hide action.</p>
+   <h3 class="statblock-section">Reactions</h3>
+   <p class="statblock-action"><b>Redirect Attack.</b> Trigger: A creature the goblin can see makes an attack roll against it. Response: The goblin chooses a Small or Medium ally within 5 feet of itself. The goblin and that ally swap places, and the ally becomes the target of the attack instead.</p>
+  </section>
+ </aside>
+</div>
+<div class="view view-library" data-s="9">
+ <section class="library" aria-label="Library">
+  <h2 class="library-title">Library</h2>
+  <p class="library-sub">Rulebooks you've imported. Only you can see them.</p>
+  <div class="lib-row"><span class="lib-name">SRD 5.2.1</span><span class="pill pill-ok">Ready</span></div>
+  <div class="lib-row"><span class="lib-name">Player's Handbook (2024)</span><span class="pill pill-proc">Ingesting · embed</span><ol class="stepper" aria-label="Ingest steps"><li>extract ✓</li><li>parse ✓</li><li>store ✓</li><li aria-current="step">embed (current)</li></ol></div>
+  <div class="lib-row"><span class="lib-name">Homebrew — The Old Water</span><span class="pill pill-danger">Failed</span><p class="lib-error">Couldn't parse page 12.</p></div>
+  <section class="legend" aria-labelledby="legend-h">
+   <h2 id="legend-h">Entity legend</h2>
+   <ul>
+    <li><button type="button" class="entity entity-spell"><span class="glyph" aria-hidden="true">✦</span>Guiding Bolt</button><span class="entity-type">spell</span></li>
+    <li><button type="button" class="entity entity-condition"><span class="glyph" aria-hidden="true">◐</span>Prone</button><span class="entity-type">condition</span></li>
+    <li><button type="button" class="entity entity-action"><span class="glyph" aria-hidden="true">➤</span>Hide</button><span class="entity-type">action</span></li>
+    <li><button type="button" class="entity entity-rule"><span class="glyph" aria-hidden="true">§</span>Cover</button><span class="entity-type">rule</span></li>
+    <li><button type="button" class="entity entity-item"><span class="glyph" aria-hidden="true">⚒</span>Shortbow</button><span class="entity-type">item</span></li>
+    <li><button type="button" class="entity entity-monster"><span class="glyph" aria-hidden="true">☠</span>Goblin Boss</button><span class="entity-type">monster</span></li>
+   </ul>
+  </section>
+ </section>
+</div>
+</main>
+<script>
+(function(){
+var D=document,de=D.documentElement,state=1;
+function $$(s){return Array.prototype.slice.call(D.querySelectorAll(s))}
+function params(){return new URLSearchParams(location.hash.slice(1))}
+function write(){var p=new URLSearchParams();p.set('state',state);var t=de.getAttribute('data-theme');if(t)p.set('theme',t);if(de.hasAttribute('data-floor'))p.set('floor','1');history.replaceState(null,'','#'+p.toString())}
+function setState(n){state=n;
+ $$('[data-s]').forEach(function(e){e.hidden=e.getAttribute('data-s').split(' ').indexOf(String(n))<0});
+ $$('.state-btn').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.state===n))});
+ $$('[data-expand]').forEach(function(b){var t=D.getElementById(b.dataset.expand);b.setAttribute('aria-expanded',String(!!t&&!t.hidden))});
+ write()}
+function setTheme(t){if(t==='light'||t==='dark')de.setAttribute('data-theme',t);else de.removeAttribute('data-theme');
+ $$('.theme-btn').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeSet===(t==='light'||t==='dark'?t:'system')))});write()}
+function setFloor(on){if(on)de.setAttribute('data-floor','1');else de.removeAttribute('data-floor');
+ $$('.floor-btn').forEach(function(b){b.setAttribute('aria-pressed',String(!!on))});write()}
+D.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.state)return setState(+b.dataset.state);
+ if(b.dataset.themeSet)return setTheme(b.dataset.themeSet);
+ if(b.classList.contains('floor-btn'))return setFloor(!de.hasAttribute('data-floor'));
+ if(b.dataset.cite)return setState(+b.dataset.cite);
+ if(b.dataset.back){var a=D.getElementById(b.dataset.back);if(a)a.scrollIntoView();return}
+ if(b.dataset.expand){var t=D.getElementById(b.dataset.expand);t.hidden=!t.hidden;b.setAttribute('aria-expanded',String(!t.hidden))}});
+var p=params();setTheme(p.get('theme'));setFloor(p.get('floor')==='1');setState(+p.get('state')||1);
+addEventListener('hashchange',function(){var q=params();setTheme(q.get('theme'));setFloor(q.get('floor')==='1');setState(+q.get('state')||1)});
+})();
+</script>
+</body>
+</html>

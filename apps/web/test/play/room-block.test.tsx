@@ -58,3 +58,15 @@ test("a way is a button that drafts its text and sends nothing; text without a d
   expect(calls).toEqual(["/move north"]);
   expect(renderToStaticMarkup(<RoomBlock room={r} />)).not.toContain("<button");
 });
+
+test("the room is parchment-fibre with end caps, a section heading, serif prose and sans lines", () => {
+  const html = renderToStaticMarkup(
+    <RoomBlock room={room([{ label: "Stairs", draft: "x" }])} />,
+  );
+  expect(html).toMatch(/<section[^>]*class="parchment-fibre end-caps/);
+  expect(html).not.toMatch(/bg-card|rounded-md|border-border|\bp-3\b/);
+  expect(html).toMatch(/<h3 class="section-heading/);
+  expect(html).toMatch(/<p class="mt-1 font-serif">Damp stone\./);
+  expect(html).toMatch(/<p class="mt-1 font-sans">Ways on/);
+  expect(html).toMatch(/font-sans text-muted-foreground">Party:/);
+});

@@ -1,0 +1,135 @@
+/*
+ * Material classes (spec 142, contracts/materials.md). Reference: the round-5
+ * block of docs/design/design-system/round-5/b5b-mechanics.html.
+ * Every rule sits in @layer components, so Tailwind utilities override it.
+ * A surface that gains a material class drops its bg-*, border*, rounded-*,
+ * shadow-* and padding utilities.
+ */
+@layer components {
+  /* Material hooks: each class sets the ground, texture, vignette, frame, cap and cells. */
+  .parchment-fibre,
+  .parchment-mottle,
+  .stone {
+    position: relative;
+    background:
+      var(--tex),
+      radial-gradient(ellipse at 50% 40%, transparent 55%, var(--vig) 100%),
+      var(--tex-lf), var(--base);
+    border: 1px solid var(--fr);
+    outline: 1px solid var(--fr);
+    outline-offset: -4px;
+    border-radius: var(--radius-material);
+    box-shadow: var(--lift);
+    padding: 12px 16px;
+  }
+
+  .parchment-fibre {
+    --tex: var(--tex-fibre);
+    --tex-lf: var(--tex-fibre-lf);
+    /* Layers: two grain tiles, vignette, opaque big tile (a 512px file shown at 1024px). */
+    background-size: auto, auto, auto, 1024px;
+    --vig: var(--parchment-vignette);
+    --base: var(--parchment);
+    --fr: var(--frame);
+    --c1: var(--cell);
+    --c2: var(--cell2);
+    --capc: var(--cap);
+  }
+
+  .parchment-mottle {
+    --tex: var(--tex-parchment-mottle);
+    --tex-lf: var(--tex-parchment-mottle-lf);
+    background-size: auto, auto, 1024px;
+    --vig: var(--parchment-vignette);
+    --base: var(--parchment);
+    --fr: var(--frame);
+    --c1: var(--cell);
+    --c2: var(--cell2);
+    --capc: var(--cap);
+  }
+
+  .stone {
+    --tex: var(--tex-stone-mottle);
+    --tex-lf: var(--tex-stone-mottle-lf);
+    background-size: auto, auto, 1024px;
+    --vig: var(--stone-vignette);
+    --base: var(--stone);
+    --fr: var(--stone-frame);
+    --c1: var(--stone-cell);
+    --c2: var(--stone-cell2);
+    --capc: var(--stone-cap);
+  }
+
+  /* Citation chip: flat fill, no texture, no lift. */
+  .stone-chip {
+    background: var(--stone);
+    border: 1px solid var(--stone-frame);
+    border-radius: 3px;
+    box-shadow: none;
+  }
+
+  /* End caps: use with a material class. Top and bottom rules plus diamonds. */
+  .end-caps {
+    border: 0;
+    border-top: 2px solid var(--capc);
+    border-bottom: 2px solid var(--capc);
+    outline: 0;
+    border-radius: 0;
+  }
+  .end-caps::before,
+  .end-caps::after {
+    content: "";
+    position: absolute;
+    top: -3.5px;
+    bottom: -3.5px;
+    width: 5px;
+    background: var(--capc);
+    clip-path: polygon(
+      50% 0,
+      100% 2.5px,
+      50% 5px,
+      50% calc(100% - 5px),
+      100% calc(100% - 2.5px),
+      50% 100%,
+      0 calc(100% - 2.5px),
+      50% calc(100% - 5px),
+      50% 5px,
+      0 2.5px
+    );
+    pointer-events: none;
+  }
+  .end-caps::before {
+    left: -2.5px;
+  }
+  .end-caps::after {
+    right: -2.5px;
+  }
+
+  /* Section heading: small caps over a 2px rubric rule. */
+  .section-heading {
+    font-family: var(--font-sans);
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.06em;
+    border-bottom: 2px solid var(--rubric);
+  }
+
+  /* The page: textured ground, fixed, scaled so the large tiles do not repeat visibly. */
+  body {
+    background: var(--tex-page), var(--background);
+    background-attachment: fixed;
+    background-size: max(2048px, 100vw, 100vh);
+  }
+}
+
+/* Accessibility drop: flat grounds only. The browser sets colours under forced-colors. */
+@media (forced-colors: active), (prefers-contrast: more) {
+  .parchment-fibre,
+  .parchment-mottle,
+  .stone,
+  .stone-chip,
+  .end-caps,
+  body {
+    background-image: none;
+    box-shadow: none;
+  }
+}

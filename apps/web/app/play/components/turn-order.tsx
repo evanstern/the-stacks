@@ -8,15 +8,18 @@ import type { OrderEntry } from "../view-model.ts";
 export function TurnOrder({
   order,
   label = "Turn order",
+  embedded = false,
 }: {
   order: readonly OrderEntry[];
   label?: string;
+  /** Inside a stone section already: no material of its own. */
+  embedded?: boolean;
 }) {
   if (order.length === 0) return null;
   return (
     <ol
       aria-label={label}
-      className="flex flex-wrap items-center gap-1.5 border-b border-border bg-card px-3 py-2 text-sm"
+      className={`flex flex-wrap items-center gap-1.5 text-sm ${embedded ? "" : "stone"}`}
     >
       {order.map((entry) => (
         <li

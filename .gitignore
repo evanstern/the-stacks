@@ -23,3 +23,11 @@ fixtures/private/
 
 # Playtest harness run directories (specs/032-playtest-harness)
 .playtests/
+
+# Playwright output (texture gates, specs/142)
+test-results/
+playwright-report/
+blob-report/
+
+# Gate outputs are committed evidence (specs/142)
+!docs/design/design-system/build/

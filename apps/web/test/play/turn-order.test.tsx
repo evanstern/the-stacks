@@ -126,3 +126,13 @@ test("the label prop sets the aria-label", () => {
     renderToStaticMarkup(<TurnOrder order={o} label="Initiative" />),
   ).toContain('aria-label="Initiative"');
 });
+
+test("the turn order is a stone block, or bare when embedded in a stone section", () => {
+  const o = [entry({ combatantId: "a", label: "Ana" })];
+  expect(renderToStaticMarkup(<TurnOrder order={o} />)).toMatch(
+    /<ol[^>]*class="[^"]*\bstone\b/,
+  );
+  expect(renderToStaticMarkup(<TurnOrder order={o} embedded />)).not.toMatch(
+    /\bstone\b/,
+  );
+});

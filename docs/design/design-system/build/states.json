@@ -1,0 +1,2709 @@
+{
+  "generatedAt": "2026-12-09T23:14:53.089Z",
+  "origin": "http://127.0.0.1:3389",
+  "engine": "chromium 159.0.8154.6",
+  "fixtures": [
+    "turn-mode-combat",
+    "free-mode-action"
+  ],
+  "minGapRequired": 10,
+  "shots": [
+    {
+      "shot": "states/design-1280-light.png",
+      "page": "/design",
+      "viewport": "1280x900",
+      "theme": "light",
+      "literataFacesLoaded": 2,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [
+        {
+          "kind": "parchment-fibre",
+          "text": "The reed-campA mud island thirty feet ac",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna jerks her chin at the smoke rising",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna Marsh IC “Who's asking? …Three of ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna jerks her chin at the smoke rising",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Snag — Goblin BossSmall Fey (Goblinoid),",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "KestrelYour characterYouRogue 1 · HP 9/9",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "TamsinPlayerFighter 1 · HP 13/13 · AC 16",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Brother OdoAI companionCleric 1 · HP 10/",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "InitiativeKestrelyouSnagnextTamsinGoblin",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Kestrel · HP 9/9 · AC 14 · Conditions: n",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "[5]",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "[6]",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › CombatHea",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Heading",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Prose",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "List",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Sidebar",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Table",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "SRD 5.2.1 › Monsters A–Z › Goblin BossSt",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Stat block",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "parchment-fibre: The reed-campA mud islan",
+          "b": "parchment-fibre: Wenna jerks her chin at ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: Wenna jerks her chin at ",
+          "b": "parchment-fibre: Wenna Marsh IC “Who's as",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "stone: KestrelYour characterYou",
+          "b": "stone: TamsinPlayerFighter 1 · ",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: TamsinPlayerFighter 1 · ",
+          "b": "stone: Brother OdoAI companionC",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Brother OdoAI companionC",
+          "b": "stone: InitiativeKestrelyouSnag",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: InitiativeKestrelyouSnag",
+          "b": "stone: Kestrel · HP 9/9 · AC 14",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "stone: SRD 5.2.1 › Monsters A–Z",
+          "gap": 12,
+          "ok": true
+        }
+      ],
+      "stoneInView": 1,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 1.9467,
+        "p50": "#f7f3ed",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/fixture-turn-mode-combat-1280-light.png",
+      "page": "/play/fixtures/turn-mode-combat",
+      "viewport": "1280x900",
+      "theme": "light",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [
+        {
+          "kind": "stone",
+          "text": "Turn: free play",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "PartyAnaFighter 3 · HP 12/12 · AC 15Bram",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Not in combat.",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Life stateAna: unhurtBram: unhurtGoblin:",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "ConditionsConditions: none.",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "stone: PartyAnaFighter 3 · HP 1",
+          "b": "stone: Not in combat.",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Not in combat.",
+          "b": "stone: Life stateAna: unhurtBra",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Life stateAna: unhurtBra",
+          "b": "stone: ConditionsConditions: no",
+          "gap": 10,
+          "ok": true
+        }
+      ],
+      "stoneInView": 5,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 1.9467,
+        "p50": "#f7f3ed",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/fixture-free-mode-action-1280-light.png",
+      "page": "/play/fixtures/free-mode-action",
+      "viewport": "1280x900",
+      "theme": "light",
+      "literataFacesLoaded": 1,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [
+        {
+          "kind": "parchment-fibre",
+          "text": "UndercroftParty: Ana HP 12/12 AC 15, Bra",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "The tumblers click one by one and the va",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Turn: free play",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "PartyAnaClass and level not recorded · H",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Not in combat.",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Life stateAna: unhurtBram: unhurt",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "ConditionsConditions: none.",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "stone: PartyAnaClass and level ",
+          "b": "stone: Not in combat.",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Not in combat.",
+          "b": "stone: Life stateAna: unhurtBra",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Life stateAna: unhurtBra",
+          "b": "stone: ConditionsConditions: no",
+          "gap": 10,
+          "ok": true
+        }
+      ],
+      "stoneInView": 5,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 1.9467,
+        "p50": "#f7f3ed",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/ask-1280-light.png",
+      "page": "/ask",
+      "viewport": "1280x900",
+      "theme": "light",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [],
+      "gaps": [],
+      "stoneInView": 0,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 1.9467,
+        "p50": "#f7f3ed",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/books-1280-light.png",
+      "page": "/books",
+      "viewport": "1280x900",
+      "theme": "light",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [],
+      "gaps": [],
+      "stoneInView": 0,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 1.9467,
+        "p50": "#f7f3ed",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/design-wide-2560-light.png",
+      "page": "/design",
+      "viewport": "2560x1440",
+      "theme": "light",
+      "literataFacesLoaded": 2,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [
+        {
+          "kind": "parchment-fibre",
+          "text": "The reed-campA mud island thirty feet ac",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna jerks her chin at the smoke rising",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna Marsh IC “Who's asking? …Three of ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna jerks her chin at the smoke rising",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Snag — Goblin BossSmall Fey (Goblinoid),",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "KestrelYour characterYouRogue 1 · HP 9/9",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "TamsinPlayerFighter 1 · HP 13/13 · AC 16",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Brother OdoAI companionCleric 1 · HP 10/",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "InitiativeKestrelyouSnagnextTamsinGoblin",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Kestrel · HP 9/9 · AC 14 · Conditions: n",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "[5]",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "[6]",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › CombatHea",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Heading",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Prose",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "List",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Sidebar",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Table",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "SRD 5.2.1 › Monsters A–Z › Goblin BossSt",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Stat block",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "parchment-fibre: The reed-campA mud islan",
+          "b": "parchment-fibre: Wenna jerks her chin at ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: Wenna jerks her chin at ",
+          "b": "parchment-fibre: Wenna Marsh IC “Who's as",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "stone: KestrelYour characterYou",
+          "b": "stone: TamsinPlayerFighter 1 · ",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: TamsinPlayerFighter 1 · ",
+          "b": "stone: Brother OdoAI companionC",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Brother OdoAI companionC",
+          "b": "stone: InitiativeKestrelyouSnag",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: InitiativeKestrelyouSnag",
+          "b": "stone: Kestrel · HP 9/9 · AC 14",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "stone: SRD 5.2.1 › Monsters A–Z",
+          "gap": 12,
+          "ok": true
+        }
+      ],
+      "stoneInView": 6,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 2.1294,
+        "p50": "#f8f4ee",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/design-390-light.png",
+      "page": "/design",
+      "viewport": "390x844",
+      "theme": "light",
+      "literataFacesLoaded": 2,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [
+        {
+          "kind": "parchment-fibre",
+          "text": "The reed-campA mud island thirty feet ac",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna jerks her chin at the smoke rising",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna Marsh IC “Who's asking? …Three of ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna jerks her chin at the smoke rising",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Snag — Goblin BossSmall Fey (Goblinoid),",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "KestrelYour characterYouRogue 1 · HP 9/9",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "TamsinPlayerFighter 1 · HP 13/13 · AC 16",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Brother OdoAI companionCleric 1 · HP 10/",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "InitiativeKestrelyouSnagnextTamsinGoblin",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Kestrel · HP 9/9 · AC 14 · Conditions: n",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Tamsin 13/13 · Brother Odo 10/10 · Order",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "[5]",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "[6]",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › CombatHea",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Heading",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Prose",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "List",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Sidebar",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Table",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "SRD 5.2.1 › Monsters A–Z › Goblin BossSt",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Stat block",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "parchment-fibre: The reed-campA mud islan",
+          "b": "parchment-fibre: Wenna jerks her chin at ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: Wenna jerks her chin at ",
+          "b": "parchment-fibre: Wenna Marsh IC “Who's as",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "stone: KestrelYour characterYou",
+          "b": "stone: TamsinPlayerFighter 1 · ",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: TamsinPlayerFighter 1 · ",
+          "b": "stone: Brother OdoAI companionC",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Brother OdoAI companionC",
+          "b": "stone: InitiativeKestrelyouSnag",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: InitiativeKestrelyouSnag",
+          "b": "stone: Kestrel · HP 9/9 · AC 14",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "stone: Kestrel · HP 9/9 · AC 14",
+          "b": "stone: Tamsin 13/13 · Brother O",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "stone: SRD 5.2.1 › Monsters A–Z",
+          "gap": 12,
+          "ok": true
+        }
+      ],
+      "stoneInView": 0,
+      "pageRegion": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 1.6169,
+        "p50": "#f8f4ee",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/fixture-turn-mode-combat-390-light.png",
+      "page": "/play/fixtures/turn-mode-combat",
+      "viewport": "390x844",
+      "theme": "light",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [
+        {
+          "kind": "stone",
+          "text": "Ana 12/12 · Bram 10/10",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Turn: free play",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "stone: Ana 12/12 · Bram 10/10",
+          "b": "stone: Turn: free play",
+          "gap": 10,
+          "ok": true
+        }
+      ],
+      "stoneInView": 2
+    },
+    {
+      "shot": "states/fixture-free-mode-action-390-light.png",
+      "page": "/play/fixtures/free-mode-action",
+      "viewport": "390x844",
+      "theme": "light",
+      "literataFacesLoaded": 1,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [
+        {
+          "kind": "parchment-fibre",
+          "text": "UndercroftParty: Ana HP 12/12 AC 15, Bra",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "The tumblers click one by one and the va",
+          "backgroundColor": "rgb(245, 240, 230)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(245, 240, 230)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/c3f68270b0ee.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Ana 12/12 · Bram 10/10",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Turn: free play",
+          "backgroundColor": "rgb(230, 233, 235)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(230, 233, 235)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/20cf2b091cf1.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "parchment-fibre: The tumblers click one b",
+          "b": "stone: Ana 12/12 · Bram 10/10",
+          "gap": 11,
+          "ok": true
+        },
+        {
+          "a": "stone: Ana 12/12 · Bram 10/10",
+          "b": "stone: Turn: free play",
+          "gap": 10,
+          "ok": true
+        }
+      ],
+      "stoneInView": 2
+    },
+    {
+      "shot": "states/ask-390-light.png",
+      "page": "/ask",
+      "viewport": "390x844",
+      "theme": "light",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [],
+      "gaps": [],
+      "stoneInView": 0,
+      "pageRegion": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 1.6169,
+        "p50": "#f8f4ee",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/books-390-light.png",
+      "page": "/books",
+      "viewport": "390x844",
+      "theme": "light",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/0b38512da68f.webp\"), non",
+      "blocks": [],
+      "gaps": [],
+      "stoneInView": 0,
+      "pageRegion": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 1.6169,
+        "p50": "#f8f4ee",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/design-1280-dark.png",
+      "page": "/design",
+      "viewport": "1280x900",
+      "theme": "dark",
+      "literataFacesLoaded": 2,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/cd0ca87fe6ad.webp\"), non",
+      "blocks": [
+        {
+          "kind": "parchment-fibre",
+          "text": "The reed-campA mud island thirty feet ac",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna jerks her chin at the smoke rising",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna Marsh IC “Who's asking? …Three of ",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna jerks her chin at the smoke rising",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Snag — Goblin BossSmall Fey (Goblinoid),",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "KestrelYour characterYouRogue 1 · HP 9/9",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "TamsinPlayerFighter 1 · HP 13/13 · AC 16",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Brother OdoAI companionCleric 1 · HP 10/",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "InitiativeKestrelyouSnagnextTamsinGoblin",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Kestrel · HP 9/9 · AC 14 · Conditions: n",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "[5]",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "[6]",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › CombatHea",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Heading",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Prose",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "List",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Sidebar",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Table",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "SRD 5.2.1 › Monsters A–Z › Goblin BossSt",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Stat block",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "parchment-fibre: The reed-campA mud islan",
+          "b": "parchment-fibre: Wenna jerks her chin at ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: Wenna jerks her chin at ",
+          "b": "parchment-fibre: Wenna Marsh IC “Who's as",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "stone: KestrelYour characterYou",
+          "b": "stone: TamsinPlayerFighter 1 · ",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: TamsinPlayerFighter 1 · ",
+          "b": "stone: Brother OdoAI companionC",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Brother OdoAI companionC",
+          "b": "stone: InitiativeKestrelyouSnag",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: InitiativeKestrelyouSnag",
+          "b": "stone: Kestrel · HP 9/9 · AC 14",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "stone: SRD 5.2.1 › Monsters A–Z",
+          "gap": 12,
+          "ok": true
+        }
+      ],
+      "stoneInView": 1,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 0.9908,
+        "p50": "#1f1b18",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/fixture-turn-mode-combat-1280-dark.png",
+      "page": "/play/fixtures/turn-mode-combat",
+      "viewport": "1280x900",
+      "theme": "dark",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/cd0ca87fe6ad.webp\"), non",
+      "blocks": [
+        {
+          "kind": "stone",
+          "text": "Turn: free play",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "PartyAnaFighter 3 · HP 12/12 · AC 15Bram",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Not in combat.",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Life stateAna: unhurtBram: unhurtGoblin:",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "ConditionsConditions: none.",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "stone: PartyAnaFighter 3 · HP 1",
+          "b": "stone: Not in combat.",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Not in combat.",
+          "b": "stone: Life stateAna: unhurtBra",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Life stateAna: unhurtBra",
+          "b": "stone: ConditionsConditions: no",
+          "gap": 10,
+          "ok": true
+        }
+      ],
+      "stoneInView": 5,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 0.9908,
+        "p50": "#1f1b18",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/fixture-free-mode-action-1280-dark.png",
+      "page": "/play/fixtures/free-mode-action",
+      "viewport": "1280x900",
+      "theme": "dark",
+      "literataFacesLoaded": 1,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/cd0ca87fe6ad.webp\"), non",
+      "blocks": [
+        {
+          "kind": "parchment-fibre",
+          "text": "UndercroftParty: Ana HP 12/12 AC 15, Bra",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "The tumblers click one by one and the va",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Turn: free play",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "PartyAnaClass and level not recorded · H",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Not in combat.",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Life stateAna: unhurtBram: unhurt",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "ConditionsConditions: none.",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "stone: PartyAnaClass and level ",
+          "b": "stone: Not in combat.",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Not in combat.",
+          "b": "stone: Life stateAna: unhurtBra",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Life stateAna: unhurtBra",
+          "b": "stone: ConditionsConditions: no",
+          "gap": 10,
+          "ok": true
+        }
+      ],
+      "stoneInView": 5,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 0.9908,
+        "p50": "#1f1b18",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/ask-1280-dark.png",
+      "page": "/ask",
+      "viewport": "1280x900",
+      "theme": "dark",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/cd0ca87fe6ad.webp\"), non",
+      "blocks": [],
+      "gaps": [],
+      "stoneInView": 0,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 0.9908,
+        "p50": "#1f1b18",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/books-1280-dark.png",
+      "page": "/books",
+      "viewport": "1280x900",
+      "theme": "dark",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/cd0ca87fe6ad.webp\"), non",
+      "blocks": [],
+      "gaps": [],
+      "stoneInView": 0,
+      "pageRegion": {
+        "x": 240,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 0.9908,
+        "p50": "#1f1b18",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/design-390-dark.png",
+      "page": "/design",
+      "viewport": "390x844",
+      "theme": "dark",
+      "literataFacesLoaded": 2,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/cd0ca87fe6ad.webp\"), non",
+      "blocks": [
+        {
+          "kind": "parchment-fibre",
+          "text": "The reed-campA mud island thirty feet ac",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna jerks her chin at the smoke rising",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna Marsh IC “Who's asking? …Three of ",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "Wenna jerks her chin at the smoke rising",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Snag — Goblin BossSmall Fey (Goblinoid),",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "KestrelYour characterYouRogue 1 · HP 9/9",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "TamsinPlayerFighter 1 · HP 13/13 · AC 16",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Brother OdoAI companionCleric 1 · HP 10/",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "InitiativeKestrelyouSnagnextTamsinGoblin",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Kestrel · HP 9/9 · AC 14 · Conditions: n",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Tamsin 13/13 · Brother Odo 10/10 · Order",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "[5]",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "[6]",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › CombatHea",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Heading",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Prose",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "List",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Sidebar",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "SRD 5.2.1 › Playing the Game › Combat › ",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Table",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "SRD 5.2.1 › Monsters A–Z › Goblin BossSt",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone-chip",
+          "text": "Stat block",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "none",
+          "textured": false,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "parchment-fibre: The reed-campA mud islan",
+          "b": "parchment-fibre: Wenna jerks her chin at ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: Wenna jerks her chin at ",
+          "b": "parchment-fibre: Wenna Marsh IC “Who's as",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "stone: KestrelYour characterYou",
+          "b": "stone: TamsinPlayerFighter 1 · ",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: TamsinPlayerFighter 1 · ",
+          "b": "stone: Brother OdoAI companionC",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: Brother OdoAI companionC",
+          "b": "stone: InitiativeKestrelyouSnag",
+          "gap": 10,
+          "ok": true
+        },
+        {
+          "a": "stone: InitiativeKestrelyouSnag",
+          "b": "stone: Kestrel · HP 9/9 · AC 14",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "stone: Kestrel · HP 9/9 · AC 14",
+          "b": "stone: Tamsin 13/13 · Brother O",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "gap": 12,
+          "ok": true
+        },
+        {
+          "a": "parchment-fibre: SRD 5.2.1 › Playing the ",
+          "b": "stone: SRD 5.2.1 › Monsters A–Z",
+          "gap": 12,
+          "ok": true
+        }
+      ],
+      "stoneInView": 0,
+      "pageRegion": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 0.7847,
+        "p50": "#1c1b17",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/fixture-turn-mode-combat-390-dark.png",
+      "page": "/play/fixtures/turn-mode-combat",
+      "viewport": "390x844",
+      "theme": "dark",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/cd0ca87fe6ad.webp\"), non",
+      "blocks": [
+        {
+          "kind": "stone",
+          "text": "Ana 12/12 · Bram 10/10",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Turn: free play",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "stone: Ana 12/12 · Bram 10/10",
+          "b": "stone: Turn: free play",
+          "gap": 10,
+          "ok": true
+        }
+      ],
+      "stoneInView": 2
+    },
+    {
+      "shot": "states/fixture-free-mode-action-390-dark.png",
+      "page": "/play/fixtures/free-mode-action",
+      "viewport": "390x844",
+      "theme": "dark",
+      "literataFacesLoaded": 1,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/cd0ca87fe6ad.webp\"), non",
+      "blocks": [
+        {
+          "kind": "parchment-fibre",
+          "text": "UndercroftParty: Ana HP 12/12 AC 15, Bra",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "parchment-fibre",
+          "text": "The tumblers click one by one and the va",
+          "backgroundColor": "rgb(56, 49, 42)",
+          "groundToken": "--parchment",
+          "groundColor": "rgb(56, 49, 42)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/717229692c6e.webp\"), url(\"http://127.0.0....",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Ana 12/12 · Bram 10/10",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        },
+        {
+          "kind": "stone",
+          "text": "Turn: free play",
+          "backgroundColor": "rgb(46, 50, 53)",
+          "groundToken": "--stone",
+          "groundColor": "rgb(46, 50, 53)",
+          "backgroundImage": "url(\"http://127.0.0.1:3389/textures/09ab71af9c27.webp\"), radial-gradient(at 5...",
+          "textured": true,
+          "groundOk": true,
+          "textureOk": true
+        }
+      ],
+      "gaps": [
+        {
+          "a": "parchment-fibre: The tumblers click one b",
+          "b": "stone: Ana 12/12 · Bram 10/10",
+          "gap": 11,
+          "ok": true
+        },
+        {
+          "a": "stone: Ana 12/12 · Bram 10/10",
+          "b": "stone: Turn: free play",
+          "gap": 10,
+          "ok": true
+        }
+      ],
+      "stoneInView": 2
+    },
+    {
+      "shot": "states/ask-390-dark.png",
+      "page": "/ask",
+      "viewport": "390x844",
+      "theme": "dark",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/cd0ca87fe6ad.webp\"), non",
+      "blocks": [],
+      "gaps": [],
+      "stoneInView": 0,
+      "pageRegion": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 0.7847,
+        "p50": "#1c1b17",
+        "dpr": 1
+      }
+    },
+    {
+      "shot": "states/books-390-dark.png",
+      "page": "/books",
+      "viewport": "390x844",
+      "theme": "dark",
+      "literataFacesLoaded": 0,
+      "fontFamilySerif": "\"Literata\", ui-serif, \"Iowan Old Style\", Charter, \"Bitstream Charter\", Cambria, Georgia, serif",
+      "horizontalOverflow": false,
+      "bodyBackgroundImage": "url(\"http://127.0.0.1:3389/textures/cd0ca87fe6ad.webp\"), non",
+      "blocks": [],
+      "gaps": [],
+      "stoneInView": 0,
+      "pageRegion": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 200,
+        "freeOfBlocks": false,
+        "std": 0.7847,
+        "p50": "#1c1b17",
+        "dpr": 1
+      }
+    }
+  ],
+  "crossOrigin": {
+    "count": 0,
+    "requests": []
+  },
+  "summary": {
+    "shots": 21,
+    "minGapPx": 10,
+    "gapCount": 75,
+    "gapsBelowMin": 0,
+    "materialBlocks": 158,
+    "blocksMissingGround": 0,
+    "blocksMissingTexture": 0,
+    "pageRegionMinStd": 0.7847,
+    "stoneInViewAt390OnFixture": [
+      {
+        "theme": "light",
+        "count": 2
+      },
+      {
+        "theme": "light",
+        "count": 2
+      },
+      {
+        "theme": "dark",
+        "count": 2
+      },
+      {
+        "theme": "dark",
+        "count": 2
+      }
+    ],
+    "literataLoadedOnSerifPages": true,
+    "fontRequests": [
+      "/fonts/literata/Literata-Regular.woff2",
+      "/fonts/literata/Literata-Italic.woff2"
+    ],
+    "horizontalOverflowShots": [],
+    "crossOriginCount": 0
+  },
+  "pass": true
+}

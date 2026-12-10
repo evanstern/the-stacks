@@ -21,7 +21,7 @@ function Narration({
 }) {
   const { prose, rules } = narrationRows(text);
   return (
-    <div className="flex flex-col gap-1 break-words">
+    <div className="flex flex-col gap-1 break-words font-serif">
       {prose.map((seg) =>
         seg.kind === "dialogue" ? (
           <p
@@ -44,7 +44,7 @@ function Narration({
         <p
           key={line}
           data-kind="rules"
-          className="text-sm text-muted-foreground"
+          className="font-sans text-sm text-muted-foreground"
         >
           {line}
         </p>
@@ -128,7 +128,13 @@ export function Transcript({
                   {entry.text}
                 </p>
               ) : !item ? null : item.kind === "talk" ? (
-                <div>
+                <div
+                  className={
+                    item.npcSay && !item.askDm
+                      ? "parchment-fibre max-w-[68ch]"
+                      : undefined
+                  }
+                >
                   <p
                     data-kind={
                       item.channel === "ic" && !item.askDm
@@ -137,10 +143,18 @@ export function Transcript({
                     }
                     data-ask-dm={item.askDm ? "true" : undefined}
                     className={
-                      item.askDm ? "rounded-md bg-accent px-2 py-1" : undefined
+                      item.askDm
+                        ? "rounded-md bg-accent px-2 py-1"
+                        : item.channel === "ic"
+                          ? item.npcSay
+                            ? "font-serif"
+                            : "font-serif italic"
+                          : undefined
                     }
                   >
-                    <strong>{item.characterLabel ?? item.actorLabel}</strong>{" "}
+                    <strong className="font-sans">
+                      {item.characterLabel ?? item.actorLabel}
+                    </strong>{" "}
                     <span className="rounded-full bg-secondary px-2 py-0.5 text-xs">
                       {item.askDm
                         ? "Asks the DM"
@@ -221,9 +235,9 @@ export function Transcript({
                 <div
                   data-kind="narration-stream"
                   aria-busy="true"
-                  className="break-words italic text-muted-foreground"
+                  className="parchment-fibre max-w-[68ch] break-words font-serif italic text-muted-foreground"
                 >
-                  <p className="text-xs font-medium uppercase tracking-wide">
+                  <p className="font-sans text-xs font-medium uppercase not-italic tracking-wide">
                     The DM is narrating
                   </p>
                   {item.rows && (
@@ -236,7 +250,12 @@ export function Transcript({
                   )}
                 </div>
               ) : item.kind === "narration" ? (
-                <Narration text={item.text} showRules={false} />
+                <div
+                  data-kind="narration"
+                  className="parchment-fibre max-w-[68ch]"
+                >
+                  <Narration text={item.text} showRules={false} />
+                </div>
               ) : (
                 <ActionCard
                   card={item.card}

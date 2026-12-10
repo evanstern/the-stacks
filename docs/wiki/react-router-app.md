@@ -16,7 +16,7 @@ sources:
   - apps/web/server.ts
   - apps/web/vite.config.ts
   - apps/web/app/context.ts
-verified_against: e8854f9086d7aef95cb2d32051600e647e6cb381
+verified_against: a3c2ae21c65360f59d82d1525ba9bc21ee9cba97
 ---
 
 # React Router app
@@ -38,14 +38,14 @@ constructs a `RouterContextProvider`, sets `stacksContext` (`app/context.ts`,
 `createContext<StacksLoadContext>()`) on it, and calls the request handler — the context key,
 its provider, and every loader that reads it live in one module graph (plan D5, research R1).
 
-**`routes.ts`** declares ten routes (TASK-0028 added four to the original two; TASK-0043 added `about`; TASK-0047 added the two fixture routes; TASK-0117 added the debug route):
+**`routes.ts`** declares eleven routes (TASK-0028 added four to the original two; TASK-0043 added `about`; TASK-0047 added the two fixture routes; TASK-0117 added the debug route; TASK-0389 added `design`):
 `index("routes/home.tsx")`, `route("ask", "routes/ask.tsx")`,
 `route("books", "routes/books.tsx")`, `route("play", "routes/table.tsx")` (the Table
 landing — join-by-id, start a fresh one, or follow "Your tables"; since TASK-0175 it reads `GET /api/tables` client-side after hydration, not through a loader), `route("play/fixtures", "routes/play-fixtures.tsx")` and
 `route("play/fixtures/:fixtureName", "routes/play-fixture.tsx")` (operator-only fixture previews),
 `route("play/:sessionId", "routes/play.tsx")`
 (the live session, rendered by `TableView`), `route("play/:sessionId/debug", "routes/play-debug.tsx")`
-(the operator debug page, a client-only route; see [[debug-view]]), `route("about", "routes/about.tsx")` (the SRD 5.2.1 attribution, CC-BY-4.0, a plain route not a modal; imports only `@the-stacks/srd/attribution` so no SRD data reaches the client bundle; see [[srd-data]]), and `route("settings", "routes/settings.tsx")`. The play and fixture routes are [[play-route]]'s concern; `ask.tsx`,
+(the operator debug page, a client-only route; see [[debug-view]]), `route("about", "routes/about.tsx")` (the SRD 5.2.1 attribution, CC-BY-4.0, a plain route not a modal; imports only `@the-stacks/srd/attribution` so no SRD data reaches the client bundle; see [[srd-data]]), `route("design", "routes/design-specimen.tsx")` (the operator-only specimen, see [[design-system]]), and `route("settings", "routes/settings.tsx")`. The play and fixture routes are [[play-route]]'s concern; `ask.tsx`,
 `books.tsx`, `table.tsx`, and `settings.tsx` are [[chat-ui]]'s concern — this note covers
 only the tree's shape and which file backs each path.
 
@@ -54,7 +54,7 @@ mechanism): its `Layout` renders the HTML shell (`Meta`/`Links` in `head`,
 `Scripts`/`ScrollRestoration` in `body`, plus a `data-theme` attribute on `<html>` from the
 loader's UI-cookie read, [[chat-ui]]), and its default component reads `loaderData.user` —
 `<SignIn />` when falsy; otherwise `<Outlet />` wrapped in `<AppStoreProvider><Shell>…`
-(TASK-0028, [[chat-ui]]), for any route. `links()` points at the SVG icon `/favicon.svg` and at `app/app.css?url` (Tailwind v4 +
+(TASK-0028, [[chat-ui]]), for any route. `links()` points at the SVG icon `/favicon.svg`, preloads the story serif `/fonts/literata/Literata-Regular.woff2` (`as: "font"`, `crossOrigin: "anonymous"`; [[design-system]]) and points at `app/app.css?url` (Tailwind v4 +
 shadcn's CSS variables, see [[static-serving]]'s sibling styling setup). An `ErrorBoundary`
 renders a plain error message.
 

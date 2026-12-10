@@ -115,7 +115,7 @@ export default function Books({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="mx-auto max-w-2xl p-4 sm:p-6">
-      <h1 className="text-xl font-semibold">Library</h1>
+      <h1 className="section-heading text-xl font-semibold">Library</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         Rulebooks you&rsquo;ve imported. Only you can see them.
       </p>
@@ -225,7 +225,9 @@ export default function Books({ loaderData }: Route.ComponentProps) {
         </p>
       ) : (
         <>
-          <h2 className="mt-8 text-lg font-semibold">Recent imports</h2>
+          <h2 className="section-heading mt-8 text-lg font-semibold">
+            Recent imports
+          </h2>
           <ul className="mt-2 flex flex-col gap-2">
             {jobs.map((job) => (
               <li

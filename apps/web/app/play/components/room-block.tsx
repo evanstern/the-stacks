@@ -16,18 +16,15 @@ export function RoomBlock({
   draft?: (seed: string) => void;
 }) {
   return (
-    <section
-      data-kind="room"
-      className="rounded-md border border-border bg-card p-3 text-sm"
-    >
-      <h3 className="font-semibold">{room.heading}</h3>
+    <section data-kind="room" className="parchment-fibre end-caps text-sm">
+      <h3 className="section-heading font-semibold">{room.heading}</h3>
       {room.description && (
-        <p className="mt-1">
+        <p className="mt-1 font-serif">
           <NounText text={room.description} glossary={glossary} draft={draft} />
         </p>
       )}
       {room.ways.length > 0 && (
-        <p className="mt-1">
+        <p className="mt-1 font-sans">
           Ways on:{" "}
           {draft
             ? room.ways.map((w, i) => (
@@ -45,7 +42,7 @@ export function RoomBlock({
             : room.ways.map((w) => w.label).join(", ")}
         </p>
       )}
-      <p className="mt-1 text-muted-foreground">{room.party}</p>
+      <p className="mt-1 font-sans text-muted-foreground">{room.party}</p>
     </section>
   );
 }

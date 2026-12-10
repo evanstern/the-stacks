@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>T037 final review · spec 142 · TASK-0389</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; background: #f5f2ec; color: #1d1a16; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 32px 0 8px; border-bottom: 1px solid #c9bfae; padding-bottom: 4px; }
+  p, li { max-width: 80ch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .pair.narrow { grid-template-columns: repeat(4, minmax(0, 300px)); }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: #5a544b; margin-bottom: 4px; }
+  img { width: 100%; border: 1px solid #c9bfae; display: block; }
+  table { border-collapse: collapse; }
+  td, th { border: 1px solid #c9bfae; padding: 4px 8px; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Final visual review (T037)</h1>
+<p>Left: the shipped app at <code>0d93a75d</code> or later, with Literata. Right: the chosen mockup,
+<code>round-5/b5b-full/</code>. Each app shot is captured by <code>render-states.mjs</code> (Gate 4). The specimen page (<code>/design</code>) shows every component at once.</p>
+
+<h2>Specimen page — every component</h2>
+<div class="pair">
+  <figure><figcaption>App /design, 1280 light</figcaption><img src="states/design-1280-light.png"></figure>
+  <figure><figcaption>App /design, 1280 dark</figcaption><img src="states/design-1280-dark.png"></figure>
+</div>
+
+<h2>Play table — arrival and narration (mockup state 1)</h2>
+<div class="pair">
+  <figure><figcaption>App fixture free-mode-action, 1280 light</figcaption><img src="states/fixture-free-mode-action-1280-light.png"></figure>
+  <figure><figcaption>Mockup state 1, 1280 light</figcaption><img src="../round-5/b5b-full/b5b-s1-1280-light.png"></figure>
+  <figure><figcaption>App fixture free-mode-action, 1280 dark</figcaption><img src="states/fixture-free-mode-action-1280-dark.png"></figure>
+  <figure><figcaption>Mockup state 1, 1280 dark</figcaption><img src="../round-5/b5b-full/b5b-s1-1280-dark.png"></figure>
+</div>
+
+<h2>Play table — combat (mockup state 4)</h2>
+<div class="pair">
+  <figure><figcaption>App fixture turn-mode-combat, 1280 light</figcaption><img src="states/fixture-turn-mode-combat-1280-light.png"></figure>
+  <figure><figcaption>Mockup state 4, 1280 light</figcaption><img src="../round-5/b5b-full/b5b-s4-1280-light.png"></figure>
+  <figure><figcaption>App fixture turn-mode-combat, 1280 dark</figcaption><img src="states/fixture-turn-mode-combat-1280-dark.png"></figure>
+  <figure><figcaption>Mockup state 4, 1280 dark</figcaption><img src="../round-5/b5b-full/b5b-s4-1280-dark.png"></figure>
+</div>
+
+<h2>Ask — source cards (mockup states 6 and 7)</h2>
+<div class="pair">
+  <figure><figcaption>App /ask, 1280 light</figcaption><img src="states/ask-1280-light.png"></figure>
+  <figure><figcaption>Mockup state 7, 1280 light</figcaption><img src="../round-5/b5b-full/b5b-s7-1280-light.png"></figure>
+  <figure><figcaption>App /ask, 1280 dark</figcaption><img src="states/ask-1280-dark.png"></figure>
+  <figure><figcaption>Mockup state 6, 1280 dark</figcaption><img src="../round-5/b5b-full/b5b-s6-1280-dark.png"></figure>
+</div>
+
+<h2>Library (mockup state 9)</h2>
+<div class="pair">
+  <figure><figcaption>App /books, 1280 light</figcaption><img src="states/books-1280-light.png"></figure>
+  <figure><figcaption>Mockup state 9, 1280 light</figcaption><img src="../round-5/b5b-full/b5b-s9-1280-light.png"></figure>
+</div>
+
+<h2>Phone, 390px (OQ-B: is this enough stone?)</h2>
+<div class="pair narrow">
+  <figure><figcaption>App free-mode-action, 390 light</figcaption><img src="states/fixture-free-mode-action-390-light.png"></figure>
+  <figure><figcaption>App turn-mode-combat, 390 dark</figcaption><img src="states/fixture-turn-mode-combat-390-dark.png"></figure>
+  <figure><figcaption>App /design, 390 dark</figcaption><img src="states/design-390-dark.png"></figure>
+  <figure><figcaption>Mockup state 4, 390 light</figcaption><img src="../round-5/b5b-full/b5b-s4-390-light.png"></figure>
+</div>
+
+<h2>Measurements</h2>
+<p>OQ-A compares each dark material against the dark page. The figures are Chromium p50 contrast ratios at dpr 1, from <code>apps/web/app/styles/texture-measurements.json</code>. The round-2 rule asks for 1.5:1.</p>
+<table>
+  <tr><th>Dark ground</th><th>Textured p50</th><th>Flat token</th></tr>
+  <tr><td>Parchment fibre</td><td>1.39:1</td><td>1.41:1</td></tr>
+  <tr><td>Parchment mottle</td><td>1.39:1</td><td>1.41:1</td></tr>
+  <tr><td>Stone</td><td>1.21:1</td><td>1.40:1</td></tr>
+</table>
+<p>The frame, the drop shadow and the end caps separate each block from the page. The ratio covers the ground alone.</p>
+<ul>
+  <li>Cross-engine (Gate 2): passes in WebKit and Firefox against Chromium. See <a href="cross-engine.md">cross-engine.md</a>.</li>
+  <li>Performance (Gate 3): passes in all three engines. See <a href="perf.json">perf.json</a>.</li>
+  <li>Texture changes since round 5:
+    <ul>
+      <li>Dark fibre strength went from 1.5 to 1.2, and dark page strength from .55 to .4. Gate 1 required both.</li>
+      <li>The stone noise colour was halved (operator ruling).</li>
+      <li>The textures now ship as raster tiles: opaque, with the big layers at half size and q100 (operator ruling plus the seam fix).</li>
+    </ul>
+  </li>
+</ul>
+</body>
+</html>

@@ -40,10 +40,10 @@ export function Margin({
   return (
     <aside
       aria-label="Table state"
-      className="flex w-60 shrink-0 flex-col gap-3 overflow-y-auto border-l border-border bg-card p-3 text-sm narrow:hidden"
+      className="flex w-60 shrink-0 flex-col gap-2.5 overflow-y-auto p-3 text-sm narrow:hidden"
     >
-      <section>
-        <h3 className="mb-1 font-semibold">Party</h3>
+      <section className="stone">
+        <h3 className="section-heading mb-1 font-semibold">Party</h3>
         {party.length === 0 ? (
           <p className="text-muted-foreground">No party yet.</p>
         ) : (
@@ -51,25 +51,27 @@ export function Margin({
             {party.map((row) => (
               <li key={row.characterId}>
                 <span className="font-medium">{row.name}</span>
-                <p className="text-xs text-muted-foreground">{vitals(row)}</p>
+                <p className="font-mono tabular-nums text-xs text-muted-foreground">
+                  {vitals(row)}
+                </p>
               </li>
             ))}
           </ul>
         )}
       </section>
-      <section>
+      <section className="stone">
         {mode.mode === "turn" && mode.order.length > 0 ? (
           <>
-            <h3 className="mb-1 font-semibold">Turn order</h3>
-            <TurnOrder order={mode.order} label="Turn order" />
+            <h3 className="section-heading mb-1 font-semibold">Turn order</h3>
+            <TurnOrder order={mode.order} label="Turn order" embedded />
           </>
         ) : (
           <p className="text-muted-foreground">Not in combat.</p>
         )}
       </section>
       {life.length > 0 && (
-        <section>
-          <h3 className="mb-1 font-semibold">Life state</h3>
+        <section className="stone">
+          <h3 className="section-heading mb-1 font-semibold">Life state</h3>
           <ul className="flex flex-col gap-1">
             {life.map((r) => (
               <li key={r.id} data-tone={r.tone} className={TONE[r.tone]}>
@@ -81,8 +83,8 @@ export function Margin({
         </section>
       )}
       {zones.length > 0 && (
-        <section>
-          <h3 className="mb-1 font-semibold">Zones</h3>
+        <section className="stone">
+          <h3 className="section-heading mb-1 font-semibold">Zones</h3>
           <ul className="flex flex-wrap gap-1">
             {zones.map((z) => (
               <li key={z.id}>
@@ -100,8 +102,8 @@ export function Margin({
           </ul>
         </section>
       )}
-      <section>
-        <h3 className="mb-1 font-semibold">Conditions</h3>
+      <section className="stone">
+        <h3 className="section-heading mb-1 font-semibold">Conditions</h3>
         {conditions.length === 0 ? (
           <p className="text-muted-foreground">Conditions: none.</p>
         ) : (

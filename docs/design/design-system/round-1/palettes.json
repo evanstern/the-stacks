@@ -1,0 +1,17 @@
+{
+"A-daylight":{
+ "light":{"bg":"#f4f6f6","surface":"#ffffff","sunk":"#eef1f1","ink":"#1b2023","muted":"#5b6570","link":"#0f6f63","accent":"#0f6f63","accent-fill":"#0f6f63","on-accent":"#ffffff","ok":"#1a6b3c","proc":"#8a5a05","danger":"#8a2a1e","ring":"#1a5fb4","input":"#7a848d",
+  "spell":"#5a3ea6","condition":"#4a6809","action":"#16653d","rule":"#7a5806","item":"#7a4320","monster":"#a1261b"},
+ "dark":{"bg":"#14181a","surface":"#1c2124","sunk":"#242a2d","ink":"#e8ecee","muted":"#a9b2b8","link":"#4fd1c0","accent":"#4fd1c0","accent-fill":"#4fd1c0","on-accent":"#0b2620","ok":"#8fd6ac","proc":"#e0b23a","danger":"#f2a89b","ring":"#8ec2ff","input":"#7d878e",
+  "spell":"#bba8f6","condition":"#b6d16b","action":"#82d3a6","rule":"#e2bf5e","item":"#dcaa7f","monster":"#f39d8f"}},
+"B-ledger":{
+ "light":{"bg":"#f6f4ef","surface":"#fffdf8","sunk":"#efebe3","ink":"#1f1c18","muted":"#5c564d","link":"#1d4f8c","accent":"#8c2f1f","accent-fill":"#1d4f8c","on-accent":"#ffffff","ok":"#2b6a3f","proc":"#82560a","danger":"#9b2c1c","ring":"#1d4f8c","input":"#857d70",
+  "spell":"#5a3ea6","condition":"#4a6809","action":"#16653d","rule":"#7a5806","item":"#7a4320","monster":"#a1261b"},
+ "dark":{"bg":"#1b1916","surface":"#24211d","sunk":"#2c2924","ink":"#ece6db","muted":"#b0a899","link":"#9cc2f2","accent":"#ec9a85","accent-fill":"#9cc2f2","on-accent":"#10233b","ok":"#93d3a7","proc":"#e3b553","danger":"#f2a493","ring":"#9cc2f2","input":"#878073",
+  "spell":"#bba8f6","condition":"#b6d16b","action":"#82d3a6","rule":"#e2bf5e","item":"#dcaa7f","monster":"#f39d8f"}},
+"C-folio":{
+ "light":{"bg":"#f2ead8","surface":"#faf5ea","sunk":"#e9dfc8","ink":"#2a2118","muted":"#5b4f40","link":"#7d2416","accent":"#7d2416","accent-fill":"#7d2416","on-accent":"#fbf6ec","ok":"#2d6338","proc":"#7a520a","danger":"#8f2a1a","ring":"#1f4f86","input":"#83755f",
+  "spell":"#553a9c","condition":"#465f08","action":"#155e39","rule":"#6f5005","item":"#723f1d","monster":"#962217"},
+ "dark":{"bg":"#1a1612","surface":"#231e18","sunk":"#2c261f","ink":"#efe6d4","muted":"#b6a891","link":"#ee9a86","accent":"#ee9a86","accent-fill":"#ee9a86","on-accent":"#2a120c","ok":"#95d1a2","proc":"#e2b65a","danger":"#f3a291","ring":"#9cc2f2","input":"#8a7c66",
+  "spell":"#bba8f6","condition":"#b6d16b","action":"#82d3a6","rule":"#e2bf5e","item":"#dcaa7f","monster":"#f39d8f"}}
+}

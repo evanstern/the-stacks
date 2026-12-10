@@ -106,6 +106,8 @@ export type TranscriptItem =
       askDm: boolean;
       /** A human DM viewer may turn this `say` line into a suggestion (FR-019). */
       confirmable: boolean;
+      /** The line is an NPC speaking (an `npc_say` carrier): the DM voice, set on parchment. */
+      npcSay?: boolean;
     }
   | { kind: "aside"; seq: number; text: string }
   | { kind: "confirm"; seq: number; confirm: ConfirmView }
@@ -334,6 +336,7 @@ export function toTableViewModel(
         characterLabel: characterLabel(entry.characterId, party) ?? npcName,
         whisper: entry.visibility !== "public" && entry.visibility !== "dm",
         askDm: carrier?.intent.kind === "ask_dm",
+        npcSay: npc !== null,
         confirmable:
           humanDm &&
           entry.channel === "ic" &&

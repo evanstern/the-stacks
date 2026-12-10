@@ -17,6 +17,13 @@ import { readUiPrefs } from "./ui-prefs";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+  {
+    rel: "preload",
+    href: "/fonts/literata/Literata-Regular.woff2",
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  },
   { rel: "stylesheet", href: appCss },
 ];
 
