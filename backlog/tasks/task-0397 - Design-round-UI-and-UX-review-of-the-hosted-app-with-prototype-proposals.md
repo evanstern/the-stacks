@@ -4,7 +4,7 @@ title: 'Design round: UI and UX review of the hosted app, with prototype proposa
 status: In Progress
 assignee: []
 created_date: '2026-12-10T04:54:00Z'
-updated_date: '2026-12-10T05:30:00Z'
+updated_date: '2026-12-10T05:36:00Z'
 labels:
   - ws:table-ux
   - design
@@ -47,4 +47,11 @@ Binding constraints are restated in findings section 2 (B5b, MUD-UX Direction B,
 Findings sort into 16 defects (card only), 10 items already carded, and 8 proposals for round 1: P1 beats not rows (3 options), P2 turn banner and targeting (2 options), P3 zone graph, P4 table shelf and first scene, P5 shell diet (2 options), P6 waiting made legible, P7 goal, clock and endings, P8 ledger for people.
 Three items need an operator ruling beyond the web app: D10 (a solo table plays on while the player is away), the P6 skip of the quiet window, the P7 public clock.
 Next: round 1 prototypes, built in a new session on this worktree once the design plugins are enabled. The inline-build checkpoint of 2026-12-09 extends to that session. No defect is carded yet; the cards follow the operator's selection (AC5).
+
+2026-12-10 Correction and addition to the note above; commit 0c162d05.
+Correction: defect cards do not wait for the operator's selection. They wait for PR #247 to merge, because the RP milestone exists only then. Group them into four cards: shell, composer and targeting, stream and turn rows, Ask and Library copy.
+Each proposal in findings section 5 now says whether it extends or amends a ratified element (MUD-UX decision; specs 049, 066, 090, 091, 133, 134). The amendments are in P2 (turn order placement, status strip, foes-first target order) and the P6 variant (skip of the quiet window and confirm for a clicked Intent).
+30 screenshots are in docs/design/ux-review-2026-12/shots/. Zero-spend baseline URLs are in findings section 1.
+D10 is confirmed against docs/wiki/presence.md and docs/wiki/turn-floor.md: leaving the table route drops presence, and under an AI seat the absent player's turn passes after 30 s. The live table played two rounds alone while the tab was on its debug page.
+Checkpoint: the operator's handoff message of 2026-12-10 (start a new session once the design plugins are loaded) is the basis for building round 1 inline in that session.
 <!-- SECTION:NOTES:END -->
