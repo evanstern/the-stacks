@@ -6,6 +6,7 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-10T06:24:00Z'
+updated_date: '2026-12-10T07:14:00Z'
 labels:
   - web
   - ws:web
@@ -32,8 +33,7 @@ Source: docs/design/ux-review-2026-12/findings.md section 5, Bucket 1 (branch ta
 <!-- AC:BEGIN -->
 - [ ] #1 No player-facing row shows a monster's HP as a number, during streaming or after settle
 - [ ] #2 Each turn has one divider, in turn order, with a name and never a raw id
-- [ ] #3 A dead combatant is marked in the turn order by a word or a glyph, not by colour alone
-- [ ] #4 NPC speech has one style in every narration block
+- [ ] #3 NPC speech has one style in every narration block
 <!-- AC:END -->
 
 ## Definition of Done
@@ -41,3 +41,9 @@ Source: docs/design/ux-review-2026-12/findings.md section 5, Bucket 1 (branch ta
 - [ ] #1 All tests and checks run green
 - [ ] #2 All acceptance criteria are met or explicitly bypassed with notes
 <!-- DOD:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-10: proposal P2 was accepted (option B). D9, the dead unmarked in the turn order, moves to TASK-0407. Proposal P1 (TASK-0406) regroups turn rows; D8 stays here and should land first or with it.
+<!-- SECTION:NOTES:END -->
