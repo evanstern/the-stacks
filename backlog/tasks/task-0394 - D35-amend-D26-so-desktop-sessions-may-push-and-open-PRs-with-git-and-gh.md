@@ -1,10 +1,10 @@
 ---
 id: TASK-0394
 title: 'D35: amend D26 so desktop sessions may push and open PRs with git and gh'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-10T01:22:00Z'
-updated_date: '2026-12-10T02:39:00Z'
+updated_date: '2026-12-10T04:38:00Z'
 labels: []
 dependencies: []
 ordinal: 371000
@@ -37,3 +37,9 @@ A first dispatch at tier=haiku (pinned cc/claude-haiku-5-5) failed with model_no
 Dispatch: tier=sonnet pinned=cc/claude-sonnet-5-5[1m] served=claude-sonnet-5
 Hook patch for the D35 carve-out: docs/design/d35-hook-patch.diff (4510b755, revised bd0bf58b to deny abbreviated long options). The operator applies it; the orchestrator does not edit its own safety hooks. Verified: git apply --check clean; 79/79 tests pass on a fresh copy with the patch applied. Not yet applied or pushed.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+D35 (decision-0047) amends D26: Claude Desktop sessions without the Paperclip connector may push their own branch, fast-forward board commits to main, and use gh pr create|edit|comment and gh pr merge --merge. AGENTS.md carries the carve-out; the no-shell-push PreToolUse hook and .githooks/pre-push enforce it (79 tests). Paperclip agents stay connector-only. Merged: PR #244 as merge commit 77b121d6.
+<!-- SECTION:FINAL_SUMMARY:END -->
